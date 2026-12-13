@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-13.
 
+[Regional patterns](MOTOR_REGIONS.md) showed no clear shift across six
+motor regions in the 26 matched errors. Finer spatial changes remain possible.
+
 [Within participant variability](EXECUTION_VARIABILITY.md) examined 26
 unresolved errors with correct repetitions. Neither excess head motion nor
 movement substitution was established. Retain all events.
