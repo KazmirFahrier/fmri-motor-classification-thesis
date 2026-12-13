@@ -1,0 +1,16 @@
+{
+  "id": "kazmirfahrierniloy/thesis-fine-motor-maps",
+  "title": "Thesis Fine Motor Maps",
+  "code_file": "extract.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kazmirfahrierniloy/thesis-arm-aligned-pairs",
+    "kazmirfahrierniloy/thesis-arm-motion-parameters"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

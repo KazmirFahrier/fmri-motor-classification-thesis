@@ -1,0 +1,18 @@
+{
+  "id": "kazmirfahrierniloy/thesis-fine-motor-comparison",
+  "title": "Thesis Fine Motor Comparison",
+  "code_file": "compare.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "kazmirfahrierniloy/thesis-arm-aligned-pairs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-fine-motor-maps",
+    "kazmirfahrierniloy/thesis-arm-selective"
+  ]
+}
