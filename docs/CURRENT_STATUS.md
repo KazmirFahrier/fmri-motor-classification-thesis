@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-13.
 
+[Within participant variability](EXECUTION_VARIABILITY.md) examined 26
+unresolved errors with correct repetitions. Neither excess head motion nor
+movement substitution was established. Retain all events.
+
 [Arm response reconstruction](ARM_RESPONSE.md) and
 [selective personalization](SELECTIVE.md) completed on Kaggle.
 Neither switch rule reliably recovered persistent errors while preserving
