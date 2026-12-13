@@ -1,11 +1,13 @@
-| Analysis | Protocol | Test information | Metric | All 62 | QC60 | Role |
-| --- | --- | --- | --- | --- | --- | --- |
-| Legacy pooled neural model | pooled historical split | historical pooled evaluation | balanced accuracy | 0.2648 |  | negative control |
-| Legacy neural subject holdout | independent subject holdout | single event features | balanced accuracy | 0.2500 |  | negative control |
-| Frozen temporal hierarchy | independent repeated nested folds | unlabeled target run adaptation | subject mean balanced accuracy | 0.8317 | 0.8489 | frozen comparator |
-| Nested native smoothing plus linear SVM | independent repeated nested folds | unlabeled target run adaptation | subject mean balanced accuracy | 0.8642 | 0.8842 | primary internal conventional model |
-| Nested spatial grid plus linear SVM | independent repeated nested folds | unlabeled target run adaptation | fold mean balanced accuracy | 0.8447 |  | representation confirmation |
-| Conservative mean window hierarchy | complete run balanced assignment | known two per class run composition | balanced accuracy | 0.8752 |  | transductive baseline |
-| Frozen repetition consistency hierarchy | complete run repetition consistency | known run composition and repetition structure | subject mean balanced accuracy | 0.8950 | 0.9142 | design constrained transductive result |
-| Nested native smoothing plus balanced assignment | complete run balanced assignment | known two per class run composition | subject mean balanced accuracy | 0.8961 | 0.9158 | secondary transductive conventional model |
-| Five run arm calibration | independent personalized prediction | five labeled target subject runs | accuracy | 0.8430 |  | labeled personalization |
+| Analysis | Protocol | Test information | Metric | Reported Value | QC60 | Evaluation Population | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Legacy pooled neural model | pooled historical split | historical pooled evaluation | balanced accuracy | 0.2648 |  | historical pooled validation split | negative control |
+| Legacy neural subject holdout | independent subject holdout | single event features | balanced accuracy | 0.2500 |  | historical participant holdout | negative control |
+| Frozen temporal hierarchy | independent repeated nested folds | unlabeled target run adaptation | subject mean balanced accuracy | 0.8317 | 0.8489 | all 62 participants; see prediction protocol | frozen comparator |
+| Nested native smoothing plus linear SVM | independent repeated nested folds | unlabeled target run adaptation | subject mean balanced accuracy | 0.8642 | 0.8842 | all 62 participants; see prediction protocol | earlier narrower preprocessing comparison |
+| Nested spatial grid plus linear SVM | independent repeated nested folds | unlabeled target run adaptation | fold mean balanced accuracy | 0.8447 |  | all 62 participants; see prediction protocol | representation confirmation |
+| Conservative mean window hierarchy | complete run balanced assignment | known two per class run composition | balanced accuracy | 0.8752 |  | all 62 participants; see prediction protocol | transductive baseline |
+| Frozen repetition consistency hierarchy | complete run repetition consistency | known run composition and repetition structure | subject mean balanced accuracy | 0.8950 | 0.9142 | all 62 participants; see prediction protocol | design constrained transductive result |
+| Nested native smoothing plus balanced assignment | complete run balanced assignment | known two per class run composition | subject mean balanced accuracy | 0.8961 | 0.9158 | all 62 participants; see prediction protocol | secondary transductive conventional model |
+| Joint nested spatial preprocessing plus linear SVM | independent repeated nested folds | unlabeled target run centering and detrending | subject mean balanced accuracy | 0.8631 | 0.8829 | all 62 participants; see prediction protocol | final bounded internal comparison; external evidence pending |
+| Joint nested spatial preprocessing plus assignment | complete run balanced assignment | target run adaptation and known class composition | subject mean balanced accuracy | 0.8933 | 0.9128 | all 62 participants; see prediction protocol | secondary transductive joint comparison |
+| Five run arm calibration | independent personalized prediction | five labeled target subject runs | accuracy | 0.8430 |  | all 62 participants; see prediction protocol | labeled personalization |

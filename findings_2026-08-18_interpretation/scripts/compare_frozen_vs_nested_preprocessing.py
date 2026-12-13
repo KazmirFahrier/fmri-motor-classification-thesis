@@ -37,11 +37,19 @@ def paired_summary(
     excluded_subjects: set[str] | None = None,
 ) -> dict:
     excluded_subjects = excluded_subjects or set()
-    subjects = sorted((set(reference) & set(comparison)) - excluded_subjects)
+    if set(reference) != set(comparison):
+        raise ValueError("Paired inference requires identical subject sets; do not silently intersect.")
+    if not excluded_subjects <= set(reference):
+        raise ValueError("Requested excluded subjects are absent from the cohort.")
+    if iterations < 1:
+        raise ValueError("Bootstrap iterations must be positive.")
+    subjects = sorted(set(reference) - excluded_subjects)
     if not subjects:
         raise ValueError("No shared subjects remain for paired inference.")
     reference_values = np.asarray([reference[s] for s in subjects], dtype=np.float64)
     comparison_values = np.asarray([comparison[s] for s in subjects], dtype=np.float64)
+    if not np.isfinite(reference_values).all() or not np.isfinite(comparison_values).all():
+        raise ValueError("Nonfinite subject scores cannot enter paired inference.")
     difference = comparison_values - reference_values
     rng = np.random.default_rng(seed)
     sampled_indices = rng.integers(

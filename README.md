@@ -16,6 +16,19 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
 - Package the frozen result so it can be reproduced from saved sequence artifacts without retuning this cohort.
 
 ## Current Status
+- September 25 audit recovered the completed joint comparison: `0.8627` independent
+  and `0.8929` design constrained fold mean balanced accuracy. The old two draw null
+  matches the observed folds exactly, but its shuffling violates the mirrored task
+  design verified in all 372 public event schedules. It is diagnostic only. See
+  [Confirmation Audit](docs/CONFIRMATION_AUDIT_2026-09-25.md) for the correction,
+  remaining evidence gaps, and the amended conditional test.
+- The amended test completed all 200 permutations: six fold observed balanced
+  accuracy `0.8642`, conditional null mean `0.4076`, maximum `0.4351`, and zero
+  exceedances. The plus one p value is `1/201 = 0.004975`. Observed reconstruction
+  and artifact consistency checks pass. This strengthens internal conditional
+  evidence; the 30 fold headline estimates above remain unchanged.
+- HCP access is not established. [Access steps](docs/HCP_ACCESS_CHECKLIST.md) explain
+  the required account and family metadata checks. No external result is claimed.
 - The repository contains the cleaned training pipeline, configs, scripts, and tests for leakage-aware experiments.
 - The older notebooks and `notebook_code.py` preserve the earlier prototype workflow used to build the initial model idea.
 - A result-grounded working manuscript is tracked in `manuscript/`; author identities,
@@ -23,9 +36,10 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
   repository.
 - Phase 1 full-dataset legacy runs are complete: the pooled legacy baseline was stopped at epoch 25 by the controlled decision policy, and the subject-wise legacy run completed at chance-level holdout performance.
 - Broad architecture discovery is closed. Later preprocessing-matched controls show that the frozen hierarchy's advantage over a linear SVM is not statistically distinguishable from zero, so it is no longer the intended primary novelty claim.
-- Completed nested confirmations reach `0.8639` independent / `0.8959` complete-run balanced accuracy for native smoothing at `24^3`, and `0.8447` / `0.8856` for nested spatial-grid selection. Native smoothing improves independent subject-level accuracy over the frozen hierarchy by `+0.0326`, with 95% paired interval `[+0.0159, +0.0497]`. A bounded joint nested confirmation is the final internal preprocessing comparison.
+- Earlier nested comparisons reach `0.8639` independent / `0.8959` complete-run balanced accuracy for native smoothing at `24^3`, and `0.8447` / `0.8856` for nested spatial-grid selection. The narrower smoothing pipeline improves independent subject-level accuracy over the frozen hierarchy by `+0.0326`, with 95% paired interval `[+0.0159, +0.0497]`. The completed joint comparison is reported above even though its estimate is slightly lower. None of these internal comparisons removes selection across the entire exploratory research history.
 - The design-constrained repetition-consistency result remains `0.8948`, the earlier hierarchy result remains `0.8314`, and five-run labeled personalization remains separate at `0.8913` balanced / `0.8430` independent.
-- Full twelve-class subject-wise decoding reaches `0.6838` against an empirical null of `0.0832`; this is now part of the scientific contribution.
+- Full twelve condition subject wise decoding reaches `0.6838`. Its historical
+  shuffled mean `0.0832` remains descriptive until its exchangeability is audited.
 - No legacy neural resume or unrestricted architecture sweep is active. Current decisions and reproducibility checks are tracked in `docs/INVESTIGATION_CLOSEOUT.md` and `experiments/confirmation/`.
 
 ## Dataset Context
@@ -57,7 +71,7 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
 2. The useful signal appears after explicit subject/run nuisance control and late event-window modeling.
 3. Independent prediction, design-constrained transductive assignment, and labeled personalization are distinct protocols and are reported separately.
 4. The fixed cohort, splits, seeds, candidates, QC definition, and hyperparameters are frozen against further tuning.
-5. Remaining work is the exact pipeline null, external HCP mechanism replication,
+5. Remaining work is external HCP mechanism replication, prediction artifact recovery,
    final figures and references, and independent methodological review. HCP is not an
    exact four-label replication and is prespecified separately.
 

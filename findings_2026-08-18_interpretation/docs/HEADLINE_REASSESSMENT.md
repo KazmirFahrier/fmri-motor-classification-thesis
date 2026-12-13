@@ -88,9 +88,9 @@ assert an advantage.
 The `−0.0110` interval spans zero. Claiming a baseline win would repeat the original
 error with the sign reversed.
 
-**Can:** that the hierarchy *matches* conventional MVPA and is not distinguishable from
-it in either direction. "Equivalent to a well-configured conventional baseline" is what
-the data support, and it survives all three comparisons.
+**Can:** that these comparisons do not resolve a difference from the linear SVM.
+Correction on 2026-09-25: the previous equivalence wording was unsupported. An interval
+spanning zero does not demonstrate equivalence, and no equivalence margin was specified.
 
 **Can:** that the hierarchy retains a reliable advantage over `logistic_l2` under the
 balanced rule (`+0.0186`, CI excludes zero). This is a narrower claim about one
@@ -131,7 +131,7 @@ baseline did — the gain is a property of the representation, not of the classi
 symmetric comparison would re-run the hierarchy's full nested candidate-selection
 pipeline on `32^3`, which has not been done.
 
-That is why the conclusion drawn here is **equivalence**, not a baseline win. The second
+The conclusion is **unresolved difference**, not equivalence or a baseline win. The second
 comparison — `24^3` with `smooth_3`, where both sides use the same representation and
 differ only in the decoder — is the one that carries the argument, and it lands at
 `+0.0040` with an interval spanning zero. The third comparison shows the difference is

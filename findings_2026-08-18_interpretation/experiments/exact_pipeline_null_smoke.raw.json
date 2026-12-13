@@ -1,0 +1,79 @@
+{
+  "status": "smoke",
+  "protocol": {
+    "permutations": 2,
+    "permutation_seed": 20260824,
+    "shuffle_unit": "within subject run",
+    "outer_folds": 6,
+    "outer_seed": 11,
+    "inner_subject_folds": 4,
+    "selection_metric": "inner independent balanced accuracy",
+    "candidates": [
+      "grid24_sigma0.0",
+      "grid24_sigma0.7",
+      "grid24_sigma1.1",
+      "grid24_sigma1.4",
+      "grid32_sigma0.0",
+      "grid32_sigma1.4",
+      "grid32_sigma1.8",
+      "grid32_sigma2.2",
+      "grid48_sigma0.0"
+    ],
+    "classifier": "linear SVC with precomputed exact linear kernel",
+    "c_value": 0.0001
+  },
+  "observed": {
+    "balanced_accuracy": 0.8642045454545455,
+    "fold_scores": [
+      0.8693181818181819,
+      0.7992424242424243,
+      0.9,
+      0.90625,
+      0.8875,
+      0.8229166666666666
+    ],
+    "selected_candidates": [
+      "grid24_sigma1.1",
+      "grid32_sigma1.4",
+      "grid32_sigma1.8",
+      "grid24_sigma1.4",
+      "grid32_sigma1.4",
+      "grid24_sigma1.1"
+    ],
+    "selected_counts": {
+      "grid24_sigma1.1": 2,
+      "grid32_sigma1.4": 2,
+      "grid32_sigma1.8": 1,
+      "grid24_sigma1.4": 1
+    }
+  },
+  "null": {
+    "scores": [
+      0.24116161616161616,
+      0.2611742424242424
+    ],
+    "mean": 0.2511679292929293,
+    "standard_deviation": 0.01000631313131313,
+    "maximum": 0.2611742424242424,
+    "p_value": 0.3333333333333333,
+    "selected_candidates_by_draw": [
+      [
+        "grid32_sigma0.0",
+        "grid32_sigma1.4",
+        "grid24_sigma0.0",
+        "grid48_sigma0.0",
+        "grid24_sigma0.0",
+        "grid32_sigma2.2"
+      ],
+      [
+        "grid32_sigma1.4",
+        "grid48_sigma0.0",
+        "grid48_sigma0.0",
+        "grid32_sigma0.0",
+        "grid48_sigma0.0",
+        "grid48_sigma0.0"
+      ]
+    ]
+  },
+  "runtime_seconds": 1301.4177429676056
+}
