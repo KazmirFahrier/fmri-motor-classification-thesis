@@ -77,23 +77,27 @@ def main() -> None:
         "Frozen temporal hierarchy",
         "Nested grid linear SVM",
         "Nested smoothing linear SVM",
+        "Joint preprocessing linear SVM",
     ]
     independent_values = [
         frozen["legacy_subjectwise_holdout"]["balanced_accuracy"],
         comparisons["independent|all62"]["reference_mean"],
         evidence["nested_spatial_grid"]["independent_balanced_accuracy"],
         comparisons["independent|all62"]["comparison_mean"],
+        evidence["joint_preprocessing_nested"]["independent_subject_mean_balanced_accuracy"],
     ]
 
     constrained_names = [
         "Mean window hierarchy",
         "Repetition consistency",
         "Smoothing plus assignment",
+        "Joint preprocessing assignment",
     ]
     constrained_values = [
         frozen["conservative_mean_hierarchy"]["balanced_accuracy"],
         frozen["complete_balanced_run"]["subject_weighted_accuracy"],
         comparisons["balanced|all62"]["comparison_mean"],
+        evidence["joint_preprocessing_nested"]["complete_run_subject_mean_balanced_accuracy"],
     ]
 
     contrast_keys = [
@@ -125,14 +129,14 @@ def main() -> None:
             "text.color": INK,
         }
     )
-    figure = plt.figure(figsize=(13.2, 4.8), constrained_layout=True)
+    figure = plt.figure(figsize=(16, 5.8), constrained_layout=True)
     grid = figure.add_gridspec(1, 3, width_ratios=[1.2, 1.0, 1.25])
 
     first = figure.add_subplot(grid[0, 0])
     bars = first.barh(
         np.arange(len(independent_values)),
         independent_values,
-        color=[ORANGE, GOLD, BLUE, TEAL],
+        color=[ORANGE, GOLD, BLUE, TEAL, INK],
         height=0.68,
     )
     first.axvline(0.25, color=INK, linestyle="--", linewidth=1, label="chance")
@@ -140,7 +144,7 @@ def main() -> None:
     first.set_xlabel("Balanced accuracy")
     first.set_yticks(np.arange(len(independent_names)), independent_names)
     first.invert_yaxis()
-    first.set_title("A  Independent subject decoding", loc="left", fontweight="bold")
+    first.set_title("A  Independent decisions", loc="left", fontweight="bold")
     first.grid(axis="x", color=GRID, linewidth=0.8)
     first.set_axisbelow(True)
     label_bars(first, bars)
@@ -149,7 +153,7 @@ def main() -> None:
     bars = second.barh(
         np.arange(len(constrained_values)),
         constrained_values,
-        color=[GOLD, BLUE, TEAL],
+        color=[GOLD, BLUE, TEAL, INK],
         height=0.62,
     )
     second.axvline(0.25, color=INK, linestyle="--", linewidth=1)
@@ -157,7 +161,7 @@ def main() -> None:
     second.set_xlabel("Balanced accuracy")
     second.set_yticks(np.arange(len(constrained_names)), constrained_names)
     second.invert_yaxis()
-    second.set_title("B  Design constrained decoding", loc="left", fontweight="bold")
+    second.set_title("B  Complete run assignment", loc="left", fontweight="bold")
     second.grid(axis="x", color=GRID, linewidth=0.8)
     second.set_axisbelow(True)
     label_bars(second, bars)
@@ -181,8 +185,8 @@ def main() -> None:
         )
     third.axvline(0, color=INK, linestyle="--", linewidth=1)
     third.set_yticks(positions, contrast_names)
-    third.set_xlabel("Nested smoothing minus frozen hierarchy")
-    third.set_title("C  Paired subject differences", loc="left", fontweight="bold")
+    third.set_xlabel("Earlier nested smoothing\nminus frozen hierarchy")
+    third.set_title("C  Earlier paired contrasts", loc="left", fontweight="bold")
     third.grid(axis="x", color=GRID, linewidth=0.8)
     third.set_axisbelow(True)
     third.set_xlim(-0.01, 0.06)
@@ -195,8 +199,8 @@ def main() -> None:
         ha="left",
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    figure.savefig(args.output_dir / "protocol_separated_performance.png", dpi=300)
-    figure.savefig(args.output_dir / "protocol_separated_performance.pdf")
+    figure.savefig(args.output_dir / "protocol_separated_performance.png", dpi=300, bbox_inches="tight")
+    figure.savefig(args.output_dir / "protocol_separated_performance.pdf", bbox_inches="tight")
     plt.close(figure)
     print(f"wrote protocol figure to {args.output_dir}")
 

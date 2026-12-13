@@ -1,0 +1,48 @@
+{
+  "status": "completed_conditional_null_audit_passed",
+  "observed_balanced_accuracy": 0.8642045454545455,
+  "null_mean": 0.40755823863636365,
+  "null_standard_deviation": 0.013323892314453413,
+  "null_minimum": 0.3744318181818182,
+  "null_maximum": 0.4351325757575757,
+  "permutations": 200,
+  "null_folds_per_draw": 6,
+  "exceedances": 0,
+  "p_value": 0.004975124378109453,
+  "p_value_resolution": 0.004975124378109453,
+  "maximum_observed_reconstruction_difference": 0.0,
+  "progress_and_final_agree": true,
+  "mounted_protocol_library_hash_matches": true,
+  "record_hash_matches_public_schedule": true,
+  "nominal_chance_comparison_valid": false,
+  "publication_ready": false,
+  "interpretation": "Evidence of within set label information beyond the preserved schedule structure under the amended conditional test.",
+  "limitations": [
+    "Six fold conditional inference is not the 30 fold headline statistic.",
+    "No permutation exceeded observed; 1/201 is finite Monte Carlo resolution, not a claim of a smaller p value.",
+    "This test does not correct the complete history of cohort exploration.",
+    "It does not establish anatomical causality, online deployment, or external generalization."
+  ],
+  "sources": {
+    "result": {
+      "filename": "design_aware_pipeline_null.raw.json",
+      "sha256": "7e6278b3c9e9e1f1796e2faacc68f10e0ba1e48a366ebf778a4f1caec7627e61"
+    },
+    "progress": {
+      "filename": "design_null_progress.raw.json",
+      "sha256": "900c5b7f7a0754f2eeaf9206184544fd6bee918b8eee988e070b69ad71614afd"
+    },
+    "joint": {
+      "filename": "joint_preprocessing_nested.raw.json",
+      "sha256": "ccd84904efe2ce0f235cc42f862f80ade5a4c7e262c7da688447e9a5631ea7c2"
+    },
+    "smoke": {
+      "filename": "exact_pipeline_null_smoke.raw.json",
+      "sha256": "c66985bd93af91a15990cd02b4502c2f49c7d4b632b8ddb7145454fa4586139f"
+    },
+    "provenance": {
+      "filename": "build_provenance.json",
+      "sha256": "0c096c3bdc2421ddcbf50fc1d951326cf3736f2d8f3226de35555782f02181cc"
+    }
+  }
+}

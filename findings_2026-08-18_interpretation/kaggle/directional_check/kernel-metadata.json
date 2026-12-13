@@ -1,0 +1,16 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-directional-check",
+  "title": "Thesis Arm Directional Check",
+  "code_file": "thesis-arm-directional-check.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-arm-spatial-correspondence",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery"
+  ]
+}

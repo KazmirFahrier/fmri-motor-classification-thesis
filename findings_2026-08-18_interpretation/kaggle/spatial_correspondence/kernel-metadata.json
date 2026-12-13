@@ -1,0 +1,20 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-spatial-correspondence",
+  "title": "Thesis Arm Spatial Correspondence",
+  "code_file": "thesis-arm-spatial-correspondence.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-ns32-shard0",
+    "kazmirfahrierniloy/thesis-ns32-shard1",
+    "kazmirfahrierniloy/thesis-ns32-shard2",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery",
+    "kazmirfahrierniloy/thesis-arm-functional-alignment",
+    "kazmirfahrierniloy/thesis-arm-regional-removal"
+  ]
+}

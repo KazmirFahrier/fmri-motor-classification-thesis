@@ -1,0 +1,18 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-response",
+  "title": "Thesis Arm Response",
+  "code_file": "arm_response_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-t12-offset0-shard0",
+    "kazmirfahrierniloy/thesis-t12-offset0-shard1",
+    "kazmirfahrierniloy/thesis-t12-offset0-shard2",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery"
+  ]
+}

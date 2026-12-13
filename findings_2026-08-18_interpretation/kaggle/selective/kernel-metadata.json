@@ -1,0 +1,16 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-selective",
+  "title": "Thesis Arm Selective",
+  "code_file": "selective.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-arm-response",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery"
+  ]
+}

@@ -19,11 +19,11 @@ def format_value(value: float | None) -> str:
 def build_rows(closeout: dict, confirmation: dict, paired: dict) -> list[dict]:
     frozen = closeout["frozen_results"]
     q1 = confirmation["completed_evidence"]
-    nested_smoothing = q1["nested_native_smoothing_24"]
     nested_grid = q1["nested_spatial_grid"]
+    joint = q1["joint_preprocessing_nested"]
     pair_rows = paired["comparisons"]
 
-    return [
+    rows = [
         {
             "analysis": "Legacy pooled neural model",
             "protocol": "pooled historical split",
@@ -58,7 +58,7 @@ def build_rows(closeout: dict, confirmation: dict, paired: dict) -> list[dict]:
             "metric": "subject mean balanced accuracy",
             "all_62": pair_rows["independent|all62"]["comparison_mean"],
             "qc_60": pair_rows["independent|qc60"]["comparison_mean"],
-            "role": "primary internal conventional model",
+            "role": "earlier narrower preprocessing comparison",
         },
         {
             "analysis": "Nested spatial grid plus linear SVM",
@@ -97,6 +97,24 @@ def build_rows(closeout: dict, confirmation: dict, paired: dict) -> list[dict]:
             "role": "secondary transductive conventional model",
         },
         {
+            "analysis": "Joint nested spatial preprocessing plus linear SVM",
+            "protocol": "independent repeated nested folds",
+            "test_information": "unlabeled target run centering and detrending",
+            "metric": "subject mean balanced accuracy",
+            "all_62": joint["independent_subject_mean_balanced_accuracy"],
+            "qc_60": joint["qc60_independent_subject_mean_balanced_accuracy"],
+            "role": "final bounded internal comparison; external evidence pending",
+        },
+        {
+            "analysis": "Joint nested spatial preprocessing plus assignment",
+            "protocol": "complete run balanced assignment",
+            "test_information": "target run adaptation and known class composition",
+            "metric": "subject mean balanced accuracy",
+            "all_62": joint["complete_run_subject_mean_balanced_accuracy"],
+            "qc_60": joint["qc60_complete_run_subject_mean_balanced_accuracy"],
+            "role": "secondary transductive joint comparison",
+        },
+        {
             "analysis": "Five run arm calibration",
             "protocol": "independent personalized prediction",
             "test_information": "five labeled target subject runs",
@@ -106,18 +124,27 @@ def build_rows(closeout: dict, confirmation: dict, paired: dict) -> list[dict]:
             "role": "labeled personalization",
         },
     ]
+    for row in rows:
+        # Historical holdouts must not be mislabeled as an all participant score.
+        row["value"] = row.pop("all_62")
+        row["evaluation_population"] = (
+            "historical pooled validation split" if row["analysis"] == "Legacy pooled neural model"
+            else "historical participant holdout" if row["analysis"] == "Legacy neural subject holdout"
+            else "all 62 participants; see prediction protocol"
+        )
+    return rows
 
 
 def write_csv(rows: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow(
                 {
                     **row,
-                    "all_62": format_value(row["all_62"]),
+                    "value": format_value(row["value"]),
                     "qc_60": format_value(row["qc_60"]),
                 }
             )
@@ -129,8 +156,9 @@ def write_markdown(rows: list[dict], path: Path) -> None:
         "Protocol",
         "Test information",
         "Metric",
-        "All 62",
+        "Reported Value",
         "QC60",
+        "Evaluation Population",
         "Role",
     ]
     lines = [
@@ -146,8 +174,9 @@ def write_markdown(rows: list[dict], path: Path) -> None:
                     row["protocol"],
                     row["test_information"],
                     row["metric"],
-                    format_value(row["all_62"]),
+                    format_value(row["value"]),
                     format_value(row["qc_60"]),
+                    row["evaluation_population"],
                     row["role"],
                 ]
             )

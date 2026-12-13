@@ -1,0 +1,24 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-adaptive-personal",
+  "title": "Thesis Arm Adaptive Personal",
+  "code_file": "thesis-arm-adaptive-personal.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-nativesmooth-shard0",
+    "kazmirfahrierniloy/thesis-nativesmooth-shard1",
+    "kazmirfahrierniloy/thesis-nativesmooth-shard2",
+    "kazmirfahrierniloy/thesis-ns32-shard0",
+    "kazmirfahrierniloy/thesis-ns32-shard1",
+    "kazmirfahrierniloy/thesis-ns32-shard2",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery",
+    "kazmirfahrierniloy/thesis-arm-functional-alignment",
+    "kazmirfahrierniloy/thesis-arm-calibration-efficiency",
+    "kazmirfahrierniloy/thesis-arm-personal-boundary"
+  ]
+}

@@ -1,6 +1,65 @@
 # Current Status
 
-Last updated: 2026-07-13.
+Last updated: 2026-12-13.
+
+[Arm response reconstruction](ARM_RESPONSE.md) and
+[selective personalization](SELECTIVE.md) completed on Kaggle.
+Neither switch rule reliably recovered persistent errors while preserving
+correct decisions. Keep the frozen decoder. The first run excess remains unexplained.
+
+## Current Confirmation Audit
+
+Frozen prediction recovery version 1 completed and reproduced all 30 folds.
+The [arm error audit](ARM_ERROR_AUDIT.md) found poorer discrimination in run 1
+and a repeatable participant specific direction of confusion.
+The [first run audit](FIRST_RUN_AUDIT.md) traces the excess to persistent
+arm swaps. The [matched image audit](MATCHED_ARM_PAIRS.md) found greater
+within event pattern stability in errors across 67 pairs, with no clear
+increase in estimated head motion. The [regional audit](ARM_SPECIFICITY.md)
+found weaker movement evidence despite that stability, with no established
+visual explanation. The [movement specific comparison](MOVEMENT_SPECIFIC.md)
+completed all 30 folds. Arm accuracy reached 82.96% versus 82.49% with
+uncertain improvement and slightly lower upper arm recall.
+[Personal functional alignment](FUNCTIONAL_ALIGNMENT.md) with five labeled
+runs improved upper arm recall from 79.46% to 84.81%. This is a separate
+personalization result. [Calibration efficiency](CALIBRATION_EFFICIENCY.md)
+found 83.75% upper arm recall with two labeled runs averaged across choices.
+The chronological run 6 gap exceeded the planning tolerance.
+[Unlabeled alignment](UNLABELED_ALIGNMENT.md) reached 82.82% upper arm
+recall using five runs with pseudo labels. Neither unlabeled approach
+met the tolerance versus labeled alignment.
+[Semi supervised alignment](SEMISUPERVISED_ALIGNMENT.md) met the planning
+tolerance with two labeled runs plus two or three unlabeled runs, with
+little average gain over two labeled alone. See
+[spatial correspondence](SPATIAL_CORRESPONDENCE.md) for the 139 persistent
+errors. Overall anatomical mismatch was weakly associated with errors.
+Score separation and directional preference tracked errors on separate runs.
+[Personal boundaries](PERSONAL_BOUNDARY.md) improved pooled arm accuracy
+to 87.70% with five labeled runs but did not establish a two run upper
+arm gain over alignment alone. [Adaptive personalization](ADAPTIVE_PERSONAL.md)
+did not improve on fixed D at one, two or five labeled runs.
+[Personal timing](PERSONAL_TIMING.md) gained 0.26 percentage points of
+arm accuracy with two runs but only 0.04 in the chronological comparison. See
+[the recovery protocol](PREDICTION_RECOVERY_2026-09-26.md) and
+[external execution gates](EXTERNAL_EXECUTION_GATES_2026-09-26.md).
+
+The completed joint preprocessing comparison has been recovered and its summaries
+validated: independent fold mean balanced accuracy `0.8627083333`, complete run
+assignment `0.8929482323`. Historical smoke observed folds reconstruct exactly.
+All 372 public event schedules confirm mirrored repetitions. The old unrestricted
+shuffle fails to preserve this design and is diagnostic only. The amended conditional
+null completed all 200 draws over six folds. Observed balanced accuracy was
+`0.8642045455`, null mean `0.4075582386`, and null maximum `0.4351325758`.
+No draw reached the observed score; the plus one p value is `1/201 = 0.0049751244`.
+All observed fold scores and selections reconstruct exactly, and progress agrees
+with the final artifact. Retrieved Kaggle source matches the frozen code hash.
+This is conditional evidence beyond the preserved schedule, not a nominal 25 percent
+chance test or a replacement for the 30 fold headline estimate. Records are tracked in
+`findings_2026-08-18_interpretation/experiments/q1_confirmation.results.json`.
+External HCP access is not established. The manuscript remains a working draft.
+See [the dated audit](CONFIRMATION_AUDIT_2026-09-25.md) for evidence and limitations.
+
+## Historical July Closeout
 
 This repository records the completed full-dataset investigation and frozen confirmation state for 4-class motor-task fMRI classification. The unpublished manuscript and private paper PDFs are intentionally not part of this public repo.
 
@@ -8,7 +67,8 @@ Broad discovery is closed. See [Investigation Closeout](INVESTIGATION_CLOSEOUT.m
 
 ## Kaggle Run Archive
 
-No thesis modeling run is active. The entries below are completed historical lanes; the legacy neural lane must not be resumed.
+The entries below are completed historical lanes, not a live account inventory;
+the legacy neural lane must not be resumed.
 
 | Experiment | Kaggle kernel | Status | Purpose |
 | --- | --- | --- | --- |

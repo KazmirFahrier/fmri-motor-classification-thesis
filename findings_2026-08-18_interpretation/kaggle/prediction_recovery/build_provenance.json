@@ -1,0 +1,11 @@
+{
+  "purpose": "Frozen reproduction and descriptive error audit, not new tuning",
+  "expected_record_sha256": "dcd2b3e38162626aff399cda855b409ed9acb5d1bc052744501e7a94afca9289",
+  "sources": {
+    "findings_2026-08-18_interpretation/kaggle/joint_preprocessing_nested/thesis-joint-preprocessing-nested.py": "d7c16a62717803b8e20bb45f04b012535ddd7e9cbc4a8ae7a7feaa1d1e7d5723",
+    "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json": "ccd84904efe2ce0f235cc42f862f80ade5a4c7e262c7da688447e9a5631ea7c2",
+    "findings_2026-08-18_interpretation/kaggle/design_aware_pipeline_null/build_provenance.json": "0c096c3bdc2421ddcbf50fc1d951326cf3736f2d8f3226de35555782f02181cc",
+    "scripts/prediction_recovery_checks.py": "a9f3b5a0e23e4971c7f4045aef939599722229c13e07023878120d5b7e655efb"
+  },
+  "code_sha256": "d6ea4f6d860adabc99ee4a0c4810209cd6da1500b9cde06a59f2f256f7182db3"
+}

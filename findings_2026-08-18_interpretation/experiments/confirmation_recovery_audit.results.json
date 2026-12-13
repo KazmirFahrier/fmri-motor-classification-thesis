@@ -1,0 +1,48 @@
+{
+  "status": "retrieved_summary_checks_passed",
+  "fresh_model_fit_performed": false,
+  "publication_ready": false,
+  "joint_metrics": {
+    "independent": {
+      "fold_mean_balanced_accuracy": 0.8627083333333333,
+      "subject_mean_balanced_accuracy": 0.8631048387096774,
+      "qc60_subject_mean_balanced_accuracy": 0.8829166666666667
+    },
+    "balanced": {
+      "fold_mean_balanced_accuracy": 0.8929482323232323,
+      "subject_mean_balanced_accuracy": 0.8932795698924731,
+      "qc60_subject_mean_balanced_accuracy": 0.9128472222222223
+    }
+  },
+  "subject_count_in_summaries": 62,
+  "maximum_null_observed_fold_difference": 0.0,
+  "rounded_anchor_absolute_errors": {
+    "grid24_sigma0.0": 3.98989898990898e-05,
+    "grid32_sigma0.0": 1.717171717152688e-05,
+    "grid48_sigma0.0": 4.0909090909257984e-05
+  },
+  "null_permutations": 2,
+  "null_p_value": 0.3333333333333333,
+  "null_is_smoke_only": true,
+  "planned_full_null_numerical_gate_passed": true,
+  "historical_null_launch_allowed": false,
+  "historical_null_design": "unrestricted shuffling violates verified mirrored acquisition structure",
+  "limitations": [
+    "Summary checks do not independently verify raw events, labels or split isolation.",
+    "Joint output omits per event predictions and per fold selected candidates.",
+    "The null targets six seed 11 folds, not the 30 fold headline statistic.",
+    "The historical within run shuffle does not preserve the published acquisition design.",
+    "Nested selection does not remove selection across the exploratory research history.",
+    "External replication and raw artifact reproduction remain outstanding."
+  ],
+  "sources": {
+    "joint": {
+      "filename": "joint_preprocessing_nested.raw.json",
+      "sha256": "ccd84904efe2ce0f235cc42f862f80ade5a4c7e262c7da688447e9a5631ea7c2"
+    },
+    "null": {
+      "filename": "exact_pipeline_null_smoke.raw.json",
+      "sha256": "c66985bd93af91a15990cd02b4502c2f49c7d4b632b8ddb7145454fa4586139f"
+    }
+  }
+}

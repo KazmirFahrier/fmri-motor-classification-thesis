@@ -1,0 +1,19 @@
+{
+  "experiment_id": "frozen_joint_prediction_recovery",
+  "status": "complete_predictions_audited",
+  "status_checked_date": "2026-12-12",
+  "kaggle_kernel": "kazmirfahrierniloy/thesis-frozen-prediction-recovery",
+  "kernel_version": 1,
+  "enable_gpu": false,
+  "purpose": "Frozen reproduction and descriptive error audit, not model improvement",
+  "code_sha256": "d6ea4f6d860adabc99ee4a0c4810209cd6da1500b9cde06a59f2f256f7182db3",
+  "protocol_path": "docs/PREDICTION_RECOVERY_2026-09-26.md",
+  "outer_folds": 30,
+  "subjects": 62,
+  "events": 2976,
+  "expected_predictions_per_rule": 14880,
+  "required_outputs": ["prediction_recovery.json", "prediction_recovery.audit.json"],
+  "observed_reproduction": {"folds_reconstructed": 30, "predictions_per_rule": 14880, "prediction_sha256": "ce8dcef75029086cdf53c125194cba9ecc511addfe6f02725d07acbc1c7b2528"},
+  "error_audit": "docs/ARM_ERROR_AUDIT.md",
+  "decision": "Inspect errors only after all reconstruction guards pass; do not retune from these results"
+}

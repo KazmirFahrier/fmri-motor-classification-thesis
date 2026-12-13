@@ -1,0 +1,22 @@
+{
+  "protocol_amendment": "2026-09-25; after historical smoke outcomes were inspected",
+  "code_sha256": "6ec1ff902c0700f5c22c8707d8f0909a49c506996f662f32afe23f4d2adb19bf",
+  "base_sha256": "e8097541c55ee898b68b35a480cd6f28ac18b7d06af1421da2b6a2ceb5b68f0b",
+  "helper_sha256": "e0602cc04cef755684d36072484d9974ed32b58c57afbc83480ea5b6e0583121",
+  "schedule_sha256": "684bdb36d851238a76728a95f7b97f680e52766ee3c22b42caaa9f47c0aa70fd",
+  "expected_record_sha256": "dcd2b3e38162626aff399cda855b409ed9acb5d1bc052744501e7a94afca9289",
+  "changes": [
+    "conditional label randomization",
+    "200 draws",
+    "record and observed fold guards",
+    "partial fold output and provenance"
+  ],
+  "unchanged": [
+    "nine candidates",
+    "C=0.0001",
+    "six seed 11 outer folds",
+    "four inner folds",
+    "target run preprocessing",
+    "observed selection and fitting"
+  ]
+}
