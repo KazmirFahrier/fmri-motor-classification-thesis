@@ -1,10 +1,10 @@
-# Preprocessing Dominates Decoder Architecture in Subject Independent Motor Task fMRI
+# Target Run Adaptation and Spatial Preprocessing in Subject Independent Motor Task fMRI
 
 Working manuscript. Not submission ready until every item marked `PENDING` is resolved.
 
 ## Abstract
 
-Subject independent decoding of task functional magnetic resonance imaging is vulnerable to optimistic validation and to preprocessing choices that silently use test set structure. We performed a leakage aware investigation of motor task decoding in the complete OpenNeuro `ds004044` cohort of 62 participants, 372 runs, and 2,976 four class movement events. Historical pooled and subject wise neural baselines remained near chance on the full cohort. In 30 repeated nested subject folds, a linear support vector machine using unlabeled target run centering and nested native Gaussian smoothing reached `0.8639` independent balanced accuracy. Its paired subject level gain over a previously frozen temporal hierarchy was `0.0326`, with a 95 percent bootstrap interval from `0.0159` to `0.0497`, while the hierarchy itself did not reliably exceed a preprocessing matched linear classifier. Enforcing the known complete run composition increased balanced accuracy to `0.8959`, but this was a design constrained transductive result rather than ordinary independent prediction. Twelve condition decoding reached `0.6838` against chance `0.0833`, indicating that the effect is not limited to a selected four class subset. `PENDING: exact pipeline permutation result and external HCP mechanism replication.` These findings identify target run adaptation and spatial scale, rather than decoder complexity, as the dominant determinants of transferable performance and provide explicit reporting rules for independent, transductive, and personalized motor task decoding.
+Subject independent decoding of task functional magnetic resonance imaging is vulnerable to optimistic validation and to preprocessing choices that use test set structure. We investigated motor task decoding in the complete OpenNeuro `ds004044` cohort of 62 participants, 372 runs, and 2,976 four class movement events. Historical pooled and subject wise neural baselines remained near chance. In 30 repeated nested subject folds, joint selection of spatial grid and smoothing for a linear support vector machine reached `0.8627` independent balanced accuracy and `0.8929` with complete run balanced assignment. Both estimates use unlabeled target run centering and event time detrending; neither establishes online prediction. An earlier, narrower smoothing comparison reached `0.8639`, with paired subject level gain `0.0326` over a frozen temporal hierarchy and a 95 percent bootstrap interval from `0.0159` to `0.0497`. The hierarchy did not show a statistically resolved advantage over a preprocessing matched linear classifier, which does not establish equivalence. Twelve condition decoding reached `0.6838` descriptively. A 200 draw conditional permutation test preserving condition sets and mirrored repetitions yielded six fold observed balanced accuracy `0.8642`, null mean `0.4076`, maximum `0.4351`, and plus one p value `1/201`. `PENDING: external replication.` These results motivate careful reporting of preprocessing and test information requirements. Extensive exploration of this cohort limits confirmatory claims, and architectural or external generalization conclusions remain unestablished.
 
 Keywords: functional MRI; motor decoding; multivariate pattern analysis; preprocessing; subject generalization; transduction; reproducibility
 
@@ -12,9 +12,9 @@ Keywords: functional MRI; motor decoding; multivariate pattern analysis; preproc
 
 * Full cohort neural baselines remain near chance under subject separation
 * Nested native smoothing yields `0.8639` independent balanced accuracy
-* Run adaptation and spatial scale dominate decoder architecture
+* Joint nested spatial preprocessing yields `0.8627` independent balanced accuracy
 * Design constrained assignment is reported separately from prediction
-* Twelve motor conditions decode at more than eight times chance
+* Twelve motor conditions extend the analysis beyond the four class subset
 
 ## 1 Introduction
 
@@ -24,7 +24,7 @@ The initial version of this project used a hybrid three dimensional convolutiona
 
 The investigation produced three questions. First, which operations create genuinely transferable signal across participants? Second, does a specialized decoder improve on a conventional linear model when preprocessing is matched? Third, how much apparent performance comes from independent prediction versus unlabeled test run adaptation or known run composition?
 
-We answer these questions using repeated nested participant validation, paired participant inference, negative controls, and a full twelve condition analysis. The primary contribution is methodological: target run normalization and native spatial smoothing account for most of the recoverable performance, while decoder architecture contributes little after a fair comparison. We therefore advocate explicit separation of independent prediction, transductive preprocessing, design constrained assignment, and labeled personalization.
+We investigate these questions using repeated nested participant validation, paired participant inference, historical negative controls, and a full twelve condition analysis. The intended contribution is methodological: quantify the sensitivity of decoding to preprocessing and test information requirements. The available comparisons do not isolate architecture effects across all pipelines. We distinguish independent label decisions, transductive preprocessing, design constrained assignment, and labeled personalization.
 
 ## 2 Methods
 
@@ -32,19 +32,19 @@ We answer these questions using repeated nested participant validation, paired p
 
 The primary cohort is OpenNeuro `ds004044` version `2.0.3`. The verified analysis set contains 62 participants, six runs per participant, 372 runs, and 2,976 four class events. Each complete run contains two events from each of four movement classes: left leg, right leg, forearm, and upper arm. The full task contains twelve movement conditions and is analyzed separately to test whether conclusions from the four class subset generalize across the broader somatotopic design.
 
-All 62 participants define the primary cohort. Participants `sub-42` and `sub-52` form a prespecified QC sensitivity analysis because independent acquisition and response audits identified unstable run level class topography. They are never removed from the primary estimate based on classifier error.
+All 62 participants define the primary cohort. Participants `sub-42` and `sub-52` define the QC60 sensitivity analysis following exploratory acquisition and response audits. This exclusion was fixed for subsequent comparisons, but was not selected independently of cohort exploration. Neither participant is removed from the primary estimate.
 
 ### 2.2 Event representation
 
 Continuous event sequences were extracted using the frozen hemodynamic offset and length configuration. The four class artifact contains 48 events per participant, eight temporal samples per event, and 13,824 spatial features per sample. Artifact validation confirmed all subjects, labels, run records, tensor shapes, and hashes before modeling.
 
-The primary conventional representation averages the frozen response window after target run preprocessing. Native Gaussian smoothing is applied before spatial resampling. Every operation that uses estimated parameters is fitted inside the relevant training partition.
+The primary conventional representation averages the frozen response window after target run preprocessing. Native Gaussian smoothing is applied before spatial resampling. Feature standardization and classifier fitting use training participants only. Target run centering and linear event time detrending are exceptions: they estimate nuisance terms from the unlabeled events of each run separately at every lag, including held out runs.
 
 ### 2.3 Prediction protocols
 
 Independent prediction assigns each event label from its feature vector without enforcing test class counts. This is the primary protocol.
 
-Target run centering uses the unlabeled collection of events from a test run to remove its run mean. It is therefore described as test run adaptation rather than fully inductive preprocessing.
+Target run centering removes the run mean and linear event time detrending projects out the trend across events, separately at each lag. Both use the unlabeled collection of events from a test run. They are test run adaptation rather than fully inductive preprocessing. The independent decision rule alone does not make the pipeline valid for incomplete or online input.
 
 Balanced assignment uses the known fact that a complete run contains exactly two events per class. It selects the maximum score assignment satisfying that composition. This is a design constrained transductive protocol and is secondary.
 
@@ -52,9 +52,9 @@ Repetition consistency additionally uses paired repetition structure within a co
 
 ### 2.4 Validation and model selection
 
-The internal confirmation uses 30 outer participant folds and four inner participant folds. No participant appears in both training and validation within any outer or inner split. Candidate preprocessing and classifier parameters are selected using inner independent balanced accuracy only. Outer results are pooled after all folds complete.
+The internal comparison uses six outer participant folds under each of five seeds (11, 23, 37, 51, 71), giving 30 evaluations, with four inner participant folds. The split construction groups by participant. Preprocessing candidates are selected using inner independent balanced accuracy only; SVM regularization is fixed. These repeated evaluations do not represent 30 independent cohorts. The September recovery checked stored summaries, not fresh fitting or raw split manifests.
 
-The primary classifier is a class balanced linear support vector machine. The final bounded preprocessing comparison includes native smoothing candidates on `24^3` and `32^3` grids and the unsmoothed `48^3` winner. No additional internal candidate may be added after the joint confirmation outcome is visible.
+The internal conventional classifier is a linear SVC evaluated through an exact precomputed linear kernel, with fixed `C=0.0001` and default uniform class weights. The nine candidate representations comprise native smoothing on `24^3` and `32^3` grids and unsmoothed `48^3`. Candidates are evaluated in fixed order, which also breaks selection ties. No additional candidate may be added after joint outcomes are visible. The candidate families themselves followed extensive cohort exploration; inner selection does not remove that research level adaptivity.
 
 ### 2.5 Comparators
 
@@ -64,11 +64,11 @@ Comparators include the historical pooled neural model, the historical subject w
 
 The unit of paired inference is participant mean balanced accuracy across repeated held out appearances. Confidence intervals use 20,000 paired participant bootstrap draws with seed `20260824`. The primary result includes all 62 participants, with QC60 reported as sensitivity analysis.
 
-`PENDING:` the final selected conventional pipeline will receive 200 within run label permutations. Each permutation must repeat inner preprocessing and classifier selection. The empirical one sided p value uses the standard plus one correction.
+The historical two permutation smoke used unrestricted within run shuffles. A September schedule audit verified that all 372 runs have condition sets and mirrored repetitions, which those shuffles break. The historical null is not treated as confirmatory. The completed amended 200 draw conditional null preserves set membership and jointly exchanges labels across mirrored repetitions. Every draw repeats inner preprocessing selection with fixed SVM settings. It tests the six seed 11 fold mean, not the 30 fold headline statistic. Its null need not equal nominal chance. The dated amendment follows inspection of smoke outcomes and is not an original preregistration; see `docs/CONFIRMATION_AUDIT_2026-09-25.md`.
 
 ### 2.7 External mechanism replication
 
-The HCP Young Adult 2025 motor task is prespecified as an external mechanism replication. Its genuine five classes are left finger, right finger, left toe, right toe, and tongue. It does not reproduce the original forearm and upper arm labels and will not be presented as exact label replication. Families remain inside a single fold, and only independent prediction is primary. The complete frozen protocol appears in `docs/HCP_EXTERNAL_REPLICATION_PROTOCOL.md`.
+The HCP Young Adult 2025 motor task is proposed as external mechanism replication. Its five classes are left finger, right finger, left toe, right toe, and tongue. It does not reproduce the original forearm and upper arm labels. Access is not established. The August protocol in `docs/HCP_EXTERNAL_REPLICATION_PROTOCOL.md` remains archived; its unresolved family inference and representation details require an explicit amendment before external outcome access. Refitting on an external cohort would test algorithmic replication, not transfer of a source trained classifier.
 
 ### 2.8 Ethics, data, and code
 
@@ -82,7 +82,10 @@ The study reuses public deidentified datasets under their respective data use te
 subject decoding is separated from complete run design constrained decoding. Panel C
 shows paired subject bootstrap intervals for nested native smoothing minus the frozen
 temporal hierarchy. The independent intervals exclude zero, whereas the assignment
-intervals do not.
+intervals do not. Panel C concerns the earlier smoothing comparison, not the joint
+comparison. Bars combine historical holdout, fold mean and subject mean estimates
+as identified in the benchmark table; they are not matched causal architecture
+contrasts. Legacy holdout performance is not an all participant evaluation.
 
 ### 3.1 Historical high accuracy does not reproduce on the full cohort
 
@@ -92,7 +95,7 @@ The full cohort pooled legacy model ended at accuracy `0.2629` and balanced accu
 
 The frozen nested temporal hierarchy reached independent accuracy `0.8314`. The design constrained complete run decoder reached balanced accuracy `0.8948`, and the conservative mean window hierarchy reached `0.8752`.
 
-When the linear support vector machine received the same smoothing used by the hierarchy, the hierarchy advantage fell to `0.0040`, with a 95 percent interval from `-0.0119` to `0.0198`. Decoder superiority therefore did not survive preprocessing matching.
+When the linear support vector machine received the same smoothing used by the hierarchy, the hierarchy advantage fell to `0.0040`, with a 95 percent interval from `-0.0119` to `0.0198`. This comparison does not establish superiority or equivalence; no equivalence margin was specified.
 
 ### 3.3 Nested native smoothing improves independent decoding
 
@@ -102,33 +105,37 @@ At participant level, nested smoothing improved over the frozen hierarchy by `0.
 
 ### 3.4 Spatial resolution remains an active representation variable
 
-Nested selection among `16^3`, `24^3`, `32^3`, and `48^3` unsmoothed grids selected `48^3` in all 30 outer folds and reached independent balanced accuracy `0.8447`. `PENDING:` report the final joint nested result across grid and native smoothing families after its validation anchors pass.
+Nested selection among `16^3`, `24^3`, `32^3`, and `48^3` unsmoothed grids selected `48^3` in all 30 outer folds and reached independent balanced accuracy `0.8447`. The recovered joint comparison reaches fold mean balanced accuracy `0.8627083333` independently and `0.8929482323` with assignment. Its subject means are `0.8631048387` and `0.8932795699`, respectively. All 62 subject entries are present for each rule. All three unsmoothed anchors reconstruct their published four decimal values. The six observed smoke folds agree exactly with the corresponding joint folds. The joint candidate counts are six for grid24 sigma1.1, eleven for grid24 sigma1.4, eleven for grid32 sigma1.4, and two for grid32 sigma1.8. These summary checks are not a fresh model reproduction.
 
 ### 3.5 Full task decoding and representational controls
 
-Independent twelve condition decoding reached `0.6838` against nominal chance `0.0833` and an empirical within run null mean `0.0832`. A preprocessing matched smoothed result reached `0.7040`. Cross contrast laterality transfer was above its permutation null in both directions, supporting shared representational structure rather than a four class artifact.
+Independent twelve condition decoding reached `0.6838` against nominal chance `0.0833` and a historical within run shuffled mean `0.0832`. A preprocessing matched smoothed result reached `0.7040`. These are descriptive internal results. The twelve condition and cross contrast permutation analyses also require an exchangeability audit before their null distributions support inferential claims; nominal chance alone does not address the acquisition schedule.
 
-### 3.6 External replication
+### 3.6 Design preserving conditional null
+
+All 200 draws completed across six outer folds. Observed balanced accuracy was `0.8642045455`; the conditional null mean was `0.4075582386`, population standard deviation `0.0133238923`, and maximum `0.4351325758`. Zero draws reached the observed score, giving the plus one p value `(0 + 1)/(200 + 1) = 0.0049751244`. This is the finite Monte Carlo resolution, not a zero p value or evidence for a smaller reported p value. The observed fold scores and selected candidates exactly reconstruct the archived smoke; scores also match the six overlapping joint folds. Progress and final outputs agree, the event record digest matches the public schedule audit, and the retrieved script hash matches the frozen source. This supports within set label information beyond the preserved schedule under the amended conditional test. It does not replace the 30 fold estimate, erase cohort exploration, or demonstrate external generalization.
+
+### 3.7 External replication
 
 `PENDING: HCP five class and four class results, exclusions, family grouped folds, paired contrasts, and exact pipeline null.`
 
 ## 4 Discussion
 
-The central result is not that a complex decoder solved motor task fMRI. It is that preprocessing choices determine whether subject independent signal is visible at all. A conventional linear classifier with target run adaptation and nested native smoothing outperformed the previously frozen hierarchy, while the hierarchy offered no reliable benefit when both methods received the same representation.
+The observed results show that conventional decoding with target run adaptation can perform well in this cohort. The narrower nested smoothing comparison exceeded the frozen hierarchy, but this changes representation as well as classifier. It does not identify smoothing alone as the cause of the difference. Matched comparisons did not resolve a hierarchy advantage, without proving equivalence or general architectural inferiority.
 
 This conclusion changes how the headline accuracy should be interpreted. The independent `0.8639` estimate still relies on unlabeled target run centering. It is suitable when an entire unlabeled run is available before prediction, but it is not an online event by event decoder. The `0.8959` result assumes the complete run class composition and is more transductive still. Neither number should be described without its information requirement.
 
-The negative neural baselines are scientifically useful. They demonstrate that architecture scale cannot compensate for a validation or representation mismatch. The full cohort also exposes participant heterogeneity hidden by small subset evaluation, including two participants with unstable run level class topography that persists across independent acquisition and response audits.
+The negative neural baselines document failures of those implementations and protocols. They do not establish that neural models generally fail or cannot benefit from the corrected representation. The full cohort also exposes participant heterogeneity, including two participants with unstable run level class topography in the exploratory audits.
 
 The twelve condition result argues that the recovered signal is broader than the selected four labels. However, all internal results come from one cohort. External HCP analysis tests whether the preprocessing mechanism transfers to a different motor design, not whether forearm and upper arm labels can be manufactured from finger and toe movements.
 
 ### 4.1 Limitations
 
-The primary preprocessing uses unlabeled test run data. The balanced decoder additionally uses known class counts. The cohort has repeated observations but only 62 participants. The custom model space was explored extensively before the final confirmation was frozen. Stability maps describe predictive feature consistency but do not establish anatomical causality. Exact four label external replication is unavailable.
+The primary preprocessing uses unlabeled test run data, including future events relative to any online decision. Balanced assignment additionally uses known class counts. The cohort has repeated observations but only 62 participants. Repeated nested validation does not correct every choice made during extensive exploration of the same cohort. QC60 is an exploratory sensitivity stratum. The original null ignored the mirrored acquisition structure; the completed replacement conditional test answers a narrower question and has finite resolution of `1/201`. Stability maps describe predictive feature consistency but do not establish anatomical causality. No exact four label external replication has been identified, and no external prediction result is available.
 
 ### 4.2 Conclusion
 
-Leakage aware subject validation changes both the measured performance and the scientific conclusion of motor task decoding. In this cohort, target run adaptation and native smoothing matter more than decoder architecture. Reporting the information used at test time, matching preprocessing across models, and preserving full cohort negative controls are necessary for credible neuroimaging classification.
+Subject grouped validation, preprocessing controls, and disclosure of test information requirements materially change the interpretation of motor task decoding. The completed design preserving conditional test supports internal label information beyond the conditioned schedule. The evidence supports further confirmation of target run adaptation and spatial preprocessing, not a general claim that preprocessing dominates architecture. Independent external evidence remains necessary.
 
 ## Data And Code Availability
 
