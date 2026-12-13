@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-13.
 
+[Fine scale analysis](FINE_MOTOR.md) found more repeatable arm contrasts
+after smoothing in 62 selected scans, without a reliable matching gain
+on the 26 errors. Retain frozen preprocessing.
+
 [Regional patterns](MOTOR_REGIONS.md) showed no clear shift across six
 motor regions in the 26 matched errors. Finer spatial changes remain possible.
 
