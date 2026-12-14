@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-14.
 
+[Single trial GLM estimation](TRIAL_GLM.md) showed no reliable gain
+over matched windows. The blend reached 86.29% versus 86.31% frozen.
+
 [Arm representation learning](REPRESENTATIONS.md) completed all 30 folds.
 The five run blend reached 88.80% overall versus 88.92% for D5. Neither
 blend established improvement. Keep the previous benchmarks unchanged.
