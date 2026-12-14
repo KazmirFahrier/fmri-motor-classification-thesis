@@ -1,0 +1,13 @@
+{
+  "id": "kazmirfahrierniloy/thesis-external-filters",
+  "title": "Thesis External Filters",
+  "code_file": "source.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
