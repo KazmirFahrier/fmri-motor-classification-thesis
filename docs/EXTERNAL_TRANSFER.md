@@ -32,6 +32,39 @@ or class correspondence is assumed. Timing, fixed task order, motion and
 scanner effects could drive the source directions. No source performance
 claim is made. This is linear temporal representation transfer only.
 
+## Findings
+
+Both Kaggle jobs completed version 1. Frozen predictions and D5 controls
+passed on 30 folds, 62 people, 372 runs and 2976 target events.
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/external_transfer.results.json).
+These are pooled percentages on the target cohort. D5 uses five labeled
+runs; the other rows above D5 use no target participant labels.
+
+| Temporal weights | Overall | Arms | Forearm | Upper arm | Overall run 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original mean | 86.31 | 82.49 | 85.51 | 79.46 | 85.08 |
+| ds000114 | 69.74 | 73.76 | 78.15 | 69.38 | 71.98 |
+| ds005366 | 59.13 | 63.63 | 68.95 | 58.31 | 60.16 |
+| Pooled source | 66.16 | 71.05 | 75.78 | 66.32 | 69.23 |
+| Shuffled control | 86.33 | 82.63 | 85.75 | 79.52 | 85.32 |
+| D5 original | 88.92 | 87.70 | 89.46 | 85.94 | 88.79 |
+| D5 pooled source | 68.70 | 76.12 | 78.76 | 73.47 | 70.52 |
+| D5 shuffled control | 88.95 | 87.88 | 89.60 | 86.16 | 88.91 |
+
+Pooled transfer changed arm accuracy by −11.44 percentage points
+(95% interval −13.80 to −8.99) and overall accuracy by −20.15 points
+(−22.18 to −18.09). Under D5 the arm change was −11.59 points
+(−13.87 to −9.38). It fixed 56 of the 139 original persistent errors
+across every fit, but relative to D5 it corrected 788 decisions and lost
+3797 across repeated fits. Those decisions are not independent events.
+
+The pooled filter contrasts early with late samples, whereas the shuffled
+filter has positive weights throughout. The learned contrast may suppress
+sustained responses or capture source timing. This comparison does not
+isolate the cause. Do not select the shuffled control as a winner or
+infer that all external pretraining fails. Retain the original window and
+D5. Future transfer should preserve the mean rather than replace it.
+
 ## Target evaluation
 
 Freeze all temporal weights before target scoring. Reuse the original

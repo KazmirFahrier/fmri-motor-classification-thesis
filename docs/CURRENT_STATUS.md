@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-14.
 
+[External temporal pretraining](EXTERNAL_TRANSFER.md) on two auxiliary
+motor cohorts reduced arm discrimination on the thesis cohort. Keep the
+original mean and D5. This was not independent external validation.
+
 [Approximate surface screening](SURFACE_SCREEN.md) reached 86.40% overall
 and 80.01% on arms. No clear improvement over matched volume controls.
 Full resolution nonlinear surface projection remains untested.
