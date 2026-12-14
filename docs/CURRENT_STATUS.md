@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-14.
 
+[Approximate surface screening](SURFACE_SCREEN.md) reached 86.40% overall
+and 80.01% on arms. No clear improvement over matched volume controls.
+Full resolution nonlinear surface projection remains untested.
+
 [Single trial GLM estimation](TRIAL_GLM.md) showed no reliable gain
 over matched windows. The blend reached 86.29% versus 86.31% frozen.
 
