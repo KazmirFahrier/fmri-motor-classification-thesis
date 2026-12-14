@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-13.
 
+[Motor network diagnostics](MOTOR_NETWORKS.md) found stronger motor and
+sensory correlation for upper arm events but no reliable improvement in
+binary classification over activation alone. Frozen results are unchanged.
+
 [Fine scale analysis](FINE_MOTOR.md) found more repeatable arm contrasts
 after smoothing in 62 selected scans, without a reliable matching gain
 on the 26 errors. Retain frozen preprocessing.
