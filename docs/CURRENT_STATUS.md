@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-14.
 
+[Residual transfer](RESIDUAL_TRANSFER.md) reached 88.84% versus 88.92%
+for D5. No tested residual preserved every correct decision. Keep D5.
+
 [External temporal pretraining](EXTERNAL_TRANSFER.md) on two auxiliary
 motor cohorts reduced arm discrimination on the thesis cohort. Keep the
 original mean and D5. This was not independent external validation.

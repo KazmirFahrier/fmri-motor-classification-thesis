@@ -7,6 +7,34 @@ four class accuracy above 90 percent, paired improvement in arm discrimination
 and zero regressions relative to D5 as separate requirements. A regression
 is any D5 correct decision made incorrect, including in just one seed.
 
+## Results
+
+Version 1 completed all 30 folds. The frozen and D5 controls passed.
+[Aggregate results and fold choices](../findings_2026-08-18_interpretation/experiments/residual_transfer.results.json).
+Nonzero counts folds using extra information. Corrections and losses
+are relative to D5 across 14880 repeated decisions on 2976 events.
+
+| Rule | Overall % | Arms % | Run 6 overall % | Nonzero | Corrected | Lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| D5 | 88.92 | 87.70 | 88.79 | 0 | 0 | 0 |
+| Learned | 88.84 | 87.54 | 88.67 | 23 | 29 | 41 |
+| Protected | 88.89 | 87.65 | 88.75 | 6 | 0 | 4 |
+| Shuffled | 88.89 | 87.65 | 88.71 | 23 | 36 | 40 |
+| Fixed | 88.87 | 87.61 | 88.71 | 30 | 49 | 56 |
+
+Learned minus D5 was −0.08 percentage points overall (95% interval
+−0.23 to 0.06) and −0.16 for arms (−0.46 to 0.12). Four of five seed
+averages fell. Upper arm recall moved from 85.94% to 85.97%, forearm
+recall from 89.46% to 89.11%. The 41 losses affected 36 distinct events,
+including 15 previously correct in all fits. No rule consistently
+recovered an event that D5 missed in all fits. Of 139 original persistent
+swaps, learned recovered 30 consistently versus 31 for D5.
+
+The protected rule selected zero in 24 folds but still lost predictions
+on four distinct events. Inner preservation did not generalize. Retain D5;
+the residual avoided the large degradation from replacing the temporal
+mean but did not improve performance or meet the preservation criterion.
+
 ## Protocol
 
 Reuse the [external filters](EXTERNAL_TRANSFER.md) trained on two auxiliary
