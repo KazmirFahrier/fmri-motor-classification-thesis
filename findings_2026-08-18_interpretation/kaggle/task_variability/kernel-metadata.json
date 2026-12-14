@@ -1,0 +1,22 @@
+{
+  "id": "kazmirfahrierniloy/thesis-task-variability",
+  "title": "Thesis Task Variability",
+  "code_file": "task.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kazmirfahrierniloy/thesis-arm-aligned-pairs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-t12-offset0-shard0",
+    "kazmirfahrierniloy/thesis-t12-offset0-shard1",
+    "kazmirfahrierniloy/thesis-t12-offset0-shard2",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery",
+    "kazmirfahrierniloy/thesis-arm-regional-removal",
+    "kazmirfahrierniloy/thesis-arm-response"
+  ]
+}

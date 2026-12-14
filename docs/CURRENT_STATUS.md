@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-13.
 
+[Task variability and accuracy limits](TASK_VARIABILITY.md) found
+repeatable arm distinctions but no clear run 1 peak shift. A threshold
+chosen using test labels reached 89.15% overall versus 86.26% when
+calibrated on other runs. No universal dataset ceiling was identified.
+
 [Motor network diagnostics](MOTOR_NETWORKS.md) found stronger motor and
 sensory correlation for upper arm events but no reliable improvement in
 binary classification over activation alone. Frozen results are unchanged.
