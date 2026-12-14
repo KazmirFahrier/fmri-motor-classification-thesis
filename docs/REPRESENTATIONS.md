@@ -6,6 +6,33 @@ on pooled four class event accuracy. Report arms, both arm recalls, run 1
 arms and chronological run 6 separately. No balanced assignment. All
 methods preserve the frozen decisions for events predicted as legs.
 
+## Results
+
+Version 1 completed 30 folds on 62 participants. Both archived baselines
+passed replay. [Aggregate results](../findings_2026-08-18_interpretation/experiments/representations.results.json).
+Percent correct across 2976 events, including 1488 true arm events.
+
+| Rule | Overall | Arms | Forearm recall | Upper arm recall | Overall run 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen | 86.31 | 82.49 | 85.51 | 79.46 | 85.08 |
+| Contrast | 83.21 | 76.28 | 72.28 | 80.27 | 82.86 |
+| Identity | 86.32 | 82.51 | 85.08 | 79.95 | 85.00 |
+| Specific | 86.28 | 82.43 | 86.37 | 78.49 | 84.96 |
+| Blend | 86.36 | 82.58 | 85.43 | 79.73 | 84.96 |
+| D5 | 88.92 | 87.70 | 89.46 | 85.94 | 88.79 |
+| Blend5 | 88.80 | 87.47 | 89.44 | 85.51 | 88.75 |
+
+Blend5 was numerically below D5 in all five seeds. The overall difference
+was −0.11 percentage points (paired 95% interval −0.31 to 0.05).
+It corrected 33 decisions and broke 50 across repeated fits compared
+with D5. The uncalibrated blend gained 0.05 points versus frozen
+(−0.03 to 0.13). Neither establishes improvement or a 90% result.
+
+Contrast fixed 22 of 139 original persistent errors across all five fits
+but changed 65 previously always correct events to always wrong. D5 fixed
+31 and lost seven. Blend5 fixed 21 and lost four. Keep the prior models.
+The results apply to these fixed representations and mixing weights only.
+
 ## Fixed protocol
 
 Reuse 30 subject folds, prior inner candidate selection and scaling fit

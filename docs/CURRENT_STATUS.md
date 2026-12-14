@@ -1,6 +1,10 @@
 # Current Status
 
-Last updated: 2026-12-13.
+Last updated: 2026-12-14.
+
+[Arm representation learning](REPRESENTATIONS.md) completed all 30 folds.
+The five run blend reached 88.80% overall versus 88.92% for D5. Neither
+blend established improvement. Keep the previous benchmarks unchanged.
 
 [Task variability and accuracy limits](TASK_VARIABILITY.md) found
 repeatable arm distinctions but no clear run 1 peak shift. A threshold
