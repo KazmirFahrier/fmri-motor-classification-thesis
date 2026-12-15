@@ -37,6 +37,63 @@ preserving runs and seeds. Intervals are not adjusted for multiple
 comparisons. Report counts across five seeds, not independent events.
 Run 1 excess compares both wrong rates in run 1 versus runs 2 through 6.
 
+## Results
+
+[Version 3](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-arm-correlated)
+completed all 30 folds. [Aggregate results and private input checksum](../findings_2026-08-18_interpretation/experiments/correlated.results.json).
+Version 1 stopped at an unmatched demographic ID. Version 2 stopped at
+a bootstrap indexing error. Version 3 retains the full participant index
+and masks missing comparisons. No outcomes or model settings were changed.
+
+| Movement | Both wrong in same run | Both wrong across runs | Excess in points (95% interval) |
+| :--- | ---: | ---: | ---: |
+| Arms | 4.01% | 3.12% | 0.89 (0.10 to 1.81) |
+| Legs | 3.76% | 2.67% | 1.09 (0.24 to 2.06) |
+| All | 3.88% | 2.90% | 0.99 (0.33 to 1.72) |
+
+Of 3,720 arm pair decisions across seeds, 149 had both predictions wrong.
+In 128 of those, both predicted the same incorrect class. The excess in
+run 1 over later runs was 1.97 points (negative 1.71 to positive 6.16),
+so clustering cannot be attributed specifically to the first run.
+Shared calibration, run centering and detrending can also link errors.
+
+### Arm maps
+
+In the 21 people with eligible matched arm comparisons, the contrast
+below is both wrong minus both correct for the same movement. Units are
+differences in similarity, not accuracy points.
+
+| Measure | Difference | 95% interval |
+| :--- | ---: | ---: |
+| Intended template | −0.120 | −0.185 to −0.052 |
+| Other arm template | +0.095 | +0.004 to +0.177 |
+| Intended minus other | −0.215 | −0.312 to −0.122 |
+| Similarity between repetitions | −0.069 | −0.184 to +0.039 |
+| Early versus late coherence | +0.003 | −0.069 to +0.081 |
+
+The clearest association was loss of movement specificity, not increased
+similarity between the two repetitions themselves. Neither mean amplitude
+nor the amplitude gap clearly differed. The corresponding leg separation
+contrast was −0.097 (−0.207 to +0.013, 19 people). This is not a formal
+test of a difference between arms and legs.
+
+### Participants and execution
+
+Across all 62 people, greater personal arm separation correlated with
+fewer double errors (r = −0.298, interval −0.456 to −0.113). Average
+repetition similarity and coherence had no clear association. Among 61
+matched records aged 19 to 29, age (r = 0.181, −0.184 to +0.416) and
+recorded sex (female indicator r = −0.110, −0.390 to +0.121) were
+inconclusive. No demographics were imputed.
+
+Only four people in the selected scans had eligible motion contrasts.
+No motion effect is estimated. Neither these data nor the spatial
+associations establish what movement was performed. To distinguish
+execution from measurement, collect synchronized limb motion or muscle
+activity. To test pipeline dependence, compare shared versus separate
+preprocessing on the same repetitions before attributing clustering
+to physiology. Keep the personalized specialist frozen.
+
 ## Reproduction
 
 Use the private motion JSON files from the matched scan analysis and

@@ -1,6 +1,11 @@
 # Current Status
 
-Last updated: 2026-12-14.
+Last updated: 2026-12-15.
+
+[Correlated error analysis](CORRELATED_ERRORS.md) found weaker separation
+of personal movement patterns when both arm repetitions failed. Errors
+also clustered within runs after matching person and movement. Actual
+limb execution remains unmeasured. No change to the frozen models.
 
 [Repetition reliability](RELIABILITY.md) confirmed correlated errors.
 The combined veto protected two of three losses but blocked 43 fixes.
