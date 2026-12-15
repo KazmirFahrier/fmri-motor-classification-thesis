@@ -50,6 +50,18 @@ enters ridge but order confounding remains possible. No labels are
 substituted. The [exact external criteria](EXTERNAL_CONFIRMATION.md)
 remain unmet.
 
+### Retest results
+
+[Version 1 aggregate results](../findings_2026-08-18_interpretation/experiments/detail_retest.results.json).
+All ten session pairs completed, 150 test blocks. Nominal three class
+chance is 33.33%. Coarse means scored 40.67%, coarse curves 42.67%,
+voxel maps 44.00%, eight voxel maps 48.00% and gradients 41.33%.
+Eight maps versus one gained 4.00 points (paired 95% interval −4.67 to
++12.67). This does not establish a benefit. Looking up the training label
+by block position alone scored 100% because the schedule is fixed.
+Order is not an imaging result. Do not use this task as confirmation of
+arm specificity or claim timing independent movement decoding.
+
 ## Reproduction
 
 Use the verified historical atlas and authorized private inputs for the
