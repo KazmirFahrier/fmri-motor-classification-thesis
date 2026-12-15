@@ -23,9 +23,9 @@ tsv,fd=json.loads(payload)
 demo={row["participant_id"]:row for row in csv.DictReader(tsv.splitlines(),delimiter="\t")}
 subjects=np.unique(people)
 assert len(subjects)==62 and np.isfinite(spatial).all()
-age=np.array([float(demo[p]["age"]) for p in subjects])
-sex=np.array([demo[p]["sex"] for p in subjects])
-assert set(sex)=={"F","M"}
+age=np.array([float(demo.get(p,{}).get("age","nan")) for p in subjects])
+sex=np.array([demo.get(p,{}).get("sex","") for p in subjects])
+female=np.where(np.isin(sex,["F","M"]),(sex=="F").astype(float),np.nan)
 motion=np.full((len(y),3),np.nan)
 for name,events in fd.items():
     person=name.split("_")[0]
@@ -45,21 +45,26 @@ b=(~ok[:,second]).astype(float)
 both=a*b
 clean=(1-a)*(1-b)
 assert both.sum()==289
-report["participants"]=dict(n=62,age_range=[float(age.min()),float(age.max())],female=int((sex=="F").sum()))
+report["participants"]=dict(n=62,age_range=[float(np.nanmin(age)),float(np.nanmax(age))],female=int((sex=="F").sum()),
+                            demographic_records=int(np.isfinite(age+female).sum()))
 def estimate(x):
     valid=np.isfinite(x)
     assert valid.sum()>1
     w=weights[:,valid]
+    w=w[w.sum(1)>0]
     boot=(w@x[valid])/w.sum(1)
     return dict(mean=float(x[valid].mean()),n=int(valid.sum()),ci=np.quantile(boot,[.025,.975]).tolist())
 
 def association(x,z):
+    valid=np.isfinite(x+z)
+    x,z=x[valid],z[valid]
     def stat(w):
         mx=w@x
         mz=w@z
         return (w@(x*z)-mx*mz)/np.sqrt((w@(x*x)-mx**2)*(w@(z*z)-mz**2))
-    draws=stat(weights)
-    return dict(r=float(np.corrcoef(x,z)[0,1]),ci=np.nanquantile(draws,[.025,.975]).tolist())
+    w=weights[:,valid]
+    draws=stat(w/w.sum(1,keepdims=True))
+    return dict(n=len(x),r=float(np.corrcoef(x,z)[0,1]),ci=np.nanquantile(draws,[.025,.975]).tolist())
 
 def pair_mean(x):
     return (x[:,first]+x[:,second])/2
@@ -95,7 +100,7 @@ with threadpool_limits(limits=2):
             excess=estimate(reduce(same-different)),
             run1_excess=estimate(reduce(same[:,:,:,:1])-reduce(same[:,:,:,1:])),
             matched={k:matched(v) for k,v in features.items()},
-            participant=dict(age=association(age,rate),recorded_female=association((sex=="F").astype(float),rate),
+            participant=dict(age=association(age,rate),recorded_female=association(female,rate),
                 stability=association(reduce(features["similarity"][:,:,sel]),rate),
                 separation=association(reduce(features["separation"][:,:,sel]),rate),
                 coherence=association(reduce(features["coherence"][:,:,sel]),rate)))
