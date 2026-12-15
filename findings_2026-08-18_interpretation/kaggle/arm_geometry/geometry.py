@@ -471,7 +471,7 @@ pred=np.full(shape,-1)
 confidence=np.full(shape,np.nan)
 arm_score=np.full(shape,np.nan)
 """Frozen prediction branch and separate matched map diagnostics."""
-import requests,gzip
+import requests,gzip,hashlib
 import nibabel as nib
 from requests.adapters import HTTPAdapter
 from scipy.ndimage import map_coordinates
@@ -482,7 +482,11 @@ def one(pattern):
     return path
 
 reg=json.loads(one("regional.json").read_text())["registration"]
-atlas=nib.load(one("*HOCPA_desc-th25_dseg.nii*"))
+verified=[p for p in Path("/kaggle/input").rglob("*HOCPA_desc-th25_dseg.nii*")
+          if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==
+          "b34746e73c87de08ca92503d5bf2aaee2b1e481925a271397c63686237a16b41"]
+assert verified,"Missing archived atlas"
+atlas=nib.load(sorted(verified)[0])
 labels=np.asarray(atlas.dataobj)
 session=requests.Session()
 session.mount("https://",HTTPAdapter(max_retries=3))
