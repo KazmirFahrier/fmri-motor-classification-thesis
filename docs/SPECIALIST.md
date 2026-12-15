@@ -43,6 +43,52 @@ times, preserving all runs and seeds, for percentile 95% intervals.
 The 2,976 events repeat across seeds. Only run six has exclusively earlier
 calibration. The 139 original persistent errors are a descriptive subset.
 
+## Results
+
+Version 1 completed all 30 folds and replay checks.
+[Aggregate scores and paired intervals](../findings_2026-08-18_interpretation/experiments/specialist.results.json).
+All rules covered every event and preserved all seven protected decisions
+per run. None exceeded 90% while preserving every correct D5 decision.
+
+| Rule | Overall | Arms | Fixed | Lost | Net |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| D5 | 88.92% | 87.70% | 0 | 0 | 0 |
+| Primary consensus | 90.75% | 89.60% | 317 | 44 | 273 |
+| Mirror alone | 90.98% | 89.70% | 412 | 105 | 307 |
+| Personal ridge | 88.11% | 87.04% | 289 | 409 | negative 120 |
+| Summed ridge | 89.30% | 88.53% | 361 | 304 | 57 |
+| Mirror and count | 90.70% | 89.50% | 268 | 3 | 265 |
+| Unanimous | 89.86% | 88.67% | 142 | 2 | 140 |
+
+Primary consensus improved by 1.83 percentage points (paired 95% interval
+1.45 to 2.23). Its absolute interval was 87.24% to 93.51%. Mirror alone
+had higher observed accuracy, but more than twice as many losses. The
+personal classifier alone did not improve D5. The clearest source of
+improvement is exploiting the repeated movement design.
+
+The secondary mirror and count rule gained 1.78 points (paired interval
+1.51 to 2.08). Its accuracy interval was 87.21% to 93.49%, so this is
+not evidence of a population accuracy floor above 90%. Seed scores
+ranged from 90.42% to 91.10%. Across seeds 59 participants improved,
+three tied and none declined in net correct count. Of 273 changes,
+268 fixed mistakes, three introduced mistakes and two remained wrong.
+These are repeated decisions, not unique events. Two losses were upper
+arm and one forearm. Two occurred in the first run and none in run six.
+
+| Subset | D5 | Consensus | Mirror and count |
+| :--- | ---: | ---: | ---: |
+| Routed | 72.04% | 86.72% | 86.29% |
+| Upper arm | 85.94% | 88.17% | 88.12% |
+| Forearm | 89.46% | 91.02% | 90.89% |
+| First run | 84.92% | 86.57% | 86.94% |
+| Sixth run | 88.79% | 90.60% | 90.48% |
+| Original persistent swaps | 37.99% | 45.32% | 44.75% |
+
+Freeze the mirror and count rule as a preservation oriented candidate
+for independent confirmation. Do not tune exceptions to the three losses.
+Secondary comparisons are descriptive without multiplicity adjustment.
+This is neither independent event decoding nor a new external cohort.
+
 ## Reproduction
 
 From the repository with authorized access to the private inputs:

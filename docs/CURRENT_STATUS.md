@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14.
 
+[D5 specialist](SPECIALIST.md) reached 90.75% at full coverage with 44
+correct decisions lost. The secondary mirror and count rule reached
+90.70% with 268 fixes and three losses. Neither met strict preservation.
+These are exploratory personalized results requiring complete mirrored
+runs, not replacements for independent prediction.
+
 [D5 selective prediction](CONFIDENCE.md) reached 91.33% at 87.50% coverage,
 not at full coverage (88.92%). Upper arm accuracy remained below 90%.
 Keep full D5 as the personalized reference. Deferral does not repair errors.
