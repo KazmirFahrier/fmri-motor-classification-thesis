@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15.
 
+[Joint specialist](JOINT_SPECIALIST.md) reached 91.12% overall and
+90.28% on arms. The separate regional veto on original D5 reached
+90.45% with 228 fixes and zero correct D5 decisions lost on this cohort.
+Both require five labeled calibration runs and the complete mirrored
+design. Retain the 90.70% reference and confirm these candidates on new data.
+
 [Regional detail](REGIONAL_DETAIL.md) improved D5 arm accuracy from
 87.70% to 88.37% and overall accuracy from 88.92% to 89.25% with
 personal weighting. The 102 fixes cost 52 correct decisions. Keep the
