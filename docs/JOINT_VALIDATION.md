@@ -114,6 +114,19 @@ positions and set membership. It assumes exchangeability and does not
 test arm versus arm within a set: each set contains a leg and an arm.
 The result is not a full pipeline randomization or independent validation.
 
+### Secondary results
+
+[Aggregate checks](../findings_2026-08-18_interpretation/experiments/joint_sensitivity.results.json).
+The second job completed all 30 folds and 62 regional checks. Scoring
+the historical 60 participant subset yielded 93.21% joint (+0.41 points
+versus specialist, 95% interval +0.19 to +0.63) and 92.54% veto (+1.58
+versus D5, +1.27 to +1.90). These are sensitivity estimates only.
+
+Run six joint accuracy was 90.93% versus 45.91% expected under the
+conditional exchanges (upper tail 8.75e−36). Veto was 90.36% versus
+45.63% (9.59e−36). Both exceed this specific conditional reference.
+This does not isolate arm discrimination or rule out all timing effects.
+
 ## Reproduction
 
 Use the private inputs, historical atlas and a new staging directory

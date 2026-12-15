@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15.
 
+[Publication audit](JOINT_VALIDATION.md) reproduced every joint and veto
+decision using a second implementation of the decision rules. Both focal
+gains persisted in participant sensitivity checks. The joint advantage
+over the specialist was inconclusive on run six alone. No compatible
+independent cohort was verified. Report internal evidence only.
+
 [Joint specialist](JOINT_SPECIALIST.md) reached 91.12% overall and
 90.28% on arms. The separate regional veto on original D5 reached
 90.45% with 228 fixes and zero correct D5 decisions lost on this cohort.
