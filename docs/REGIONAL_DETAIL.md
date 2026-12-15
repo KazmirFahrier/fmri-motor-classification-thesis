@@ -33,6 +33,43 @@ The binary analysis has 1,488 events; D5 has 2,976 across five seeds.
 Bootstrap people 20,000 times. Descriptive intervals are not adjusted for
 multiple testing. Do not tune to observed winners.
 
+## Internal outcomes
+
+[Version 2 aggregate results](../findings_2026-08-18_interpretation/experiments/regional_detail.results.json).
+Version 2 corrected the atlas variable collision in version 1. All 30
+folds and 62 regional inputs passed. The binary column assumes a true
+arm event. The four class columns do not. Fixes and losses are relative
+to D5 across five seeds, not distinct events.
+
+| Evidence | Binary arm test | Four class overall | On true arms | Fixed | Lost |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| D5 alone | n/a | 88.92% | 87.70% | 0 | 0 |
+| Parcel mean | 63.44% | 88.95% | 87.77% | 65 | 60 |
+| Parcel time course | 67.41% | 88.89% | 87.65% | 75 | 79 |
+| Voxel map | 81.05% | 89.20% | 88.27% | 104 | 62 |
+| Eight voxel maps | 79.84% | 89.19% | 88.24% | 95 | 55 |
+| Spatial gradients | 81.12% | 89.23% | 88.32% | 94 | 48 |
+| Equal weights | 79.84% | 89.13% | 88.13% | 81 | 49 |
+| Personal weights | 82.26% | 89.25% | 88.37% | 102 | 52 |
+
+In the binary test a spatial map gained 17.61 percentage points over
+the parcel mean (paired 95% interval 13.91 to 21.24). A parcel time
+course gained 3.97 points over the mean (0.74 to 7.19). After preserving
+voxel detail, neither eight maps (−1.21 points, −3.02 to 0.60) nor
+gradients (+0.07, −1.21 to 1.34) clearly exceeded one map. Left
+postcentral gradients scored 83.67% in isolation; this is descriptive,
+not evidence for selecting one region. Personal versus equal weighting
+gained 2.42 points (1.01 to 4.03) in the binary comparison.
+
+Adding personal evidence to D5 gained 0.34 points overall (0.09 to 0.57)
+and 0.67 on true arms (0.19 to 1.14). Forearm rose from 89.46% to
+90.11% (45 fixes and 21 losses); upper arm rose from 85.94% to 86.64%
+(57 fixes and 31 losses). On run six alone the overall change was
++0.40 points (−0.08 to 0.89). These repeated cohort results do not
+establish prospective improvement. D5 already preserves spatial detail.
+The large binary gain over pooling is not a gain over D5. Do not add
+these effects to the frozen 90.70% specialist; no joint test was run.
+
 ## External scope
 
 The [ds000114 description](https://www.openfmri.org/dataset/ds000114/)

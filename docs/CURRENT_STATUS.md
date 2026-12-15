@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15.
 
+[Regional detail](REGIONAL_DETAIL.md) improved D5 arm accuracy from
+87.70% to 88.37% and overall accuracy from 88.92% to 89.25% with
+personal weighting. The 102 fixes cost 52 correct decisions. Keep the
+90.70% complete run specialist separate. The auxiliary session comparison
+did not establish an external benefit.
+
 [Preprocessing controls](PREPROCESS_PAIRS.md) separated repetitions
 without eliminating clustering. [Arm geometry](ARM_GEOMETRY.md) showed
 weak movement separation across several regions on double errors. The
