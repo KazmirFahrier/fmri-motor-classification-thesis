@@ -39,6 +39,33 @@ can introduce a mismatch with the frozen training distribution. It does
 not separate calibration, acquisition, or upstream preprocessing. Neither
 a change nor a null contrast establishes a physiological mechanism.
 
+## Results
+
+Version 1 completed all 30 folds, with zero replay mismatches.
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/preprocess_pairs.results.json).
+Both wrong rates and excess below refer to arm pairs only.
+
+| Target preprocessing | Overall accuracy | Arm accuracy | Within run | Across runs | Excess in points |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Original | 88.92% | 87.70% | 4.01% | 3.12% | 0.89 |
+| Whole center | 83.57% | 82.73% | 3.58% | 3.99% | −0.42 |
+| Half center | 88.28% | 87.04% | 4.06% | 3.21% | 0.85 |
+| Half linear | 73.13% | 76.30% | 9.25% | 7.19% | 2.06 |
+| Alternating linear | 71.02% | 69.33% | 17.10% | 10.05% | 7.05 |
+
+The primary half linear contrast changed excess by +1.17 points
+(95% interval −0.12 to +2.45), with an 11.40 point arm accuracy loss.
+Separate centering alone had similar excess to the original (change
+−0.04, interval −0.54 to +0.45). Thus direct joint centering and
+detrending are not necessary for the observed clustering.
+
+Omitting the trend while keeping joint centering changed excess by
+−1.31 points (−2.05 to −0.60). Both the reduction in within run double
+errors and an increase across runs contributed. Arm accuracy lost 4.97
+points. Clustering depends on preprocessing, but a smaller excess is not
+necessarily a better classifier. Keep original D5. These controls test
+target perturbation, not refitting a new pipeline end to end.
+
 ## Reproduction
 
 Requires authorized access to the private inputs.
