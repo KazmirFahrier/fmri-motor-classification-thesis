@@ -5,6 +5,40 @@ The original [joint outcomes](JOINT_SPECIALIST.md) were known when this
 plan was written. This is a post discovery robustness analysis, not a
 prospective registration or independent cohort. Do not change either rule.
 
+## Primary audit results
+
+[Aggregate results, confusion matrices and class recalls](../findings_2026-08-18_interpretation/experiments/joint_validation.results.json).
+Version 1 completed all 30 folds. The independent scalar decision code
+matched every prediction for both models. There are 2,976 unique events,
+not 14,880 independent observations. All models scored every event.
+
+| Model | Accuracy and 95% interval | Macro F1 | MCC | Run six |
+| :--- | ---: | ---: | ---: | ---: |
+| D5 | 88.92% [85.40, 91.65] | 0.8891 | 0.8524 | 88.79% |
+| Frozen specialist | 90.70% [87.10, 93.49] | 0.9070 | 0.8761 | 90.48% |
+| Joint | 91.12% [87.55, 93.86] | 0.9111 | 0.8816 | 90.93% |
+| Veto | 90.45% [86.87, 93.22] | 0.9045 | 0.8728 | 90.36% |
+
+| Paired comparison | Gain in points | Simultaneous interval | Holm swap p | Holm sign p |
+| :--- | ---: | ---: | ---: | ---: |
+| Joint versus specialist | +0.42 | +0.17 to +0.67 | 0.000222 | 0.00000836 |
+| Veto versus D5 | +1.53 | +1.19 to +1.90 | 4.44e−16 | 4.44e−16 |
+
+Omitting one person's scores at a time gave gains of 0.38 to 0.47
+and 1.47 to 1.56 points respectively. On run six the corresponding
+changes were +0.44 (95% interval −0.08 to +1.01) and +1.57 (+0.93
+to +2.26). Descriptive common reference comparisons: joint versus D5
++2.20 points, veto versus specialist −0.25 points. Joint exceeded veto
+by 0.67 points (95% interval +0.45 to +0.87).
+
+The joint model lost 30 originally correct D5 decisions across 16 unique
+events and 12 participants. Veto lost none and fixed 228 repeated
+decisions. Under an independent participant assumption, zero people
+with losses out of 62 still permits a 4.72% upper bound for any loss
+over the same evaluation protocol. This is not an event risk bound.
+Neither accuracy interval rules out performance below 90%. These
+conditional results cannot establish external generalization.
+
 ## Protocol
 
 Pin the public joint script to SHA256
