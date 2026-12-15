@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15.
 
+[Preprocessing controls](PREPROCESS_PAIRS.md) separated repetitions
+without eliminating clustering. [Arm geometry](ARM_GEOMETRY.md) showed
+weak movement separation across several regions on double errors. The
+personal contrast gained 0.14 points but lost 109 correct predictions.
+Keep original D5 and the frozen complete run specialist unchanged.
+
 [Correlated error analysis](CORRELATED_ERRORS.md) found weaker separation
 of personal movement patterns when both arm repetitions failed. Errors
 also clustered within runs after matching person and movement. Actual

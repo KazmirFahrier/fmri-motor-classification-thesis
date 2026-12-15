@@ -38,6 +38,41 @@ coverage accuracy and count correct predictions lost and errors fixed.
 Use 20,000 paired participant resamples throughout. Compare with original
 D5, not the design constrained specialist.
 
+## Findings
+
+[Version 4](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-arm-geometry)
+completed 30 folds and verified maps for 62 people. Versions 1 to 3
+stopped during atlas selection or digest verification. The final job
+used the archived atlas matching the original registration checksum.
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/arm_geometry.results.json).
+
+Separation is intended minus competing template correlation, not
+accuracy. The matched subset comprises 21 people.
+
+| Region | Both correct | Both wrong | Difference and 95% interval |
+| :--- | ---: | ---: | ---: |
+| Whole grid | 0.233 | 0.015 | −0.218 [−0.317, −0.125] |
+| Left precentral | 0.164 | 0.030 | −0.133 [−0.264, −0.031] |
+| Right precentral | 0.170 | 0.018 | −0.152 [−0.291, −0.035] |
+| Left postcentral | 0.209 | 0.066 | −0.143 [−0.300, −0.022] |
+| Right postcentral | 0.203 | 0.070 | −0.133 [−0.328, 0.010] |
+| Left supplementary motor | 0.163 | 0.008 | −0.155 [−0.300, −0.018] |
+| Right supplementary motor | 0.238 | −0.003 | −0.241 [−0.463, −0.041] |
+
+The whole grid error estimate spans zero (−0.063 to 0.097). This
+suggests reduced discrimination, not consistent reversal or proven
+collapse. Direct repetition similarity contrasts all include zero.
+The right supplementary motor region had the largest observed loss
+but was small (minimum 26 voxels) and was not tested against other
+regions. These comparisons cannot identify a causal region.
+
+The fixed personal contrast moved D5 from 88.92% to 89.06% overall
+(paired change +0.14 points, interval −0.19 to +0.45). It fixed 130
+and lost 109 correct decisions across five seeds. Arm accuracy moved
+from 87.70% to 87.98%, forearm from 89.46% to 89.89% and upper arm
+from 85.94% to 86.08%. Keep D5 unchanged. The adjustment was not
+combined with the 90.70% specialist.
+
 ## Reproduction
 
 Requires the private input kernels and dataset. Kaggle retrieves the
