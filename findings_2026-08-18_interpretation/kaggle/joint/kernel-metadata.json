@@ -1,0 +1,26 @@
+{
+  "id": "kazmirfahrierniloy/thesis-arm-joint",
+  "title": "Thesis Arm Joint",
+  "code_file": "joint.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kazmirfahrierniloy/thesis-arm-aligned-pairs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kazmirfahrierniloy/thesis-nativesmooth-shard0",
+    "kazmirfahrierniloy/thesis-nativesmooth-shard1",
+    "kazmirfahrierniloy/thesis-nativesmooth-shard2",
+    "kazmirfahrierniloy/thesis-ns32-shard0",
+    "kazmirfahrierniloy/thesis-ns32-shard1",
+    "kazmirfahrierniloy/thesis-ns32-shard2",
+    "kazmirfahrierniloy/thesis-frozen-prediction-recovery",
+    "kazmirfahrierniloy/thesis-arm-functional-alignment",
+    "kazmirfahrierniloy/thesis-arm-personal-boundary",
+    "kazmirfahrierniloy/thesis-arm-regional-removal"
+  ]
+}
