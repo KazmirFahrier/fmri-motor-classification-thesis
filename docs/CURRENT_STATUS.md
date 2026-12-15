@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-14.
 
+[D5 selective prediction](CONFIDENCE.md) reached 91.33% at 87.50% coverage,
+not at full coverage (88.92%). Upper arm accuracy remained below 90%.
+Keep full D5 as the personalized reference. Deferral does not repair errors.
+
 [Residual transfer](RESIDUAL_TRANSFER.md) reached 88.84% versus 88.92%
 for D5. No tested residual preserved every correct decision. Keep D5.
 
