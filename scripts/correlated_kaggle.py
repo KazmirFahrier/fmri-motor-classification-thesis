@@ -48,6 +48,7 @@ assert both.sum()==289
 report["participants"]=dict(n=62,age_range=[float(np.nanmin(age)),float(np.nanmax(age))],female=int((sex=="F").sum()),
                             demographic_records=int(np.isfinite(age+female).sum()))
 def estimate(x):
+    assert x.shape==(weights.shape[1],)
     valid=np.isfinite(x)
     assert valid.sum()>1
     w=weights[:,valid]
@@ -82,7 +83,9 @@ def contrast(x,positive,negative):
     valid=np.isfinite(diff).any(1)
     if valid.sum()<5:
         return dict(n=int(valid.sum()))
-    return estimate(np.nanmean(diff[valid],axis=1))
+    per_person=np.full(len(subjects),np.nan)
+    per_person[valid]=np.nanmean(diff[valid],axis=1)
+    return estimate(per_person)
 
 with threadpool_limits(limits=2):
     for name,sel in [("all",slice(None)),("arms",slice(2,4)),("legs",slice(0,2))]:
