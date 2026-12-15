@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14.
 
+[Frozen specialist audit](SPECIALIST_AUDIT.md) reproduced 90.70%. The
+three losses involved three people, each with a wrong matching repetition
+and two additional errors in the run. Keep the rule unchanged. This is
+an internal check, not external confirmation.
+
 [D5 specialist](SPECIALIST.md) reached 90.75% at full coverage with 44
 correct decisions lost. The secondary mirror and count rule reached
 90.70% with 268 fixes and three losses. Neither met strict preservation.
