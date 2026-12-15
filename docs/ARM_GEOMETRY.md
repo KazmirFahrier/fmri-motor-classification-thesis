@@ -44,8 +44,8 @@ Requires the private input kernels and dataset. Kaggle retrieves the
 public image headers used for the archived atlas transforms.
 
 ```sh
-python3 scripts/build_arm_geometry.py
-kaggle kernels push -p findings_2026-08-18_interpretation/kaggle/arm_geometry
+python3 scripts/build_arm_geometry.py "$ARCHIVED_ATLAS_PATH" "$PRIVATE_STAGE"
+kaggle kernels push -p "$PRIVATE_STAGE"
 kaggle kernels status kazmirfahrierniloy/thesis-arm-geometry
 kaggle kernels output kazmirfahrierniloy/thesis-arm-geometry -p results/geometry
 ```

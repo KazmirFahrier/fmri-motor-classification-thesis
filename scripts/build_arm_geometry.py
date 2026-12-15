@@ -1,5 +1,6 @@
 """Package frozen D5 plus an independent diagnostic grid and a fixed adjustment."""
 import json
+import sys,base64,hashlib
 from pathlib import Path
 
 scripts=Path(__file__).resolve().parent
@@ -26,3 +27,11 @@ code+=analysis
 compile(code,"geometry.py","exec")
 (dest/"geometry.py").write_text(code)
 (dest/"kernel-metadata.json").write_text(json.dumps(meta,indent=2)+"\n")
+if len(sys.argv)>1:
+    atlas,stage=map(Path,sys.argv[1:])
+    data=atlas.read_bytes()
+    assert hashlib.sha256(data).hexdigest()=="b34746e73c87de08ca92503d5bf2aaee2b1e481925a271397c63686237a16b41"
+    assert meta["is_private"] and scripts.parent not in stage.resolve().parents
+    stage.mkdir(mode=0o700,exist_ok=False)
+    (stage/"geometry.py").write_text(code.replace("ARCHIVED_ATLAS",base64.b64encode(data).decode()))
+    (stage/"kernel-metadata.json").write_text(json.dumps(meta,indent=2)+"\n")
