@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14.
 
+[Repetition reliability](RELIABILITY.md) confirmed correlated errors.
+The combined veto protected two of three losses but blocked 43 fixes.
+Imaging alone protected one and blocked two. Neither improved overall
+accuracy. Retain the frozen mirror and count candidate for confirmation.
+
 [Frozen specialist audit](SPECIALIST_AUDIT.md) reproduced 90.70%. The
 three losses involved three people, each with a wrong matching repetition
 and two additional errors in the run. Keep the rule unchanged. This is
