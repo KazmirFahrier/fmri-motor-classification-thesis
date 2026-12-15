@@ -10,11 +10,12 @@ def one(pattern):
     return path
 
 reg=json.loads(one("regional.json").read_text())["registration"]
-verified=[p for p in Path("/kaggle/input").rglob("*HOCPA_desc-th25_dseg.nii*")
-          if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==
-          "b34746e73c87de08ca92503d5bf2aaee2b1e481925a271397c63686237a16b41"]
-assert verified,"Missing archived atlas"
-atlas=nib.load(sorted(verified)[0])
+name="res-02_atlas-HOCPA_desc-th25_dseg.nii.gz"
+url="https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_"+name
+response=requests.get(url,timeout=90)
+response.raise_for_status()
+assert hashlib.sha256(response.content).hexdigest()=="b34746e73c87de08ca92503d5bf2aaee2b1e481925a271397c63686237a16b41"
+atlas=nib.Nifti1Image.from_bytes(gzip.decompress(response.content))
 labels=np.asarray(atlas.dataobj)
 # INSERT
                 # Add a fixed quarter of the personal centroid contrast.
