@@ -54,6 +54,32 @@ participant overlap, freeze mapping and preprocessing and verify access
 before scoring. Do not infer movement from schedule or rename hand or
 finger actions as forearm. See [earlier screening](EXTERNAL_CONFIRMATION.md).
 
+### Search update
+
+On 2026-12-15 searched indexed OpenNeuro, dataset repositories and
+publications for whole body somatotopy, forearm and upper arm, elbow,
+shoulder and leg motor fMRI. The [exact task](https://github.com/OpenNeuroDatasets/ds004044)
+is the discovery dataset. [HCP](https://www.humanconnectome.org/hcp-protocols-ya-task-fmri)
+has no separate forearm and upper arm labels.
+[ds003684](https://github.com/OpenNeuroDatasets/ds003684) studies
+finger sequences. The [auxiliary session test](REGIONAL_DETAIL.md)
+has different classes and fixed order. No eligible independent cohort
+was verified. This is a bounded search, not evidence none exists.
+
+## Secondary sensitivity plan
+
+Separate [Kaggle job](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-joint-sensitivity)
+using the [earlier exclusion list](../experiments/confirmation/frozen_protocol.json)
+for QC60 scoring only. Do not refit. Compare joint with frozen specialist
+and veto with D5. These are secondary checks, not replacement endpoints.
+For run six only, keep predictions and five earlier calibration runs
+fixed. Within each person and condition set exchange the two labels
+together with their repetitions, identically across seeds. Compute the
+exact upper tail over 124 binary exchanges. This conditions on selected
+positions and set membership. It assumes exchangeability and does not
+test arm versus arm within a set: each set contains a leg and an arm.
+The result is not a full pipeline randomization or independent validation.
+
 ## Reproduction
 
 Use the private inputs, historical atlas and a new staging directory
@@ -63,4 +89,7 @@ outside the repository. Do not commit the staged script.
 python3 scripts/build_joint_validation.py "$ARCHIVED_ATLAS_PATH" "$PRIVATE_STAGE"
 kaggle kernels push -p "$PRIVATE_STAGE"
 kaggle kernels output kazmirfahrierniloy/thesis-joint-validation -p results/validation
+python3 scripts/build_joint_sensitivity.py "$ARCHIVED_ATLAS_PATH" "$SECOND_STAGE"
+kaggle kernels push -p "$SECOND_STAGE"
+kaggle kernels output kazmirfahrierniloy/thesis-joint-sensitivity -p results/sensitivity
 ```
