@@ -16,6 +16,8 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
 - Package the frozen result so it can be reproduced from saved sequence artifacts without retuning this cohort.
 
 ## Current Status
+- The [publication manifest](manuscript/artifact_manifest.json) marks two historical raw inputs as local only. Their checksums are published, not the files. The personalized results table can be rebuilt from public aggregates with `python3 scripts/build_joint_table.py`.
+- [Personalized validation](docs/JOINT_VALIDATION.md) reproduced 91.12% for the joint model and 90.45% for the regional veto. Both require five labeled runs from the target participant and the complete mirrored task design. These are not subject independent or external results. See the [separate table](manuscript/tables/personalized_validation.md).
 - September 25 audit recovered the completed joint comparison: `0.8627` independent
   and `0.8929` design constrained fold mean balanced accuracy. The old two draw null
   matches the observed folds exactly, but its shuffling violates the mirrored task

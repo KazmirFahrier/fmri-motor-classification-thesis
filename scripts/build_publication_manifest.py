@@ -9,6 +9,22 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "docs/JOINT_VALIDATION.md",
+    "docs/JOINT_SPECIALIST.md",
+    "docs/REGIONAL_DETAIL.md",
+    "manuscript/tables/personalized_validation.md",
+    "scripts/build_joint_table.py",
+    "scripts/build_joint_validation.py",
+    "scripts/build_joint_sensitivity.py",
+    "scripts/joint_validation_kaggle.py",
+    "scripts/joint_sensitivity_kaggle.py",
+    "scripts/design_aware_permutation.py",
+    "experiments/confirmation/frozen_protocol.json",
+    "findings_2026-08-18_interpretation/kaggle/joint/joint.py",
+    "findings_2026-08-18_interpretation/kaggle/joint/kernel-metadata.json",
+    "findings_2026-08-18_interpretation/experiments/joint.results.json",
+    "findings_2026-08-18_interpretation/experiments/joint_validation.results.json",
+    "findings_2026-08-18_interpretation/experiments/joint_sensitivity.results.json",
     "experiments/confirmation/investigation_closeout.results.json",
     "findings_2026-08-18_interpretation/experiments/frozen_vs_nested_native_smoothing.results.json",
     "findings_2026-08-18_interpretation/experiments/q1_confirmation.results.json",
@@ -50,6 +66,12 @@ DEFAULT_FILES = [
 ]
 
 
+LOCAL_INPUTS = {
+    "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",
+    "findings_2026-08-18_interpretation/experiments/motor_schedule_audit.raw.json",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("."))
@@ -67,6 +89,7 @@ def main() -> None:
         entries.append(
             {
                 "path": relative_name,
+                **({"availability": "local input, checksum only"} if relative_name in LOCAL_INPUTS else {}),
                 "bytes": len(content),
                 "sha256": hashlib.sha256(content).hexdigest(),
             }

@@ -3,6 +3,86 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "docs/JOINT_VALIDATION.md",
+      "bytes": 7737,
+      "sha256": "2144d5527f35b031f9cb9b93ff0f0e4fb4ebdaac011ede73116180410a765268"
+    },
+    {
+      "path": "docs/JOINT_SPECIALIST.md",
+      "bytes": 4381,
+      "sha256": "d6afe04ae76e08087f2d96ab17e8cfb13a4b0adb11b7f87ed550e9aac47fefd6"
+    },
+    {
+      "path": "docs/REGIONAL_DETAIL.md",
+      "bytes": 6254,
+      "sha256": "7d54ef909e225c10b4047bfcf8d48bfb57428c114511011ba785b6ffe11fec2c"
+    },
+    {
+      "path": "manuscript/tables/personalized_validation.md",
+      "bytes": 892,
+      "sha256": "51c92a31ea057495601df325a88d01599aea9cf68badd4c40091c45962e993ac"
+    },
+    {
+      "path": "scripts/build_joint_table.py",
+      "bytes": 2784,
+      "sha256": "ab68e888bda891b354bebe2dbd45d195e92ee77e368e5797d171eb1719b87e9d"
+    },
+    {
+      "path": "scripts/build_joint_validation.py",
+      "bytes": 1403,
+      "sha256": "485cf6a0d1f7e35da24f167d55dc4baa5af90d1c88791dd3dbb671f30eda664d"
+    },
+    {
+      "path": "scripts/build_joint_sensitivity.py",
+      "bytes": 1730,
+      "sha256": "25429a3e048aa46a9ab4df491f8efd268d3ee7f0e21de39711447cf0467916fc"
+    },
+    {
+      "path": "scripts/joint_validation_kaggle.py",
+      "bytes": 5185,
+      "sha256": "ef8adf1680423dca61770c6c17d122f1ef8ce7490ac6121aa5428de924a0c8cc"
+    },
+    {
+      "path": "scripts/joint_sensitivity_kaggle.py",
+      "bytes": 1571,
+      "sha256": "a9603416ba78ebeb354b4ca91097ac1a1ca3c7efdc4cb78a66e2308c426c2eae"
+    },
+    {
+      "path": "scripts/design_aware_permutation.py",
+      "bytes": 3111,
+      "sha256": "e0602cc04cef755684d36072484d9974ed32b58c57afbc83480ea5b6e0583121"
+    },
+    {
+      "path": "experiments/confirmation/frozen_protocol.json",
+      "bytes": 3425,
+      "sha256": "3122c4a249b77b115673ec859890e3d6771b4704209aeb841b7371e3a56a0270"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/joint/joint.py",
+      "bytes": 37142,
+      "sha256": "15826a386228049052bcb0a198b5ce358eb464ac6e5d97ac4298db5029265a96"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/joint/kernel-metadata.json",
+      "bytes": 885,
+      "sha256": "ebb33d788fbb83fbf5695b0de40b65ce106756c59918fc31ddac8dfa4b3aa84c"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/joint.results.json",
+      "bytes": 88618,
+      "sha256": "43120296ac19617f61381b47dbd70b79a823b86e460ecdc5a3b2173136e9c465"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/joint_validation.results.json",
+      "bytes": 37236,
+      "sha256": "719807312169f66af9edbfd50a11b9bb89e6a6653a7b8c8ea11b621b6f933f63"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/joint_sensitivity.results.json",
+      "bytes": 1007,
+      "sha256": "3a6cca7db7a5245ce2f8227ca27dbea8ad0fdc9e41e3fab63392e6130af40f90"
+    },
+    {
       "path": "experiments/confirmation/investigation_closeout.results.json",
       "bytes": 3676,
       "sha256": "aee017e5a5e919a396b29e70193882ece0a5d49625afdf6e25fa1751537a3e3c"
@@ -34,8 +114,8 @@
     },
     {
       "path": "manuscript/Q1_MANUSCRIPT.md",
-      "bytes": 19014,
-      "sha256": "515ea6dcd657a799efe6f23a1d502d773c50a615fcc60889c801f6f7b88ae692"
+      "bytes": 22298,
+      "sha256": "06e2918b8f74d1becb430cc841675b7383c4a9d9c21ee6e35a4a7eb56104fe6d"
     },
     {
       "path": "manuscript/tables/main_benchmark.csv",
@@ -149,6 +229,7 @@
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",
+      "availability": "local input, checksum only",
       "bytes": 7485,
       "sha256": "ccd84904efe2ce0f235cc42f862f80ade5a4c7e262c7da688447e9a5631ea7c2"
     },
@@ -164,6 +245,7 @@
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/motor_schedule_audit.raw.json",
+      "availability": "local input, checksum only",
       "bytes": 441393,
       "sha256": "684bdb36d851238a76728a95f7b97f680e52766ee3c22b42caaa9f47c0aa70fd"
     },
