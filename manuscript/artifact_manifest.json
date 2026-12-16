@@ -3,6 +3,16 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "scripts/build_hcp_audit_fixture.py",
+      "bytes": 3024,
+      "sha256": "af18703327d68398a4a314a33948eeae11cf51636e079eee305de5661bf708e1"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/hcp_audit_fixture.results.json",
+      "bytes": 382,
+      "sha256": "fe0f36620b202bb6f9a10684968d700a6d63cb8482280b58663fe5fb680395ba"
+    },
+    {
       "path": "scripts/stage_hcp_motor_pilot.py",
       "bytes": 4841,
       "sha256": "f896a07d47f1c7e6510fd3d62ff8fada8642d333ed3fd70da5ec81a8d06fde30"
@@ -314,8 +324,8 @@
     },
     {
       "path": "docs/HCP_ACCESS_CHECKLIST.md",
-      "bytes": 3596,
-      "sha256": "c626ad80bdee22d2db7cc20379a8a857937ff5f60751647375ebcd969f085c64"
+      "bytes": 4612,
+      "sha256": "02e11c598386292be9cc41d5e3304f1e24cc7c15927278168a5acc7cedd4325c"
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",

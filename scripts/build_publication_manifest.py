@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "scripts/build_hcp_audit_fixture.py",
+    "findings_2026-08-18_interpretation/experiments/hcp_audit_fixture.results.json",
     "scripts/stage_hcp_motor_pilot.py",
     "tests/test_hcp_motor_pilot.py",
     "findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/pilot.py",

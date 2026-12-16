@@ -5,6 +5,10 @@ Last updated: 2026-12-16.
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
 BALSA access and the official 100 unrelated group were verified. A single
 participant pilot transfer began. No HCP observations have been scored.
+At 22:16 UTC Aspera reported 2.1 of 9.1 GB transferred. The partial file
+size is not a progress indicator. The [pilot software test](HCP_ACCESS_CHECKLIST.md#synthetic-archive-test)
+passed on Kaggle without human data. Real submission awaits archive verification.
+
 [Matched event context](EVENT_CONTEXT.md): completed prefix 26.06%, full run
 centering 77.80%, detrending 81.00%, known counts 84.88%. Different training
 representations prevent attributing the entire difference to future data.

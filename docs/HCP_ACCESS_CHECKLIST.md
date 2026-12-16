@@ -34,6 +34,25 @@ applicable terms. [Restricted family information](https://www.humanconnectome.or
 requires the appropriate approval. No credentials or restricted family data belong
 in the public repository or in chat.
 
+## Synthetic archive test
+
+On 16 December 2026 the [private Kaggle test](https://www.kaggle.com/code/kazmirfahrier/thesis-hcp-audit-fixture)
+accepted two generated NIfTI runs and 20 blocks in a 16 file archive.
+It rejected overlapping timings, a rank deficient motion design and a missing block.
+The [output](../findings_2026-08-18_interpretation/experiments/hcp_audit_fixture.results.json) identifies the source digest.
+This checks the reader and eligibility logic, not actual scans, upload permissions,
+or classification. The job has no dataset mounts and uses temporary input and output paths.
+
+```sh
+python3 scripts/build_hcp_audit_fixture.py /tmp/hcp_fixture
+kaggle kernels push -p /tmp/hcp_fixture
+```
+
+Use Aspera's activity window for progress. A partial ZIP can occupy nearly
+the final space well before completion. Only a finalized archive with the
+matching BALSA checksum can proceed. The watcher exits after 24 hours of waiting;
+check its log and the private dataset status before considering any retry.
+
 ## Original access requirements
 
 Visit [ConnectomeDB powered by BALSA](https://balsa.wustl.edu/) and establish whether

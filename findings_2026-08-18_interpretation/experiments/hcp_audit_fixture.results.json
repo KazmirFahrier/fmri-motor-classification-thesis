@@ -1,0 +1,16 @@
+{
+  "runs": 2,
+  "blocks": 20,
+  "passed": true,
+  "classification": false,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "nibabel": "5.4.2",
+  "synthetic_only": true,
+  "hcp_subjects": 0,
+  "pilot_sha256": "7fd96748201d9dc314a0158a3f884c5fdac9c3798fb35d42646de75fa240ba66",
+  "overlap_rejected": true,
+  "rank_rejected": true,
+  "missing_block_rejected": true
+}
