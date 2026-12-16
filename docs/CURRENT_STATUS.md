@@ -3,9 +3,11 @@
 Last updated: 2026-12-16.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
-No HCP observations have been scored. Access and grouping remain unresolved.
-[Matched event context](EVENT_CONTEXT.md) separates information from completed
-events, future events, drift removal and known counts on the original cohort.
+BALSA access and the official 100 unrelated group were verified. A single
+participant pilot transfer began. No HCP observations have been scored.
+[Matched event context](EVENT_CONTEXT.md): completed prefix 26.06%, full run
+centering 77.80%, detrending 81.00%, known counts 84.88%. Different training
+representations prevent attributing the entire difference to future data.
 
 [External component tests](MSC_REPLICATION.md) completed on Kaggle. Across 400 blocks from ten participants, spatial cells reached 60.75%, maps 62.50% and count correction 62.75%. Neither gain was conclusive. The different labels preclude direct arm replication.
 
@@ -150,7 +152,7 @@ with the final artifact. Retrieved Kaggle source matches the frozen code hash.
 This is conditional evidence beyond the preserved schedule, not a nominal 25 percent
 chance test or a replacement for the 30 fold headline estimate. Records are tracked in
 `findings_2026-08-18_interpretation/experiments/q1_confirmation.results.json`.
-External HCP access is not established. The manuscript remains a working draft.
+HCP evaluation remains pending. The manuscript remains a working draft.
 See [the dated audit](CONFIRMATION_AUDIT_2026-09-25.md) for evidence and limitations.
 
 ## Historical July Closeout

@@ -3,6 +3,11 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "findings_2026-08-18_interpretation/experiments/event_context.results.json",
+      "bytes": 8493,
+      "sha256": "34d20d4c541724f10ad31e6519542ee5c89280bfe1801a0fbd87b52dba6fa7a4"
+    },
+    {
       "path": "scripts/check_event_context.py",
       "bytes": 1632,
       "sha256": "61e12a7a165f346488237bdbddeb4a41eb835e33dfa0fb59df333abeba7a28d3"
@@ -14,8 +19,8 @@
     },
     {
       "path": "docs/EVENT_CONTEXT.md",
-      "bytes": 1394,
-      "sha256": "6254c7e102788f7d16c85c27f072b239cbd9b94aaef3ad7dc43de3c3b0182414"
+      "bytes": 2630,
+      "sha256": "1ffa3c14f8e0f289a9fa85f18aa400eead7e728751b40d5228759625686ba179"
     },
     {
       "path": "findings_2026-08-18_interpretation/kaggle/event_context/context.py",
@@ -179,8 +184,8 @@
     },
     {
       "path": "manuscript/Q1_MANUSCRIPT.md",
-      "bytes": 25969,
-      "sha256": "916b20fdf26162bd490ed1fda027ddee9f4c2b2b542ad71664f3f5ce6bb6ec97"
+      "bytes": 26679,
+      "sha256": "badafddc5a23dbd60ec45f6f70f4b02d474296f6e1a82fc183cc8f094c34e190"
     },
     {
       "path": "manuscript/tables/main_benchmark.csv",

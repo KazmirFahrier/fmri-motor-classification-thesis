@@ -23,3 +23,19 @@ No personalization. Run privately on Kaggle with the three native smoothing shar
 ```sh
 kaggle kernels push -p findings_2026-08-18_interpretation/kaggle/event_context
 ```
+
+## Results
+
+[Kaggle version 1](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-event-context) reproduced the archived fold average (0.8097601). Below, each participant has equal weight. [Aggregate output](../findings_2026-08-18_interpretation/experiments/event_context.results.json) includes position and seed breakdowns.
+
+| Information | Accuracy | On true arm events | Change in percentage points (95% interval) |
+| :--- | ---: | ---: | ---: |
+| Event alone | 26.47% | 26.99% | Reference |
+| Completed prefix | 26.06% | 28.92% | −0.40 (−1.22 to 0.38) |
+| Full run mean | 77.80% | 76.32% | +51.73 (48.31 to 54.68) |
+| Also remove drift | 81.00% | 79.05% | +3.21 (2.12 to 4.34) |
+| Also enforce counts | 84.88% | 82.70% | +3.88 (2.90 to 4.85) |
+
+Changes use unrounded estimates. The prefix mixes uncentered first maps with centered later maps. Even the last position, where the two centering rules give identical features, scored 22.31% versus 75.75%. Thus training distribution matters. Do not attribute the full difference to looking ahead. This does not rule out other causal representations.
+
+Verify with `python3 scripts/check_event_context.py findings_2026-08-18_interpretation/experiments/event_context.results.json`.

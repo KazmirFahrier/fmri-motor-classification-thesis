@@ -139,6 +139,10 @@ No eligible independent cohort was verified for either personalized candidate. A
 
 In the Midnight Scan Club, mean maps correctly classified 250 of 400 blocks versus 243 for spatial averages (62.50% versus 60.75%). Maps corrected 38 errors and introduced 31. Five participants improved, three declined and two tied. The paired gain was 1.75 percentage points (95% bootstrap interval −1.25 to 4.75; Holm adjusted p = 0.719). Count correction changed one error to a correct prediction (62.75%; gain 0.25 points, interval 0 to 0.75; adjusted p = 1). The full sequence reached 60.00%, frame change alone 27.50% and position alone 22.25%, against nominal chance of 20%. [Table of estimates and intervals](../docs/MSC_REPLICATION.md#results-from-kaggle-version-2).
 
+### 3.9 Information available at prediction
+
+On unsmoothed maps the current event alone reached 26.47% accuracy and cumulative centering reached 26.06%. Complete run centering reached 77.80% (paired gain over the cumulative rule 51.73 percentage points, 95% participant interval 48.31 to 54.68). Removing drift added 3.21 points and enforcing counts added 3.88 points, reaching 84.88%. At the last position, where both centering rules use identical input maps, accuracy was 22.31% versus 75.75%. The contrast therefore reflects differences in training and scaling as well as access to future events. These [descriptive estimates](../docs/EVENT_CONTEXT.md) do not establish an upper bound for online decoding.
+
 ## 4 Discussion
 
 The observed results show that conventional decoding with target run adaptation can perform well in this cohort. The narrower nested smoothing comparison exceeded the frozen hierarchy, but this changes representation as well as classifier. It does not identify smoothing alone as the cause of the difference. Matched comparisons did not resolve a hierarchy advantage, without proving equivalence or general architectural inferiority.

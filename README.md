@@ -31,8 +31,8 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
   exceedances. The plus one p value is `1/201 = 0.004975`. Observed reconstruction
   and artifact consistency checks pass. This strengthens internal conditional
   evidence; the 30 fold headline estimates above remain unchanged.
-- HCP access is not established. [Access steps](docs/HCP_ACCESS_CHECKLIST.md) explain
-  the required account and family metadata checks. No external result is claimed.
+- [HCP access](docs/HCP_ACCESS_CHECKLIST.md) and the official unrelated group are verified. No HCP result is claimed.
+- [Event context analysis](docs/EVENT_CONTEXT.md) found a large gap between running and complete run centering, including a training representation effect.
 - The repository contains the cleaned training pipeline, configs, scripts, and tests for leakage-aware experiments.
 - The older notebooks and `notebook_code.py` preserve the earlier prototype workflow used to build the initial model idea.
 - A result-grounded working manuscript is tracked in `manuscript/`; author identities,

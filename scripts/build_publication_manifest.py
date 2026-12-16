@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "findings_2026-08-18_interpretation/experiments/event_context.results.json",
     "scripts/check_event_context.py",
     "docs/HCP_AMENDMENT.md",
     "docs/EVENT_CONTEXT.md",
