@@ -9,7 +9,6 @@ import requests
 import numpy as np
 import nibabel as nib
 from scipy.ndimage import map_coordinates
-from scipy.stats import binomtest
 
 url="https://s3.amazonaws.com/openneuro.org/ds000224/"
 classes=["LHand","RHand","LFoot","RFoot","Tongue"]
@@ -71,7 +70,7 @@ def session(scan,world,mask):
     return data,labels,standard(a),digest
 
 def predict(x,y):
-    x=x.reshape(100,-1).astype(float)
+    x=x.reshape(90,-1).astype(float)
     x-=x[:50].mean(0)
     k=x[:50]@x[:50].T
     alpha=np.linalg.solve(k+np.eye(50)*np.trace(k)/50,np.eye(5)[y]-.2)
@@ -80,7 +79,7 @@ def predict(x,y):
 def revise(scores):
     out=scores.argmax(1)
     gap=np.sort(scores,axis=1)[:,-1]-np.sort(scores,axis=1)[:,-2]
-    for start in range(0,50,10):
+    for start in range(0,40,10):
         row=np.arange(start,start+10)
         j=row[np.argmin(gap[row])]
         need=2-np.bincount(out[row[row!=j]],minlength=5)
@@ -93,7 +92,7 @@ truth=[]
 digests=[]
 for person in subjects:
     with ThreadPoolExecutor(3) as pool:
-        scans=list(pool.map(read_scan,[(person,i) for i in range(1,11)]))
+        scans=list(pool.map(read_scan,[(person,i) for i in (1,2,3,4,5,7,8,9,10)]))
     raw,aff=scans[0][:2]
     dims=raw[::2,::2,::2,0].shape
     vox=np.indices(dims).reshape(3,-1).T
@@ -111,10 +110,10 @@ for person in subjects:
     order=np.stack([np.bincount(col,minlength=5).argmax() for col in y[:50].reshape(5,10).T])
     scores={k:predict(z,y[:50]) for k,z in dict(pooled=pooled,map=mean,sequence=x,change=dv).items()}
     pred={k:v.argmax(1) for k,v in scores.items()}
-    pred.update(count=revise(scores["map"]),order=np.tile(order,5))
+    pred.update(count=revise(scores["map"]),order=np.tile(order,4))
     all_pred.append(pred)
     truth.append(y[50:])
-    print("verified sessions",10*len(truth),flush=True)
+    print("verified sessions",9*len(truth),flush=True)
 
 y=np.stack(truth)
 pred={k:np.stack([d[k] for d in all_pred]) for k in all_pred[0]}
@@ -125,7 +124,7 @@ def summary(v):
     return dict(mean=float(v.mean()),ci=np.quantile(weights@v,[.025,.975]).tolist())
 def contrast(a,b):
     diff=acc[a]-acc[b]
-    net=np.rint(diff*50).astype(int)
+    net=np.rint(diff*40).astype(int)
     signs=2*((np.arange(1024)[:,None]>>np.arange(10))&1)-1
     return dict(**summary(diff),swap_p=float(np.mean(np.abs(signs@net)>=abs(net.sum()))),
                 better=int((net>0).sum()),worse=int((net<0).sum()),
@@ -135,7 +134,7 @@ tests=dict(map_vs_pooled=contrast("map","pooled"),count_vs_map=contrast("count",
 lo,hi=sorted(tests.values(),key=lambda x:x["swap_p"])
 lo["holm"]=min(1.,2*lo["swap_p"])
 hi["holm"]=max(lo["holm"],hi["swap_p"])
-out=dict(subjects=10,scans=100,test_events=y.size,classes=classes,
+out=dict(subjects=10,scans=90,test_events=y.size,classes=classes,
          input_digest=hashlib.sha256("".join(digests).encode()).hexdigest(),
          scores={k:summary(v) for k,v in acc.items()},tests=tests,
          temporal=contrast("sequence","map"))

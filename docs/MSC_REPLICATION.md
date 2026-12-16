@@ -17,7 +17,19 @@ fMRI. The [CAST release](https://s3.amazonaws.com/openneuro.org/ds002766/README)
 describes hand, foot and tongue tasks with two participants also in MSC.
 Do not pool them as independent. See [earlier screening](JOINT_VALIDATION.md).
 
-## Fixed experiment
+## Amendment before scoring
+
+Version 1 stopped on the schedule assertion before any predictions.
+The [event audit](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-msc-schedule)
+checked 100 expected files. Session 06 had one missing motor run and
+one with three tongue and one left foot blocks. Version 2 excludes
+session 06 uniformly for all ten participants. Training remains 01
+through 05. Test 07 through 10 only (40 blocks each, 400 total).
+No imputation, relabeling, participant selection or score based changes.
+This supersedes the original session counts below. The complete
+original 100 scan design was not feasible.
+
+## Original fixed experiment
 
 Use run 01 in functional sessions 01 to 10 of each MSC participant.
 Train ridge on sessions 01 to 05 (50 blocks), evaluate on 06 to 10
