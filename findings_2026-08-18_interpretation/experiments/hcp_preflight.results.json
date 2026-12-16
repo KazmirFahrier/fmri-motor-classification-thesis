@@ -1,0 +1,16 @@
+{
+  "synthetic_only": true,
+  "hcp_subjects": 0,
+  "inner_splits": 100,
+  "outer_splits": 25,
+  "representations": [
+    "raw",
+    "participant",
+    "run",
+    "detrend",
+    "2.0",
+    "2.8",
+    "4.0"
+  ],
+  "passed": true
+}
