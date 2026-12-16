@@ -3,6 +3,26 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "docs/S1200_MOTOR.md",
+      "bytes": 2366,
+      "sha256": "84d69886201614a71d3e5fd7d25773cdb4e35a9ccf38a222d455ee02c4f45e02"
+    },
+    {
+      "path": "scripts/build_s1200_motor.py",
+      "bytes": 1597,
+      "sha256": "c434cb3c06abb5db0c9cdec4e71a24e183f14e19e01d0d92878d350cceae03fd"
+    },
+    {
+      "path": "scripts/s1200_motor.py",
+      "bytes": 3620,
+      "sha256": "32620c13368faf85c9b6ce871c2663f5858f2296bbce3ebb8b1b142926228e55"
+    },
+    {
+      "path": "tests/test_s1200_motor.py",
+      "bytes": 1124,
+      "sha256": "0fcf5fee72d0a72ec2699080405b00fd93c8adafe6d7f34566cd5a58eefe38ee"
+    },
+    {
       "path": "findings_2026-08-18_interpretation/kaggle/hcp_catalog/catalog.py",
       "bytes": 1483,
       "sha256": "0d70683a848db37a4008f6bace4e6abf284bc8436e6b7bee1078b7020deb8e5e"

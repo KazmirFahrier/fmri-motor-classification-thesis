@@ -9,6 +9,10 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "docs/S1200_MOTOR.md",
+    "scripts/build_s1200_motor.py",
+    "scripts/s1200_motor.py",
+    "tests/test_s1200_motor.py",
     "findings_2026-08-18_interpretation/kaggle/hcp_catalog/catalog.py",
     "findings_2026-08-18_interpretation/kaggle/hcp_catalog/kernel-metadata.json",
     "findings_2026-08-18_interpretation/experiments/hcp_catalog.results.json",
