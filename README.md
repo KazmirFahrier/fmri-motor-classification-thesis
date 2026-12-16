@@ -2,6 +2,8 @@
 
 This repository tracks thesis work on 4-class motor-task fMRI classification using the public whole-body somatotopic mapping dataset (`ds004044`). The project started from a smaller 9-subject prototype, completed a broad full-cohort investigation, and is now in confirmation and thesis-finalization mode.
 
+**External evidence.** [Midnight Scan Club results](docs/MSC_REPLICATION.md) cover 400 held out blocks from ten participants. Neither finer maps nor count correction showed a conclusive gain. This five movement task does not replicate the four class personalized models. See the [manuscript](manuscript/Q1_MANUSCRIPT.md).
+
 ## What We Are Trying To Do
 - Classify four motor conditions from task-evoked fMRI volumes:
   - `Left leg movements`

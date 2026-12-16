@@ -4,7 +4,7 @@ Working manuscript. Not submission ready until every item marked `PENDING` is re
 
 ## Abstract
 
-Subject independent decoding of task functional magnetic resonance imaging is vulnerable to optimistic validation and to preprocessing choices that use test set structure. We investigated motor task decoding in the complete OpenNeuro `ds004044` cohort of 62 participants, 372 runs, and 2,976 four class movement events. Historical pooled and subject wise neural baselines remained near chance. In 30 repeated nested subject folds, joint selection of spatial grid and smoothing for a linear support vector machine reached `0.8627` independent balanced accuracy and `0.8929` with complete run balanced assignment. Both estimates use unlabeled target run centering and event time detrending; neither establishes online prediction. An earlier, narrower smoothing comparison reached `0.8639`, with paired subject level gain `0.0326` over a frozen temporal hierarchy and a 95 percent bootstrap interval from `0.0159` to `0.0497`. The hierarchy did not show a statistically resolved advantage over a preprocessing matched linear classifier, which does not establish equivalence. Twelve condition decoding reached `0.6838` descriptively. A 200 draw conditional permutation test preserving condition sets and mirrored repetitions yielded six fold observed balanced accuracy `0.8642`, null mean `0.4076`, maximum `0.4351`, and plus one p value `1/201`. In a separate exploratory analysis requiring five labeled calibration runs and the full movement schedule, the joint model reached 91.12% and a regional veto reached 90.45% without observed loss of correct baseline decisions. These results motivate careful reporting of preprocessing and test information requirements. Extensive exploration of this cohort limits confirmatory claims, and architectural or external generalization conclusions remain unestablished.
+We studied how preprocessing and access to test information affect motor task fMRI decoding. In 62 participants from OpenNeuro ds004044 (372 runs, 2,976 events), historical neural baselines remained near chance. Across 30 nested participant folds, a linear classifier with spatial preprocessing selected within training folds reached 86.27% balanced accuracy for four movements. Enforcing known class counts raised the estimate to 89.29%. Both procedures used unlabeled data from the complete target run. A separate six fold conditional permutation test supported label information beyond the preserved schedule (p = 1/201). With five labeled calibration runs and known repetition structure, two exploratory personalized models reached 91.12% and 90.45%. In a different five movement task from the Midnight Scan Club (10 participants, 400 test blocks), finer maps reached 62.50% versus 60.75% for spatial averages. Count correction reached 62.75%. Neither gain was statistically conclusive. No independent cohort with the required arm labels and repetition design was verified. The results support offline decoding in the original cohort, not online deployment or external validation of the personalized models.
 
 Keywords: functional MRI; motor decoding; multivariate pattern analysis; preprocessing; subject generalization; transduction; reproducibility
 
@@ -18,7 +18,7 @@ Keywords: functional MRI; motor decoding; multivariate pattern analysis; preproc
 
 ## 1 Introduction
 
-Motor task functional magnetic resonance imaging is an attractive setting for multivariate decoding because its cortical organization is structured, its event labels are experimentally controlled, and public cohorts support reproducible analysis. Yet high within cohort accuracy does not necessarily imply generalization to unseen participants. Random sample splits can leak participant identity, repeated events can expose run composition, and preprocessing performed on the complete dataset can transmit test information into training.
+Motor task functional magnetic resonance imaging is an attractive setting for multivariate decoding because its cortical organization is structured, its event labels are experimentally controlled, and public cohorts support reproducible analysis. Yet high within cohort accuracy does not necessarily imply generalization to unseen participants. Random sample splits can leak participant identity, repeated events can expose run composition, and preprocessing performed on the complete dataset can transmit test information into training. Small participant samples also leave substantial uncertainty in validation estimates (Varoquaux, 2018). Permutation tests can probe whether classifiers exploit label information (Ojala & Garriga, 2010), but the allowed permutations must respect the acquisition design.
 
 The initial version of this project used a hybrid three dimensional convolutional and Transformer model and reported high accuracy on a small subset. That result did not reproduce when the complete cohort and strict participant separation were used. Rather than hide the failure, we treated it as the starting point for a systematic investigation of timing, normalization, spatial resolution, smoothing, response reliability, acquisition quality, conventional multivariate classifiers, temporal hierarchies, and constrained decoding.
 
@@ -30,7 +30,7 @@ We investigate these questions using repeated nested participant validation, pai
 
 ### 2.1 Dataset
 
-The primary cohort is OpenNeuro `ds004044` version `2.0.3`. The verified analysis set contains 62 participants, six runs per participant, 372 runs, and 2,976 four class events. Each complete run contains two events from each of four movement classes: left leg, right leg, forearm, and upper arm. The full task contains twelve movement conditions and is analyzed separately to test whether conclusions from the four class subset generalize across the broader somatotopic design.
+The primary cohort is OpenNeuro `ds004044` version `2.0.3` (Ma et al., 2022). The verified analysis set contains 62 participants, six runs per participant, 372 runs, and 2,976 four class events. Each complete run contains two events from each of four movement classes: left leg, right leg, forearm, and upper arm. The full task contains twelve movement conditions and is analyzed separately to test whether conclusions from the four class subset generalize across the broader somatotopic design.
 
 All 62 participants define the primary cohort. Participants `sub-42` and `sub-52` define the QC60 sensitivity analysis following exploratory acquisition and response audits. This exclusion was fixed for subsequent comparisons, but was not selected independently of cohort exploration. Neither participant is removed from the primary estimate.
 
@@ -74,7 +74,9 @@ After discovery we reimplemented the final decision rules and compared joint wit
 
 ### 2.8 External mechanism replication
 
-The HCP Young Adult 2025 motor task is proposed as external mechanism replication. Its five classes are left finger, right finger, left toe, right toe, and tongue. It does not reproduce the original forearm and upper arm labels. Access is not established. The August protocol in `docs/HCP_EXTERNAL_REPLICATION_PROTOCOL.md` remains archived; its unresolved family inference and representation details require an explicit amendment before external outcome access. Refitting on an external cohort would test algorithmic replication, not transfer of a source trained classifier.
+We tested two components on independent data from the Midnight Scan Club (Gordon et al., 2017; OpenNeuro ds000224). The five movements were left and right hand, left and right foot, and tongue. We fit a separate ridge classifier per participant using the first motor run of sessions 1 through 5. A schedule audit before scoring identified one missing and one imbalanced scan in session 6. We excluded that session for everyone and evaluated sessions 7 through 10 (10 participants, 400 test blocks). This tests neither a transferred classifier nor the original arm labels. The proposed HCP analysis was not performed.
+
+We sampled raw images on the first training grid using header transforms, standardized each scan over time, and removed the block mean and onset trend at each of eight lags spanning 6 to 20 seconds. We compared temporal mean maps with spatial cell averages, then tested a rule that changes only the least confident prediction when the other nine uniquely determine the remaining class under the known counts. We enumerated all 1,024 participant sign patterns for each paired difference, assuming symmetric differences under the null, and adjusted the two tests using Holm (1979). Percentile intervals resampled participants 50,000 times. See the [protocol and amendment](../docs/MSC_REPLICATION.md).
 
 ### 2.9 Ethics, data, and code
 
@@ -129,17 +131,19 @@ Restricting scoring to run six, the joint gain over the specialist was 0.44 poin
 
 ### 3.8 External replication
 
-No eligible independent cohort was verified for either personalized candidate. An [auxiliary session comparison](../docs/REGIONAL_DETAIL.md) in ds000114 involved finger, foot and lip movements with a fixed order. Its results do not validate arm classification. The proposed HCP analysis concerns a different mechanism and remains unexecuted.
+No eligible independent cohort was verified for either personalized candidate. An [earlier comparison](../docs/REGIONAL_DETAIL.md) in ds000114 (Gorgolewski et al., 2013) involved finger, foot and lip movements in fixed order. Neither that task nor the Midnight Scan Club distinguishes forearm from upper arm.
+
+In the Midnight Scan Club, mean maps correctly classified 250 of 400 blocks versus 243 for spatial averages (62.50% versus 60.75%). Maps corrected 38 errors and introduced 31. Five participants improved, three declined and two tied. The paired gain was 1.75 percentage points (95% bootstrap interval −1.25 to 4.75; Holm adjusted p = 0.719). Count correction changed one error to a correct prediction (62.75%; gain 0.25 points, interval 0 to 0.75; adjusted p = 1). The full sequence reached 60.00%, frame change alone 27.50% and position alone 22.25%, against nominal chance of 20%. [Table of estimates and intervals](../docs/MSC_REPLICATION.md#results-from-kaggle-version-2).
 
 ## 4 Discussion
 
 The observed results show that conventional decoding with target run adaptation can perform well in this cohort. The narrower nested smoothing comparison exceeded the frozen hierarchy, but this changes representation as well as classifier. It does not identify smoothing alone as the cause of the difference. Matched comparisons did not resolve a hierarchy advantage, without proving equivalence or general architectural inferiority.
 
-This conclusion changes how the headline accuracy should be interpreted. The independent `0.8639` estimate still relies on unlabeled target run centering. It is suitable when an entire unlabeled run is available before prediction, but it is not an online event by event decoder. The `0.8959` result assumes the complete run class composition and is more transductive still. Neither number should be described without its information requirement.
+The primary 86.27% estimate requires a complete unlabeled run before prediction. The corresponding 89.29% estimate also uses known class counts. The personalized results above 90% require labeled calibration and schedule information. These figures answer different questions and should not be ranked as if they reflected the same deployment conditions.
 
 The negative neural baselines document failures of those implementations and protocols. They do not establish that neural models generally fail or cannot benefit from the corrected representation. The full cohort also exposes participant heterogeneity, including two participants with unstable run level class topography in the exploratory audits.
 
-The twelve condition result argues that the recovered signal is broader than the selected four labels. However, all internal results come from one cohort. The proposed HCP analysis would test whether the preprocessing mechanism transfers to a different motor design, not whether forearm and upper arm labels can be manufactured from finger and toe movements.
+The twelve condition analysis suggests that the recovered signal extends beyond the selected four labels within this cohort. The external task showed that maps could predict movements across sessions in the same people, but neither finer spatial detail nor count correction showed a clear advantage. A single correction cannot establish reliable preservation of correct predictions. Header alignment without motion correction may obscure fine patterns, and the frame change control cautions against attributing all information to neural responses. With only ten independent participants, the comparison cannot rule out modest effects.
 
 ### 4.1 Limitations
 
@@ -147,11 +151,11 @@ The primary preprocessing uses unlabeled test run data, including future events 
 
 ### 4.2 Conclusion
 
-Subject grouped validation, preprocessing controls, and disclosure of test information requirements materially change the interpretation of motor task decoding. The completed design preserving conditional test supports internal label information beyond the conditioned schedule. The evidence supports further confirmation of target run adaptation and spatial preprocessing, not a general claim that preprocessing dominates architecture. Independent external evidence remains necessary.
+The conditional test supports internal label information beyond the preserved schedule. Neither the performance of the two personalized models nor their ability to distinguish the two arm movements has been independently replicated. Direct confirmation requires a new cohort with those movements, labeled calibration runs and a compatible repetition schedule.
 
 ## Data And Code Availability
 
-The source cohort is OpenNeuro `ds004044` version `2.0.3`. Code and lightweight result records are available from the public project repository. Large derived artifacts are retained in checksum verified Kaggle datasets. HCP access and restricted family metadata remain subject to HCP data use terms.
+The primary data are [ds004044](https://doi.org/10.18112/openneuro.ds004044.v2.0.3). The auxiliary analyses use [ds000114](https://openneuro.org/datasets/ds000114) and [ds000224](https://doi.org/10.18112/openneuro.ds000224.v1.0.4). The [project repository](https://github.com/KazmirFahrier/fmri-motor-classification-thesis) provides code, aggregate results and an [artifact manifest](artifact_manifest.json). Large derived images are not included in Git.
 
 ## Author Contributions
 
@@ -167,8 +171,18 @@ The source cohort is OpenNeuro `ds004044` version `2.0.3`. Code and lightweight 
 
 ## Acknowledgements
 
-`PENDING: dataset creators, infrastructure, and institutional support.`
+We thank the participants and investigators who made the datasets available, OpenNeuro for hosting the data, and Kaggle for computing resources. This data was obtained from the OpenNeuro database. Its accession number is ds000224.
 
 ## References
 
-`PENDING: complete APA reference library generated from verified primary sources.`
+Gordon, E. M., Laumann, T. O., Gilmore, A. W., Newbold, D. J., Greene, D. J., Berg, J. J., Ortega, M., Hoyt-Drazen, C., Gratton, C., Sun, H., Hampton, J. M., Coalson, R. S., Nguyen, A. L., McDermott, K. B., Shimony, J. S., Snyder, A. Z., Schlaggar, B. L., Petersen, S. E., Nelson, S. M., & Dosenbach, N. U. F. (2017). Precision functional mapping of individual human brains. *Neuron, 95*(4), 791–807.e7. https://doi.org/10.1016/j.neuron.2017.07.011
+
+Gorgolewski, K. J., Storkey, A., Bastin, M. E., Whittle, I. R., Wardlaw, J. M., & Pernet, C. R. (2013). A test-retest fMRI dataset for motor, language and spatial attention functions. *GigaScience, 2*, Article 6. https://doi.org/10.1186/2047-217X-2-6
+
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70. https://www.jstor.org/stable/4615733
+
+Ma, S., Huang, T., Qu, Y., Chen, X., Zhang, Y., & Zhen, Z. (2022). An fMRI dataset for whole-body somatotopic mapping in humans. *Scientific Data, 9*, Article 515. https://doi.org/10.1038/s41597-022-01644-4
+
+Ojala, M., & Garriga, G. C. (2010). Permutation tests for studying classifier performance. *Journal of Machine Learning Research, 11*, 1833–1863. https://www.jmlr.org/papers/v11/ojala10a.html
+
+Varoquaux, G. (2018). Cross-validation failure: Small sample sizes lead to large error bars. *NeuroImage, 180*, 68–77. https://doi.org/10.1016/j.neuroimage.2017.06.061

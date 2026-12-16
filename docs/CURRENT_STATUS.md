@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-15.
 
+[External component tests](MSC_REPLICATION.md) completed on Kaggle. Across 400 blocks from ten participants, spatial cells reached 60.75%, maps 62.50% and count correction 62.75%. Neither gain was conclusive. The different labels preclude direct arm replication.
+
 [Publication audit](JOINT_VALIDATION.md) reproduced every joint and veto
 decision using a second implementation of the decision rules. Both focal
 gains persisted in participant sensitivity checks. The joint advantage

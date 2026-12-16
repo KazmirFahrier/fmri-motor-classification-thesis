@@ -9,6 +9,11 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "docs/MSC_REPLICATION.md",
+    "scripts/check_msc_schedule.py",
+    "findings_2026-08-18_interpretation/kaggle/msc_replication/msc.py",
+    "findings_2026-08-18_interpretation/kaggle/msc_replication/kernel-metadata.json",
+    "findings_2026-08-18_interpretation/experiments/msc_replication.results.json",
     "docs/JOINT_VALIDATION.md",
     "docs/JOINT_SPECIALIST.md",
     "docs/REGIONAL_DETAIL.md",

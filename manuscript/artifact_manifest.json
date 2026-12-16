@@ -3,6 +3,31 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "docs/MSC_REPLICATION.md",
+      "bytes": 5205,
+      "sha256": "5b3f4bd549a2b40f2e9a9c8e645fe45e0cde5f9e80e7f4bf053ef9c51c754153"
+    },
+    {
+      "path": "scripts/check_msc_schedule.py",
+      "bytes": 1228,
+      "sha256": "e992c1859a0e951bbdd159772b91c9dac8ecf54838f1918c9861d2108e624cbc"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/msc_replication/msc.py",
+      "bytes": 5918,
+      "sha256": "ecf5beb2c46c4e8e70fd13e4fa251be8ed823d0317261d0e8bc9d521a64e8a0e"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/msc_replication/kernel-metadata.json",
+      "bytes": 319,
+      "sha256": "e7ee081be448e580d86333be52f461c84d132cd4d52110d746ddf13b18c44ac2"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/msc_replication.results.json",
+      "bytes": 1620,
+      "sha256": "7ae157b425e79af2fe52554635b39b42d00a9a77114fda57d72654fc292421a0"
+    },
+    {
       "path": "docs/JOINT_VALIDATION.md",
       "bytes": 7737,
       "sha256": "2144d5527f35b031f9cb9b93ff0f0e4fb4ebdaac011ede73116180410a765268"
@@ -114,8 +139,8 @@
     },
     {
       "path": "manuscript/Q1_MANUSCRIPT.md",
-      "bytes": 22298,
-      "sha256": "06e2918b8f74d1becb430cc841675b7383c4a9d9c21ee6e35a4a7eb56104fe6d"
+      "bytes": 25110,
+      "sha256": "a37cb96e0d5ac6eb20fdb8a2defc0fd903e625137c53419bb90b51c718d7f82f"
     },
     {
       "path": "manuscript/tables/main_benchmark.csv",
