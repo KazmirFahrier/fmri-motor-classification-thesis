@@ -1,7 +1,32 @@
 # External Data Access Checklist
 
-Status on 2026-09-25: access not established. No HCP outcomes have been evaluated
-in this audit. Do not substitute a different release or claim external replication.
+Status on 2026-12-16: signed in access was verified on [BALSA](https://balsa.wustl.edu/project?project=HCP_YA).
+The official 100 Unrelated Subjects group has 100 distinct IDs. Counts alone
+do not establish eligibility. No HCP outcome has been evaluated.
+
+The processed Task fMRI 3T Recommended selection totals 905 GB. The 66 GB
+motor only option is unprocessed and not interchangeable. A 9.08 GB single
+participant pilot started via Aspera. Do not queue the full package.
+
+## Private pilot
+
+Follow the [2025 directory specification](https://humanconnectome.org/storage/app/media/documentation/HCP-YA2025/HCP-YA_2025_Release_Appendix_III.pdf#page=56).
+The one time staging command is `python3 scripts/stage_hcp_motor_pilot.py --submit-private PATH_TO_FINAL_ZIP`.
+Use only the authorized account, after confirming private processing permission
+and the selected roster entry. Never run concurrently or reuse an existing upload.
+Wait up to 24 hours for ZIP and MD5, verify the archive, then repackage 16
+allowlisted files under neutral names. Only the private dataset and private
+offline kernel may receive the bundle. Retain source locally. No public scans,
+event tables, identifiers, membership lists, secrets or individual predictions.
+
+The [pilot](../findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/pilot.py) checks both motor directions,
+image geometry, motion, event counts and design rank. Inspect audit.json before
+scaling. This is eligibility testing, not classification. The 2025 release
+includes ICA cleaned volumes rather than the originally proposed minimally
+processed inputs. BALSA cautions against interpreting volumetric data alone.
+Run masks are not a common atlas mask. Before scoring, freeze an explicit
+representation amendment, common mask and schedule based null, or stop.
+Do not silently substitute older S1200 data. See [analysis amendment](HCP_AMENDMENT.md).
 
 The [official HCP release page](https://www.humanconnectome.org/study/hcp-young-adult)
 identifies the 2025 update. Imaging access requires an account and acceptance of the
@@ -9,7 +34,7 @@ applicable terms. [Restricted family information](https://www.humanconnectome.or
 requires the appropriate approval. No credentials or restricted family data belong
 in the public repository or in chat.
 
-## User Action
+## Original access requirements
 
 Visit [ConnectomeDB powered by BALSA](https://balsa.wustl.edu/) and establish whether
 you or your supervisor have an account approved for HCP Young Adult 2025. Read and

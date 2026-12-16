@@ -3,6 +3,26 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "scripts/stage_hcp_motor_pilot.py",
+      "bytes": 4841,
+      "sha256": "f896a07d47f1c7e6510fd3d62ff8fada8642d333ed3fd70da5ec81a8d06fde30"
+    },
+    {
+      "path": "tests/test_hcp_motor_pilot.py",
+      "bytes": 1115,
+      "sha256": "7476046f7d79879bd695878319e6cbcb1a1863fda60dbbacdb923fed0d688abe"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/pilot.py",
+      "bytes": 3101,
+      "sha256": "7fd96748201d9dc314a0158a3f884c5fdac9c3798fb35d42646de75fa240ba66"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/kernel-metadata.json",
+      "bytes": 368,
+      "sha256": "93bfa7e1b07ac648c4cb8db4000f0d5b72134ae46fffa60a31972a61dbdfa4fc"
+    },
+    {
       "path": "findings_2026-08-18_interpretation/experiments/event_context.results.json",
       "bytes": 8493,
       "sha256": "34d20d4c541724f10ad31e6519542ee5c89280bfe1801a0fbd87b52dba6fa7a4"
@@ -294,8 +314,8 @@
     },
     {
       "path": "docs/HCP_ACCESS_CHECKLIST.md",
-      "bytes": 1853,
-      "sha256": "b88a143b9c2dcff108efa70042f44f9945b97b3a176246195be37691e95d2e49"
+      "bytes": 3596,
+      "sha256": "c626ad80bdee22d2db7cc20379a8a857937ff5f60751647375ebcd969f085c64"
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",

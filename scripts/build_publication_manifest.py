@@ -9,6 +9,10 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "scripts/stage_hcp_motor_pilot.py",
+    "tests/test_hcp_motor_pilot.py",
+    "findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/pilot.py",
+    "findings_2026-08-18_interpretation/kaggle/hcp_motor_pilot/kernel-metadata.json",
     "findings_2026-08-18_interpretation/experiments/event_context.results.json",
     "scripts/check_event_context.py",
     "docs/HCP_AMENDMENT.md",

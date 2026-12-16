@@ -1,0 +1,15 @@
+{
+  "id": "kazmirfahrier/thesis-hcp-motor-pilot",
+  "title": "Thesis HCP Motor Pilot",
+  "code_file": "pilot.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "kazmirfahrier/hcp-ya-motor-pilot-20261216"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}
