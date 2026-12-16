@@ -3,6 +3,21 @@
   "scope": "lightweight Q1 confirmation and publication package",
   "files": [
     {
+      "path": "findings_2026-08-18_interpretation/kaggle/hcp_catalog/catalog.py",
+      "bytes": 1483,
+      "sha256": "0d70683a848db37a4008f6bace4e6abf284bc8436e6b7bee1078b7020deb8e5e"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/kaggle/hcp_catalog/kernel-metadata.json",
+      "bytes": 310,
+      "sha256": "c9e25552adaf4a3075e0fbf8bd59cccf92bfb5e22b1b7aaee4b53bf186b512e1"
+    },
+    {
+      "path": "findings_2026-08-18_interpretation/experiments/hcp_catalog.results.json",
+      "bytes": 363,
+      "sha256": "747b70c5d3dcf4d1ca581384a73ef9dae5456ca22d2bd476458755cc399fcfc5"
+    },
+    {
       "path": "scripts/build_hcp_audit_fixture.py",
       "bytes": 3024,
       "sha256": "af18703327d68398a4a314a33948eeae11cf51636e079eee305de5661bf708e1"
@@ -324,8 +339,8 @@
     },
     {
       "path": "docs/HCP_ACCESS_CHECKLIST.md",
-      "bytes": 4612,
-      "sha256": "02e11c598386292be9cc41d5e3304f1e24cc7c15927278168a5acc7cedd4325c"
+      "bytes": 7091,
+      "sha256": "8d5dfa30c41eec4ffd513601da59578d67067bbafa8ddbc606578188a44fb50d"
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",

@@ -8,6 +8,41 @@ The processed Task fMRI 3T Recommended selection totals 905 GB. The 66 GB
 motor only option is unprocessed and not interchangeable. A 9.08 GB single
 participant pilot started via Aspera. Do not queue the full package.
 
+## Acquisition decision, 16 December 2026
+
+Do not queue the cohort on the laptop. The goal is two processed MOTOR runs,
+not all seven tasks. The [BALSA news page](https://balsa.wustl.edu/news/index)
+reports that HCP imaging downloads via Aspera were suspended on December 16.
+An existing transfer can still show activity. Do not assume completion or
+restart it based on a partial archive size. Keep its source and checkpoint.
+
+* **2025, direct to Kaggle:** no supported file endpoint verified. The
+  [HCP team described selective REST access as planned](https://groups.google.com/a/humanconnectome.org/g/hcp-users/c/kyxi3tsJ56A/m/qlsCPotbAgAJ).
+  A package catalog is not an authenticated file service. Ask HCP support
+  whether the 2025 LR and RL processed motor directories can be delivered
+  through an approved file API, a scoped download link or a custom package.
+* **2025, remote staging:** after service restoration, use an institutionally
+  approved host with supported transfer software, one archive at a time.
+  Verify MD5, select the 16 pilot files, verify the private upload and audit
+  before proceeding. This caps working storage but does not reduce source
+  traffic if the provider still requires complete packages. Benchmark one
+  transfer and check storage, egress costs and retention before scaling.
+* **2017, optional separate study:** [S3 keys from BALSA](https://groups.google.com/a/humanconnectome.org/g/hcp-users/c/oNSFr_BJKko)
+  apply to S1200. Selective object retrieval from an approved environment
+  is a candidate, not a tested route here. It needs a separate protocol,
+  authorized access, release specific file names, grouping and checks.
+  [HCP advises against mixing releases](https://www.humanconnectome.org/study/hcp-young-adult/document/hcp-young-adult-2025-release).
+  The two releases are not independent cohorts.
+
+The [private Kaggle catalog check](https://www.kaggle.com/code/kazmirfahrier/thesis-hcp-catalog)
+matched eight filenames per direction in the official 2025 Appendix III:
+one cleaned volume, one mask, one motion table and five event files.
+The [record](../findings_2026-08-18_interpretation/experiments/hcp_catalog.results.json) verifies documentation only, not actual imaging access,
+archive completeness or speed. No participant files were requested in this test.
+
+Do not send BALSA login cookies or passwords to a notebook. Separate authorized
+retrieval from offline scoring. No alternative source is approved by this note.
+
 ## Private pilot
 
 Follow the [2025 directory specification](https://humanconnectome.org/storage/app/media/documentation/HCP-YA2025/HCP-YA_2025_Release_Appendix_III.pdf#page=56).

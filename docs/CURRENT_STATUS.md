@@ -8,6 +8,9 @@ participant pilot transfer began. No HCP observations have been scored.
 At 22:16 UTC Aspera reported 2.1 of 9.1 GB transferred. The partial file
 size is not a progress indicator. The [pilot software test](HCP_ACCESS_CHECKLIST.md#synthetic-archive-test)
 passed on Kaggle without human data. Real submission awaits archive verification.
+BALSA subsequently reported a server shutdown dated December 16. See the
+[acquisition decision](HCP_ACCESS_CHECKLIST.md#acquisition-decision-16-december-2026).
+No full cohort transfer to the laptop or substitution of S1200.
 
 [Matched event context](EVENT_CONTEXT.md): completed prefix 26.06%, full run
 centering 77.80%, detrending 81.00%, known counts 84.88%. Different training

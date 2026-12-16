@@ -1,0 +1,11 @@
+{
+  "source": "https://humanconnectome.org/storage/app/media/documentation/HCP-YA2025/HCP-YA_2025_Release_Appendix_III.pdf",
+  "document_sha256": "67dbbd43feb66bdec36570b4d6d0d8060e12aff01198cb84cd7960edfa9e2bb6",
+  "catalog_matches": {
+    "LR": 8,
+    "RL": 8
+  },
+  "expected_per_run": 8,
+  "imaging_access_tested": false,
+  "participant_files_downloaded": 0
+}
