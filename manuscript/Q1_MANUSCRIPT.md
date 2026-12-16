@@ -78,7 +78,11 @@ We tested two components on independent data from the Midnight Scan Club (Gordon
 
 We sampled raw images on the first training grid using header transforms, standardized each scan over time, and removed the block mean and onset trend at each of eight lags spanning 6 to 20 seconds. We compared temporal mean maps with spatial cell averages, then tested a rule that changes only the least confident prediction when the other nine uniquely determine the remaining class under the known counts. We enumerated all 1,024 participant sign patterns for each paired difference, assuming symmetric differences under the null, and adjusted the two tests using Holm (1979). Percentile intervals resampled participants 50,000 times. See the [protocol and amendment](../docs/MSC_REPLICATION.md).
 
-### 2.9 Ethics, data, and code
+### 2.9 Matched event context analysis
+
+In a separate descriptive comparison we fixed the unsmoothed grid at 24 voxels per axis and the linear SVM penalty at 0.0001. We used the same 30 participant splits and refit each representation. Each decision used either the current event map alone, the current map centered on all completed events including itself (first event unchanged), or the map centered on all eight events. We then added linear onset detrending and finally enforced two predictions per class using the same detrended scores. We averaged repeated decisions within participants and resampled 62 participants with replacement 20,000 times for marginal percentile intervals. All representations use previously denoised scans and known event windows ending ten TRs after onset. Restricting event context does not establish real time performance.
+
+### 2.10 Ethics, data, and code
 
 The study reuses public deidentified datasets under their respective data use terms. No new human participants were recruited. Public source code, lightweight result records, split definitions, and reproduction commands are maintained in the project repository. Raw HCP restricted family information will not be published.
 

@@ -1,6 +1,11 @@
 # Current Status
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-16.
+
+[HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
+No HCP observations have been scored. Access and grouping remain unresolved.
+[Matched event context](EVENT_CONTEXT.md) separates information from completed
+events, future events, drift removal and known counts on the original cohort.
 
 [External component tests](MSC_REPLICATION.md) completed on Kaggle. Across 400 blocks from ten participants, spatial cells reached 60.75%, maps 62.50% and count correction 62.75%. Neither gain was conclusive. The different labels preclude direct arm replication.
 

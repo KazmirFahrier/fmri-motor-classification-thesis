@@ -9,6 +9,14 @@ from pathlib import Path
 
 
 DEFAULT_FILES = [
+    "scripts/check_event_context.py",
+    "docs/HCP_AMENDMENT.md",
+    "docs/EVENT_CONTEXT.md",
+    "findings_2026-08-18_interpretation/kaggle/event_context/context.py",
+    "findings_2026-08-18_interpretation/kaggle/event_context/kernel-metadata.json",
+    "findings_2026-08-18_interpretation/kaggle/hcp_preflight/preflight.py",
+    "findings_2026-08-18_interpretation/kaggle/hcp_preflight/kernel-metadata.json",
+    "findings_2026-08-18_interpretation/experiments/hcp_preflight.results.json",
     "docs/MSC_REPLICATION.md",
     "scripts/check_msc_schedule.py",
     "findings_2026-08-18_interpretation/kaggle/msc_replication/msc.py",
