@@ -16,7 +16,8 @@ movement blocks). This establishes technical eligibility, not decoding
 performance or freedom from motion effects.
 
 Version 7 verified the frozen analysis sources at e4d6e2f and logged
-40 of 100 participants with features ready at 2,088.9 seconds. This is
+50 of 100 participants with features ready at 2,571.6 seconds, up from
+40 at 2,088.9 seconds. Both transfer directions remain unscored. This is
 an interim checkpoint. Scoring begins only after all 100 are ready.
 No transfer effect is established. Evaluate run centering versus raw
 and nested smoothing versus centering in both directions using the
