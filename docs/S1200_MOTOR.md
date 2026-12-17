@@ -44,6 +44,9 @@ not cohort eligibility, accuracy or a replicated effect.
 
 ## Gates before scoring
 
+See the [version 5 decision](S1200_DESIGN.md) and [audit cell](../scripts/s1200_audit.py).
+The exchangeability gate did not pass. No classification is authorized.
+
 Confirm permission and provenance, verify the 100 unrelated roster against S1200,
 record missing files and eligibility, audit schedules and freeze the common
 mask, representation, folds and valid permutation unit in a separate commit.

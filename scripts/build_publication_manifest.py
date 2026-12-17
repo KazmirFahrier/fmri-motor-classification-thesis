@@ -10,6 +10,8 @@ from pathlib import Path
 
 DEFAULT_FILES = [
     "docs/S1200_MOTOR.md",
+    "docs/S1200_DESIGN.md",
+    "scripts/s1200_audit.py",
     "scripts/build_s1200_motor.py",
     "scripts/s1200_motor.py",
     "tests/test_s1200_motor.py",

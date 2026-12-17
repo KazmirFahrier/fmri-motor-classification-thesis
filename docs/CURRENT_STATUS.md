@@ -4,7 +4,9 @@ Last updated: 2026-12-16.
 
 [S1200 motor pilot](S1200_MOTOR.md): Kaggle version 4 passed for one
 participant. All 16 files, both runs and 20 blocks passed validation.
-No classification was performed. Next: verify the S1200 unrelated roster.
+Version 5 matched all 100 unrelated participants to 1,600 S1200 objects.
+The [design audit](S1200_DESIGN.md) found one shared order per direction.
+Confirmation is blocked by the schedule design. Imaging QC is separate.
 This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.

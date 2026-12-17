@@ -4,8 +4,18 @@
   "files": [
     {
       "path": "docs/S1200_MOTOR.md",
-      "bytes": 3066,
-      "sha256": "20affc31df842666f04b61677b45ab5303f441465dc8bc5b26195d835c98a966"
+      "bytes": 3230,
+      "sha256": "7d92ec3e5e446883069988366cc32f8a3a986fcc8ac444bb85b7db80368738ec"
+    },
+    {
+      "path": "docs/S1200_DESIGN.md",
+      "bytes": 2990,
+      "sha256": "16a237c5442f4f0b8816448eb1174801d529df60a51f2e813e2809c7808b566b"
+    },
+    {
+      "path": "scripts/s1200_audit.py",
+      "bytes": 3403,
+      "sha256": "9e6199908feb9b7c9f086a133f9924037f6db50f7ecb3ac60a6db6d4157955a1"
     },
     {
       "path": "scripts/build_s1200_motor.py",
