@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "docs/S1200_MOTOR.md",
-      "bytes": 2950,
-      "sha256": "ebfc573e8882b2664218fc7bdecaff53b35729b0a06d44966ebc928cae2a581f"
+      "bytes": 3066,
+      "sha256": "20affc31df842666f04b61677b45ab5303f441465dc8bc5b26195d835c98a966"
     },
     {
       "path": "scripts/build_s1200_motor.py",
@@ -14,13 +14,13 @@
     },
     {
       "path": "scripts/s1200_motor.py",
-      "bytes": 3620,
-      "sha256": "32620c13368faf85c9b6ce871c2663f5858f2296bbce3ebb8b1b142926228e55"
+      "bytes": 3601,
+      "sha256": "196e27a04cecb282942eba51d4faaa3b9a1e5c1786f30782a4bae7d5693f3dcf"
     },
     {
       "path": "tests/test_s1200_motor.py",
-      "bytes": 1124,
-      "sha256": "0fcf5fee72d0a72ec2699080405b00fd93c8adafe6d7f34566cd5a58eefe38ee"
+      "bytes": 1337,
+      "sha256": "501fe1865b185cd20a3f5c98915276340eafbcf60eae9406dafe0a1699792ba7"
     },
     {
       "path": "findings_2026-08-18_interpretation/kaggle/hcp_catalog/catalog.py",

@@ -31,8 +31,8 @@ def pilot(subject):
     report = dict(release="S1200", classification=False, objects=0, passed=False)
     try:
         secrets = UserSecretsClient()
-        key = secrets.get_secret("HCP_AWS_ACCESS_KEY_ID").strip()
-        secret = secrets.get_secret("HCP_AWS_SECRET_ACCESS_KEY").strip()
+        key = secrets.get_secret("access key").strip()
+        secret = secrets.get_secret("secret access key").strip()
         if not key or not secret:
             raise ValueError()
     except Exception:

@@ -25,6 +25,10 @@ def test_private_notebook(tmp_path):
     meta = json.loads((folder/"kernel-metadata.json").read_text())
     assert meta["is_private"] and not meta["dataset_sources"] and not meta["kernel_sources"]
     code = json.loads((folder/"pilot.ipynb").read_text())
+    source = "\n".join("".join(cell["source"]) for cell in code["cells"])
+    assert 'get_secret("access key")' in source
+    assert 'get_secret("secret access key")' in source
+    assert "HCP_AWS_" not in source
     for cell in code["cells"]:
         assert not cell["outputs"]
         compile("".join(cell["source"]), "pilot", "exec")

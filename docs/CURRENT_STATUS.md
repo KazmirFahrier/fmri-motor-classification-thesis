@@ -2,8 +2,9 @@
 
 Last updated: 2026-12-16.
 
-[S1200 motor pilot](S1200_MOTOR.md): Kaggle version 3 reached S3 but
-reported `SignatureDoesNotMatch`. No files downloaded or events scored.
+[S1200 motor pilot](S1200_MOTOR.md): Kaggle version 4 passed for one
+participant. All 16 files, both runs and 20 blocks passed validation.
+No classification was performed. Next: verify the S1200 unrelated roster.
 This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.

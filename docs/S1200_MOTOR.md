@@ -17,7 +17,7 @@ and supply the single pilot ID on stdin. The first member of the previously
 verified unrelated roster is used for transport testing only. Validate the
 S1200 roster separately before defining the analysis cohort.
 Use the [private notebook](https://www.kaggle.com/code/kazmirfahrier/thesis-s1200-motor-pilot).
-Attach HCP_AWS_ACCESS_KEY_ID and HCP_AWS_SECRET_ACCESS_KEY through Kaggle
+Attach `access key` and `secret access key` through Kaggle
 Secrets. Save and run from the editor after attaching. Never print secrets.
 
 Only HEAD the 16 required objects in the two motor result directories, then
@@ -36,9 +36,11 @@ check and requested byte zero of the first denied object (LR motion).
 S3 returned `SignatureDoesNotMatch`. No files were retrieved. Notebook
 completion is not evidence of access or replication.
 
-Retry with a fresh matched pair from BALSA in the two private secrets.
-If the error persists, inspect signing configuration and request handling.
-Require `passed: true`, 16 objects, two runs and 20 blocks before proceeding.
+Version 4 used the replacement labels above. The private Kaggle report
+returned `eligible_pilot`, `passed: true`, 16 objects (470,965,498 bytes),
+two runs and 20 blocks for one participant. Temporary scans were not saved
+as notebook outputs. This confirms direct S3 retrieval and input validation,
+not cohort eligibility, accuracy or a replicated effect.
 
 ## Gates before scoring
 
