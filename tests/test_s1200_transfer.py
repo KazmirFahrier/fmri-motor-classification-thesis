@@ -1,5 +1,14 @@
 import numpy as np
+from build_s1200_transfer import build
 from s1200_transfer import Y, partition, summarize, analyze
+
+
+def test_private_build(tmp_path):
+    dest = tmp_path / "private"
+    build(dest, [f"{i:06d}" for i in range(100)])
+    notebook = (dest / "transfer.ipynb").read_text()
+    assert "def fetch(subject)" in notebook and "return [extract(" in notebook
+    assert "run_transfer([" in notebook
 
 
 def test_design():

@@ -9,6 +9,14 @@ The [design audit](S1200_DESIGN.md) found one shared order per direction.
 Confirmation is blocked by the schedule design. Imaging QC is separate.
 The [schedule transfer study](S1200_TRANSFER.md) is a separate conditional
 test across directions and participants, not the original confirmation.
+Private Kaggle version 6 reported 20 passes in its first 20 QC checks.
+Version 7 verified the frozen analysis sources at e4d6e2f and started.
+These are launch observations, not a final sample size or accuracy.
+
+To rebuild version 7, run `python3 scripts/build_s1200_transfer.py PRIVATE_DIRECTORY`
+with the official roster on stdin outside Git. This embeds the same checked
+sources rather than downloading them during execution. Use a private Kaggle
+notebook with the pilot secrets. Do not publish generated files.
 This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
