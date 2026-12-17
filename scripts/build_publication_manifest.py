@@ -12,6 +12,7 @@ DEFAULT_FILES = [
     "docs/S1200_MOTOR.md",
     "docs/S1200_DESIGN.md",
     "docs/S1200_TRANSFER.md",
+    "docs/S1200_RESULTS.md",
     "scripts/s1200_transfer.py",
     "scripts/build_s1200_transfer.py",
     "tests/test_s1200_transfer.py",

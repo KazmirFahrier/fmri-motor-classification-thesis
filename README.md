@@ -31,7 +31,7 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
   exceedances. The plus one p value is `1/201 = 0.004975`. Observed reconstruction
   and artifact consistency checks pass. This strengthens internal conditional
   evidence; the 30 fold headline estimates above remain unchanged.
-- [HCP access](docs/HCP_ACCESS_CHECKLIST.md) and the official unrelated group are verified. No HCP result is claimed.
+- [HCP S1200 schedule transfer](docs/S1200_RESULTS.md): run centering improved five class accuracy from 75.25% to 83.25% across two schedules in 40 unseen participants. The smoothing selector chose no smoothing.
 - [Event context analysis](docs/EVENT_CONTEXT.md) found a large gap between running and complete run centering, including a training representation effect.
 - The repository contains the cleaned training pipeline, configs, scripts, and tests for leakage-aware experiments.
 - The older notebooks and `notebook_code.py` preserve the earlier prototype workflow used to build the initial model idea.
@@ -75,7 +75,7 @@ This repository tracks thesis work on 4-class motor-task fMRI classification usi
 2. The useful signal appears after explicit subject/run nuisance control and late event-window modeling.
 3. Independent prediction, design-constrained transductive assignment, and labeled personalization are distinct protocols and are reported separately.
 4. The fixed cohort, splits, seeds, candidates, QC definition, and hyperparameters are frozen against further tuning.
-5. Remaining work is external HCP mechanism replication, prediction artifact recovery,
+5. Remaining work includes resolving the original HCP design constraint, prediction artifact recovery,
    final figures and references, and independent methodological review. HCP is not an
    exact four-label replication and is prespecified separately.
 

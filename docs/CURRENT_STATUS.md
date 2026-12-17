@@ -15,13 +15,12 @@ and 1,600 objects checked. Both runs passed for everyone (200 runs, 2,000
 movement blocks). This establishes technical eligibility, not decoding
 performance or freedom from motion effects.
 
-Version 7 verified the frozen analysis sources at e4d6e2f and logged
-50 of 100 participants with features ready at 2,571.6 seconds, up from
-40 at 2,088.9 seconds. Both transfer directions remain unscored. This is
-an interim checkpoint. Scoring begins only after all 100 are ready.
-No transfer effect is established. Evaluate run centering versus raw
-and nested smoothing versus centering in both directions using the
-prespecified paired intervals and Holm tests, not the best direction.
+[Version 7 results](S1200_RESULTS.md): all 100 feature sets completed.
+In 40 unseen participants, run centering increased five class accuracy
+from 75.25% to 83.25%, gaining 7 and 9 points in the two directions.
+The paired simultaneous interval was 5.125 to 10.75 points. Four class
+accuracy rose from 77.19% to 84.84%. The smoothing selector chose no
+smoothing in all four fits. These results are conditional on two schedules.
 
 To rebuild version 7, run `python3 scripts/build_s1200_transfer.py PRIVATE_DIRECTORY`
 with the official roster on stdin outside Git. This embeds the same checked
@@ -31,7 +30,7 @@ This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
 BALSA access and the official 100 unrelated group were verified. A single
-participant pilot transfer began. No HCP observations have been scored.
+participant pilot transfer began. No 2025 release observations have been scored.
 At 22:16 UTC Aspera reported 2.1 of 9.1 GB transferred. The partial file
 size is not a progress indicator. The [pilot software test](HCP_ACCESS_CHECKLIST.md#synthetic-archive-test)
 passed on Kaggle without human data. Real submission awaits archive verification.
