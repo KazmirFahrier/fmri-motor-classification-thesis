@@ -13,6 +13,21 @@
       "sha256": "16a237c5442f4f0b8816448eb1174801d529df60a51f2e813e2809c7808b566b"
     },
     {
+      "path": "docs/S1200_TRANSFER.md",
+      "bytes": 3353,
+      "sha256": "f5672df28fd26c7affe9786299998b0cc9fbc138c358ac46cab1def3a1888cd0"
+    },
+    {
+      "path": "scripts/s1200_transfer.py",
+      "bytes": 5991,
+      "sha256": "0bee5c91185042be17629908875e94276dd76766b9c47452433677c69a0e4d24"
+    },
+    {
+      "path": "tests/test_s1200_transfer.py",
+      "bytes": 930,
+      "sha256": "036d63dee4b4970eb1e45c689c1ced9cc09f8a83abd3b55b6c01cc3baa3151db"
+    },
+    {
       "path": "scripts/s1200_audit.py",
       "bytes": 3403,
       "sha256": "9e6199908feb9b7c9f086a133f9924037f6db50f7ecb3ac60a6db6d4157955a1"

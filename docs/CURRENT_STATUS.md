@@ -7,6 +7,8 @@ participant. All 16 files, both runs and 20 blocks passed validation.
 Version 5 matched all 100 unrelated participants to 1,600 S1200 objects.
 The [design audit](S1200_DESIGN.md) found one shared order per direction.
 Confirmation is blocked by the schedule design. Imaging QC is separate.
+The [schedule transfer study](S1200_TRANSFER.md) is a separate conditional
+test across directions and participants, not the original confirmation.
 This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.
