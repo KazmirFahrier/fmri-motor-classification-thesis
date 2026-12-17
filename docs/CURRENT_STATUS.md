@@ -1,6 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-17.
+
+The [manuscript](../manuscript/Q1_MANUSCRIPT.md) now leads with offline run normalization. It separates exploratory context effects from the conditional S1200 transfer result. Author declarations remain outstanding.
 
 [S1200 motor pilot](S1200_MOTOR.md): Kaggle version 4 passed for one
 participant. All 16 files, both runs and 20 blocks passed validation.

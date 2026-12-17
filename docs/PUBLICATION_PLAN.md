@@ -1,6 +1,12 @@
 # Publication Plan
 
-Last updated: 2026-08-24.
+## Manuscript decision, 17 December 2026
+
+The [revised manuscript](../manuscript/Q1_MANUSCRIPT.md) centers on the information needed for offline run normalization. The [internal context comparison](EVENT_CONTEXT.md) is exploratory. The [S1200 transfer test](S1200_RESULTS.md) estimates a separate conditional gain in unseen participants. Neither a general smoothing benefit nor external arm discrimination is claimed. The original HCP confirmation remains blocked by the shared schedules.
+
+Before submission, obtain author approval of the byline, affiliations, contributions, funding and competing interests. Check institutional ethics wording, journal formatting and data acknowledgements. Keep private submission materials outside Git.
+
+## Historical plan, 24 August 2026
 
 The contribution is a leakage-aware analysis of motor-task fMRI classification on the full public `ds004044` cohort. The paper must explain which preprocessing choices create transferable signal, distinguish inductive from transductive evaluation, and report both the difficult four-class subset and the full twelve-condition task. Broad architecture discovery is closed. The remaining modeling work is a bounded confirmatory comparison of preprocessing choices under nested subject validation.
 

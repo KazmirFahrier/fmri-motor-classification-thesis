@@ -1,6 +1,8 @@
 # fMRI Motor Classification Thesis Work
 
-This repository tracks thesis work on 4-class motor-task fMRI classification using the public whole-body somatotopic mapping dataset (`ds004044`). The project started from a smaller 9-subject prototype, completed a broad full-cohort investigation, and is now in confirmation and thesis-finalization mode.
+**[Run normalization improves offline motor decoding across participants and movement sequences in task fMRI](manuscript/Q1_MANUSCRIPT.md)** explores what a decoder gains by subtracting the mean movement map of an entire unlabeled run. The discovery cohort was OpenNeuro ds004044 (62 participants).
+
+**Main external result.** In [HCP S1200](docs/S1200_RESULTS.md), centering raised accuracy from 75.25% to 83.25% in 40 unseen participants after development in 60 others. Gains were 7 and 9 percentage points across opposite movement sequences. Both models selected zero smoothing. The comparison is conditional on these two schedules and is not a replication of forearm versus upper arm discrimination.
 
 **External evidence.** [Midnight Scan Club results](docs/MSC_REPLICATION.md) cover 400 held out blocks from ten participants. Neither finer maps nor count correction showed a conclusive gain. This five movement task does not replicate the four class personalized models. See the [manuscript](manuscript/Q1_MANUSCRIPT.md).
 
