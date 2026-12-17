@@ -2,8 +2,8 @@
 
 Last updated: 2026-12-16.
 
-[S1200 motor pilot](S1200_MOTOR.md): Kaggle version 1 reported
-`attach_hcp_secrets` with zero objects downloaded. No classification occurred.
+[S1200 motor pilot](S1200_MOTOR.md): Kaggle version 3 reached S3 but
+reported `SignatureDoesNotMatch`. No files downloaded or events scored.
 This separate AWS study does not change the 2025 protocol.
 
 [HCP amendment](HCP_AMENDMENT.md): the synthetic Kaggle checks passed.

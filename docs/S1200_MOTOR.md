@@ -28,6 +28,18 @@ geometry, timing, design rank and finite values. No bucket listing or archive
 download. Delete temporary files at context exit. Only an aggregate status
 is written. This audit does not classify events or retain scans for training.
 
+## Pilot status
+
+On 16 December 2026 version 1 could not read the secrets. Version 2 read
+both but received HTTP 403 during metadata checks. Version 3 repeated the
+check and requested byte zero of the first denied object (LR motion).
+S3 returned `SignatureDoesNotMatch`. No files were retrieved. Notebook
+completion is not evidence of access or replication.
+
+Retry with a fresh matched pair from BALSA in the two private secrets.
+If the error persists, inspect signing configuration and request handling.
+Require `passed: true`, 16 objects, two runs and 20 blocks before proceeding.
+
 ## Gates before scoring
 
 Confirm permission and provenance, verify the 100 unrelated roster against S1200,

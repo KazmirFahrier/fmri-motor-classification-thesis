@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "docs/S1200_MOTOR.md",
-      "bytes": 2366,
-      "sha256": "84d69886201614a71d3e5fd7d25773cdb4e35a9ccf38a222d455ee02c4f45e02"
+      "bytes": 2950,
+      "sha256": "ebfc573e8882b2664218fc7bdecaff53b35729b0a06d44966ebc928cae2a581f"
     },
     {
       "path": "scripts/build_s1200_motor.py",
