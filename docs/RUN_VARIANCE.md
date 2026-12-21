@@ -1,5 +1,7 @@
 # What does run centering remove?
 
+Private Kaggle job `thesis-run-variance` v1, submitted 21 December 2026 at 22:12 UTC from commit `e3113cd`. Retrieved script SHA256 matched the staged source: `be2864f5d74507b562ea199763732ab04a835595ee0eef5c400cf3c67938fbe5`. Once aggregate results are available, verify with `python3 scripts/check_run_variance.py`.
+
 Locked before execution, 21 December 2026. Exploratory ds004044 analysis, not a new replication or an HCP mechanism estimate. No tuning or selection.
 
 Reuse [event context](EVENT_CONTEXT.md) maps, seeds, participant folds and linear SVC. Require raw and centered participant accuracies within 0.0002 of 0.2647 and 0.7780. No detrending, smoothing or quota assignment.

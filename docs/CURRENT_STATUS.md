@@ -1,6 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-21.
+
+The [run variance analysis](RUN_VARIANCE.md) is running privately on Kaggle. This is an exploratory analysis of ds004044, separate from HCP transfer.
 
 The [manuscript](../manuscript/Q1_MANUSCRIPT.md) now leads with offline run normalization. It separates exploratory context effects from the conditional S1200 transfer result. Author declarations remain outstanding.
 
