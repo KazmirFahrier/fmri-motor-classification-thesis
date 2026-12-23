@@ -18,7 +18,8 @@ loader:
   clip_stride: 1
   clip_window_stride: 1
   augment:
-    random_flip: true
+    # Flips swap left and right, so a flipped left leg looks like a right leg.
+    random_flip: false
     random_crop: [60, 60, 60]
 model:
   name: resnet3d
