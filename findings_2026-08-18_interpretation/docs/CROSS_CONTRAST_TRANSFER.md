@@ -1,5 +1,7 @@
 # Cross-Contrast Transfer: the two fine contrasts share a decision axis
 
+> **Note, 2026-12-23.** The shuffles below move labels freely within a run. The [confirmation audit](../../docs/CONFIRMATION_AUDIT_2026-09-25.md) later found that every run has fixed condition sets and a mirrored second half, which such shuffles break. Read the p and z values as descriptive. Also, left leg and forearm are always in one condition set, and right leg and upper arm in the other. The transfer reported here follows those sets and may come from them, not from a shared motor code. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 Added: 2026-08-18. Script: `../scripts/run_cross_contrast_transfer.py`.
 Result: `cross_contrast_transfer.json`.
 

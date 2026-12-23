@@ -253,6 +253,8 @@ them.
 
 ## The QC-60 stratum is entirely a selection effect
 
+> **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this section says about them describes that fault, not their data. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 The frozen protocol prespecifies a QC-60 sensitivity stratum excluding `sub-42` and
 `sub-52`, and insists it is "never a replacement cohort". Running the comparators on
 both cohorts tests whether that caution is warranted:

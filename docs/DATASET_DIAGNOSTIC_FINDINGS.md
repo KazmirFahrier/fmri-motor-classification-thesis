@@ -2,6 +2,8 @@
 
 Last updated: 2026-07-13.
 
+> **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
+
 This note is the archived diagnostic trail showing what the completed full-dataset runs revealed and how later experiments were selected. Its imperative follow-up language is historical and must not be treated as an active experiment queue after the protocol freeze. Current decisions live in [Investigation Closeout](INVESTIGATION_CLOSEOUT.md).
 
 It uses the final pooled legacy metadata from:

@@ -98,6 +98,8 @@ to the *identity of the transfer axis* over-reached and is withdrawn.
 
 ## Still open
 
+> **Note, 2026-12-23.** The schedule offers a third candidate. Each run alternates two fixed sets of six movements, and every contrast here has one member in each set. Set membership predicts the direction of 27 of the 30 transfers. Run `python scripts/check_condition_set_transfer.py`. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 What the shared structure actually is remains unresolved. The two candidates the
 four-class work could not exclude — movement amplitude and laterality — are also not
 tested by this analysis, which only rules out a graded somatotopic gradient. Testing
