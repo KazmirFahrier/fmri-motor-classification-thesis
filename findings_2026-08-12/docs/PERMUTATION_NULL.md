@@ -1,5 +1,7 @@
 # Permutation Null
 
+> **Note, 2026-12-23.** The shuffles below move labels freely within a run. The [confirmation audit](../../docs/CONFIRMATION_AUDIT_2026-09-25.md) later found that every run has fixed condition sets and a mirrored second half, which such shuffles break. Read the p and z values as descriptive. The design preserving test replaces this one for the four class SVM. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 Added: 2026-08-12.
 
 Every accuracy this project has reported was stated without a null distribution.

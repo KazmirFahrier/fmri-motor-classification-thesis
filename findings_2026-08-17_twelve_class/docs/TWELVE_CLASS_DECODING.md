@@ -108,6 +108,8 @@ each class faces.
 
 ## The null has now been measured
 
+> **Note, 2026-12-23.** The shuffles below move labels freely within a run. The [confirmation audit](../../docs/CONFIRMATION_AUDIT_2026-09-25.md) later found that every run has fixed condition sets and a mirrored second half, which such shuffles break. Read the p and z values as descriptive. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 Chance was quoted analytically as `1/12`. The project's standing practice is to measure
 it, because the transductive preprocessing is worth `+0.52` and is exactly the kind of
 mechanism that could inflate an effect without any class information. 100 within-run
