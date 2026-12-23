@@ -399,7 +399,6 @@
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/joint_preprocessing_nested.raw.json",
-      "availability": "local input, checksum only",
       "bytes": 7485,
       "sha256": "ccd84904efe2ce0f235cc42f862f80ade5a4c7e262c7da688447e9a5631ea7c2"
     },
@@ -415,7 +414,6 @@
     },
     {
       "path": "findings_2026-08-18_interpretation/experiments/motor_schedule_audit.raw.json",
-      "availability": "local input, checksum only",
       "bytes": 441393,
       "sha256": "684bdb36d851238a76728a95f7b97f680e52766ee3c22b42caaa9f47c0aa70fd"
     },
