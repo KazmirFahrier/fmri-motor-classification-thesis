@@ -8,7 +8,7 @@ Last updated: 2026-12-23. Reported results have not been changed because of anyt
 
 For `sub-42` and `sub-52`, scans 1 to 6 belong with event files 6, 1, 2, 3, 4, 5. Two independent checks agree:
 
-- **Event files alone.** All participants take their six block orders from one shared list, one after another. For these two, file 6 holds the order that comes just before file 1: in each case the same two orders follow each other in nine other participants. No other participant shows this.
+- **Event files alone.** Most participants take their six block orders from one shared list, one after another. A few skip an entry, and `sub-11` to `sub-14` and the last three files of `sub-24` use orders that nobody else has. For these two, file 6 holds the order that comes just before file 1: in each case the same two orders follow each other in nine other participants. No other participant shows this.
 - **Scans.** Across all 720 ways to pair six scans with six event files, the pairing above agrees best between scans for both people. The released pairing ranks 546th and 601st.
 
 Reproduce with `python scripts/check_event_file_order.py`, and add `--scans sub-42` for the second check (about 2.2 GB of downloads). The fault is in the public dataset, version 2.0.3, or in how it was exported. The dataset maintainers have not confirmed it.

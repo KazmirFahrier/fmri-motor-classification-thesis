@@ -3,6 +3,8 @@
 Added: 2026-08-18. Script: `../scripts/run_decodability_predictors.py`.
 Result: `decodability_predictors.json`.
 
+> **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](../../docs/KNOWN_ISSUES.md).
+
 Per-subject accuracy runs from `0.2292` to `0.9708` — chance to near ceiling — with a
 mean of `0.8100` and an sd of `0.1332`. The project had case-by-case forensics on the
 weak subjects but no systematic model, which left the QC-60 exclusion resting on the

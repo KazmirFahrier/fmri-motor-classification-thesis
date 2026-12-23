@@ -2,9 +2,11 @@
 """Check whether each ds004044 participant's event files match their scans.
 
   python scripts/check_event_file_order.py
-      Reads the committed schedule audit. Every participant's six event files come from
+      Reads the committed schedule audit. Most participants' six event files come from
       one shared list of block orders, taken one after another. The script reports
       participants whose file 6 holds the order that comes just before their file 1.
+      It cannot check sub-11 to sub-14 or the last three files of sub-24, because
+      nobody else has their orders. The check on the scans does not need shared orders.
 
   python scripts/check_event_file_order.py --scans sub-42
       Downloads that participant's six denoised scans (about 2.2 GB, one at a time, not
