@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25.
 
-[Scaling controls](SCALE_CONTROL.md): corrected discovery job submitted to Kaggle. The HCP extension is staged in code, pending authenticated access to the private v7 roster. No new accuracy claims.
+[Scaling controls](SCALE_CONTROL.md): Kaggle version 1 completed with the proposed timing correction. On centered maps, global scaling reached 73.74% and voxel scaling reached 80.13%. The HCP scaling replication awaits authenticated access to the private v7 notebook. Older results below retain the original windows.
 
 > **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
 

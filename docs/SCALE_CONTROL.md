@@ -1,5 +1,21 @@
 # Scaling versus regularization
 
+## Discovery results, 25 December 2026
+
+Kaggle version 1 completed. All 12 original scan checks passed before replacing the windows for the two participants with the proposed alignment. All five seeds completed, covering 62 participants, 372 runs and 2976 events. The dataset maintainers have not confirmed the proposed mapping. This sensitivity analysis does not replace the original benchmark.
+
+| Representation | Accuracy | 95% participant interval |
+| :--- | ---: | ---: |
+| Raw | 26.55% | 26.03 to 27.14 |
+| Centered, raw scales | 33.42% | 31.65 to 35.33 |
+| Centered, global scaling | 73.74% | 71.36 to 76.10 |
+| Centered, equivalent C | 73.74% | 71.36 to 76.10 |
+| Centered, voxel scaling | 80.13% | 77.97 to 82.16 |
+
+Global scaling added 40.32 percentage points (paired 95% interval 37.68 to 43.00). Multiplying C by 145.83 to 170.68 across fits reproduced all 14,880 global predictions. At matched training energy, voxel scaling added 6.39 points (5.25 to 7.55), positive in all five seeds. Thus most of the scaling gain along this path was reproducible by changing the effective SVM penalty, but uniform scaling did not recover the full benefit. This does not compare separately optimized penalties or establish a neural cause. The 2.34 point difference from the archived 77.80% is descriptive, not an independent validation.
+
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/scale_discovery.results.json) SHA256: `ab79b7a89f96c6688dab58c0c87f792df844ed50d72ff8079dab48309b9c6ad9`. Intervals condition on the fitted models. HCP scaling results are pending.
+
 ## Reproduction
 
 From a clean checkout, run `python3 scripts/stage_scale.py /private/new_folder` and push that folder to the private Kaggle archive account. Version 1 of `thesis-corrected-scale` uses protocol commit `f6b900d`. Require 12 scan checks and five completed seeds before accepting scale_discovery.json.
