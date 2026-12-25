@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-25.
 
+[Scaling controls](SCALE_CONTROL.md): corrected discovery job submitted to Kaggle. The HCP extension is staged in code, pending authenticated access to the private v7 roster. No new accuracy claims.
+
 > **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
 
 The [run variance analysis](RUN_VARIANCE.md) completed on Kaggle using the original ds004044 windows, including the two suspect participants. With centered inputs, refitting with raw voxel scales reached 32.80% versus 77.80% with scales estimated after centering. This exploratory result is not a corrected benchmark or a decomposition of HCP transfer.

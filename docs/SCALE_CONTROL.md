@@ -1,5 +1,13 @@
 # Scaling versus regularization
 
+## Reproduction
+
+From a clean checkout, run `python3 scripts/stage_scale.py /private/new_folder` and push that folder to the private Kaggle archive account. Version 1 of `thesis-corrected-scale` uses protocol commit `f6b900d`. Require 12 scan checks and five completed seeds before accepting scale_discovery.json.
+
+With the original private v7 source, run `python3 scripts/stage_hcp_scale.py /private/v7.ipynb /private/new_hcp_folder`. Import the resulting transfer.ipynb into the authorized private pilot with its existing secrets. The builder reads only the roster literal and reconstructs the notebook from repository code. Do not publish notebook copies or credentials. Require both reference checks in scale_hcp.json before interpreting the contrasts.
+
+## Protocol
+
 Amendment locked 25 December 2026 before execution. Exploratory analysis on previously examined cohorts. No new independent test. Never replace the frozen release scores.
 
 For ds004044 use the archived unsmoothed sequence means. Apply the [proposed event correction](KNOWN_ISSUES.md) only to the two flagged participants via corrected_records. Rebuild from all 12 T1w denoised scans, verify the old windows against archived sequences first, then use corrected onsets and labels. No mapping selection by accuracy. Require 62 participants, 372 runs and 2976 events. Repeat the six term partition and the original five seeds and six folds. Keep linear SVC C at 0.0001.
