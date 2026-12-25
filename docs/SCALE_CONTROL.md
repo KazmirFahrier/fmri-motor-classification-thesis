@@ -18,6 +18,8 @@ Global scaling added 40.32 percentage points (paired 95% interval 37.68 to 43.00
 
 ## Reproduction
 
+HCP version 8 was submitted privately on 25 December 2026 using the builder from commit `8c787e6`. The ordered roster matched version 7, as did both analysis source hashes. The first two notebook cells were unchanged. The builder embeds the pinned sources instead of downloading them at runtime. Only aggregate results are intended for publication. A running status does not establish successful data access or reference reconstruction.
+
 From a clean checkout, run `python3 scripts/stage_scale.py /private/new_folder` and push that folder to the private Kaggle archive account. Version 1 of `thesis-corrected-scale` uses protocol commit `f6b900d`. Require 12 scan checks and five completed seeds before accepting scale_discovery.json.
 
 With the original private v7 source, run `python3 scripts/stage_hcp_scale.py /private/v7.ipynb /private/new_hcp_folder`. Import the resulting transfer.ipynb into the authorized private pilot with its existing secrets. The builder reads only the roster literal and reconstructs the notebook from repository code. Do not publish notebook copies or credentials. Require both reference checks in scale_hcp.json before interpreting the contrasts.
