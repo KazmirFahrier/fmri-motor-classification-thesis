@@ -1,10 +1,10 @@
 # Current Status
 
-Last updated: 2026-12-21.
+Last updated: 2026-12-25.
 
 > **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
 
-The [run variance analysis](RUN_VARIANCE.md) is running privately on Kaggle. This is an exploratory analysis of ds004044, separate from HCP transfer.
+The [run variance analysis](RUN_VARIANCE.md) completed on Kaggle using the original ds004044 windows, including the two suspect participants. With centered inputs, refitting with raw voxel scales reached 32.80% versus 77.80% with scales estimated after centering. This exploratory result is not a corrected benchmark or a decomposition of HCP transfer.
 
 The [manuscript](../manuscript/Q1_MANUSCRIPT.md) now leads with offline run normalization. It separates exploratory context effects from the conditional S1200 transfer result. Author declarations remain outstanding.
 
