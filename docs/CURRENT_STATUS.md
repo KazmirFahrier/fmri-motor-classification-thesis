@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26.
 
-[Scaling controls](SCALE_CONTROL.md): the discovery analysis with the proposed timing correction reached 73.74% with global scaling and 80.13% with voxel scaling. HCP versions 8 and 9 stopped before classification. Version 9 could not retrieve the required notebook secrets. No HCP scaling estimates yet. Older results below retain the original windows.
+[Scaling controls](SCALE_CONTROL.md): the discovery analysis with the proposed timing correction reached 73.74% with global scaling and 80.13% with voxel scaling. HCP version 10 was confirmed running on 26 December after refreshing notebook permissions. HCP scaling results are pending. Older results below retain the original windows.
 
 > **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
 
