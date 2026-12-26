@@ -18,6 +18,8 @@ Global scaling added 40.32 percentage points (paired 95% interval 37.68 to 43.00
 
 ## HCP status, 26 December 2026
 
+The live version 10 log reached `features_ready 5`, confirming data access and successful feature extraction for the first five participants. This is not a classification result.
+
 Version 10 was submitted through the private editor after refreshing both required secret attachments. Kaggle reported a running worker. The retrieved notebook is private with network access enabled and all five executable cells match version 9 by Python syntax tree comparison. No protocol change. Require all 100 feature sets, the four reference counts and the new aggregate file before interpreting the two contrasts.
 
 Version 8 stopped at the first input. Version 9 repeated the same analysis with a diagnostic and reported `attach_hcp_secrets` before any S3 request. Check the notebook secret attachments before retrying. Neither run produced scale_hcp.json. Version 7 outputs establish the centering contrast only, not the separate scaling effects. This is an input failure, not a negative replication.
