@@ -1,5 +1,15 @@
 # Feature geometry and regularization
 
+## Execution
+
+Protocol commit `6539c24`. On 26 December Kaggle reported discovery version 1 and HCP version 12 running. HCP version 11 stopped at credential retrieval before any scans. Version 12 was launched in the private editor with refreshed attachments. All executable cells matched the staged source by syntax tree comparison. The results required for this analysis are geometry_discovery.json and geometry_hcp.json, not earlier scaling outputs.
+
+## Starting evidence
+
+The [discovery](../findings_2026-08-18_interpretation/experiments/scale_discovery.results.json) and [HCP](../findings_2026-08-18_interpretation/experiments/scale_hcp.results.json) controls already establish a difference in scale. On centered maps, the mean ratio of training energy with recomputed versus raw voxel scales was 154.60 across 30 discovery fits and 1.343 across two HCP directions. These are equivalent C multipliers, not accuracy gains or fractions of raw variance. The original C values were 0.0001 and 0.01 respectively. Neither the multiplier nor C alone identifies the operating regime.
+
+## Protocol
+
 Locked 26 December 2026 before submission. Exploratory follow up to [scaling controls](SCALE_CONTROL.md). Reuse corrected discovery windows and all 30 subject folds, and HCP v10 features with both schedule directions and the same 60 development and 40 test participants. Require prior raw, fixed, global and voxel accuracies in every repeat or direction before saving. No model selection or replacement of the original estimates.
 
 1. Partition total squared variation around the grand map into participant, run within participant, movement, participant by movement, run within participant by movement and repetition residual. Check closure on the complete balanced arrays. HCP run terms include direction and order. This descriptive partition uses labels and does not supply classifier inputs.

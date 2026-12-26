@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-26.
 
+[Feature geometry](FEATURE_GEOMETRY.md): matched energy curves, covariance spectra and variance partitions submitted on both cohorts. Results pending.
+
 [Scaling controls](SCALE_CONTROL.md): HCP version 10 reproduced 75.25% raw and 83.25% with the original centered pipeline. Centering with raw training scales reached 84.125%. Global scaling added no accuracy and estimating voxel scales after centering reduced accuracy by 0.875 points versus global scaling. The discovery scaling gains did not replicate. This exploratory comparison on the same HCP split does not replace the original benchmark.
 
 > **Note, 2026-12-23.** The event files of `sub-42` and `sub-52` appear to be one run out of step with their scans, so both were scored against wrong labels. What this document says about them describes that fault, not their data. See [Known issues](KNOWN_ISSUES.md).
