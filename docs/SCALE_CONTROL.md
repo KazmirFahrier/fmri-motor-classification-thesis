@@ -14,15 +14,33 @@ Kaggle version 1 completed. All 12 original scan checks passed before replacing 
 
 Global scaling added 40.32 percentage points (paired 95% interval 37.68 to 43.00). Multiplying C by 145.83 to 170.68 across fits reproduced all 14,880 global predictions. At matched training energy, voxel scaling added 6.39 points (5.25 to 7.55), positive in all five seeds. Thus most of the scaling gain along this path was reproducible by changing the effective SVM penalty, but uniform scaling did not recover the full benefit. This does not compare separately optimized penalties or establish a neural cause. The 2.34 point difference from the archived 77.80% is descriptive, not an independent validation.
 
-[Aggregate results](../findings_2026-08-18_interpretation/experiments/scale_discovery.results.json) SHA256: `ab79b7a89f96c6688dab58c0c87f792df844ed50d72ff8079dab48309b9c6ad9`. Intervals condition on the fitted models. HCP scaling results are pending.
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/scale_discovery.results.json) SHA256: `ab79b7a89f96c6688dab58c0c87f792df844ed50d72ff8079dab48309b9c6ad9`. Intervals condition on the fitted models.
 
-## HCP status, 26 December 2026
+## HCP results, 26 December 2026
 
-The live version 10 log reached `features_ready 5`, confirming data access and successful feature extraction for the first five participants. This is not a classification result.
+Kaggle version 10 reached `features_ready 100` and `HCP controls verified`. The [version 7 reference](S1200_RESULTS.md) counts reproduced exactly: raw 304 and 298, centered 332 and 334. Each direction has 400 blocks from the same 40 held out participants. The 60 development participants selected C = 0.01 for both references in both directions.
+
+| Representation | LR to RL | RL to LR | Mean accuracy | Correct out of 800 |
+| :--- | ---: | ---: | ---: | ---: |
+| Raw | 76.00% | 74.50% | 75.25% | 602 |
+| Centered, raw scales | 84.25% | 84.00% | 84.125% | 673 |
+| Centered, global scaling | 84.25% | 84.00% | 84.125% | 673 |
+| Centered, equivalent C | 84.25% | 84.00% | 84.125% | 673 |
+| Centered, voxel scaling | 83.00% | 83.50% | 83.25% | 666 |
+
+The original centered pipeline gained 8.00 percentage points over raw (paired 95% participant interval 5.50 to 10.375). Keeping the raw training scales while centering gained 8.875 points over raw. Thus the benefit did not require rescaling in this setting.
+
+Global scaling added 0.00 points in each direction (paired interval 0 to 0). Multiplying C by 1.3466 and 1.3388 respectively reproduced all 800 global predictions. This verifies the algebra, not a benefit from the adjustment. Equal accuracy does not establish identical predictions between fixed and global scaling or equivalence for other C values.
+
+Voxel scaling versus global scaling lost 1.25 and 0.50 points respectively, averaging a loss of 0.875 points (paired 95% participant interval for the loss 0.125 to 1.625). Neither positive scaling contrast from discovery replicated. The much smaller C multipliers, different maps, task and training protocol prevent attributing the difference to cohort alone. This exploratory reuse of the same HCP split is not a new validation of a selected winner. Intervals condition on the fitted models and schedules.
+
+[Aggregate HCP results](../findings_2026-08-18_interpretation/experiments/scale_hcp.results.json) SHA256: `cb445c4f0b192f978e21f35199dc2cbcaf1b37ae567da30d2441ab84179c9ad0`.
+
+## Execution history
 
 Version 10 was submitted through the private editor after refreshing both required secret attachments. Kaggle reported a running worker. The retrieved notebook is private with network access enabled and all five executable cells match version 9 by Python syntax tree comparison. No protocol change. Require all 100 feature sets, the four reference counts and the new aggregate file before interpreting the two contrasts.
 
-Version 8 stopped at the first input. Version 9 repeated the same analysis with a diagnostic and reported `attach_hcp_secrets` before any S3 request. Check the notebook secret attachments before retrying. Neither run produced scale_hcp.json. Version 7 outputs establish the centering contrast only, not the separate scaling effects. This is an input failure, not a negative replication.
+Versions 8 and 9 stopped before classification. Version 9 reported `attach_hcp_secrets` before any S3 request. Neither run produced scale_hcp.json.
 
 ## Reproduction
 
