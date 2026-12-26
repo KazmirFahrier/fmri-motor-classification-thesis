@@ -1,5 +1,11 @@
 # Class information across covariance ranks
 
+## Execution
+
+Protocol commit `82ac250`. Kaggle reported discovery v1 and HCP v14 running on 26 December. HCP v13 stopped at the secret check before any data access. The private editor retry matched the staged executable cells by syntax tree comparison. Require subspace_discovery.json and subspace_hcp.json, not prior geometry outputs. Check the four disjoint bands sum to one for variance and training contrast shares, reconstruct the two rank partitions, and verify all earlier full space accuracies before interpreting the results.
+
+## Protocol
+
 Locked 26 December 2026 before submission. Exploratory follow up to [feature geometry](FEATURE_GEOMETRY.md), not new independent validation. Reuse discovery timing amendment, all 30 participant folds and HCP v12 extraction and both opposite schedule tests on the same 60 and 40 split. No tuning.
 
 Compare run centered maps with fixed raw training scales versus scales estimated after centering. Fit PCA separately on each training representation. Project held out maps with training axes and means only. Split descending covariance ranks into 1 to 10, 11 to 50, 51 to 200 and 201 through the end. Also test the first 50, everything after 50, and the fewest leading components reaching 50% or 90% training variance. Never whiten. Check that all four disjoint kernels reconstruct the full training and cross kernels.

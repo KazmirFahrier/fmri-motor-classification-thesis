@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-26.
 
+[Class subspace analysis](CLASS_SUBSPACE.md): Kaggle confirmed discovery v1 and HCP v14 running. Results are pending. The analysis compares held out movement prediction and class contrast alignment across covariance ranks.
+
 [Feature geometry](FEATURE_GEOMETRY.md): both jobs completed. Centering with raw training scales retained 0.65% of standardized training energy in discovery versus 74.48% in HCP. Uniform scaling moved discovery through a steep accuracy transition but left HCP on a plateau. At matched energy, voxel weighting improved discovery across the grid but never improved HCP. These are exploratory comparisons of different pipelines, not evidence of a biological cause.
 
 [Scaling controls](SCALE_CONTROL.md): HCP version 10 reproduced 75.25% raw and 83.25% with the original centered pipeline. Centering with raw training scales reached 84.125%. Global scaling added no accuracy and estimating voxel scales after centering reduced accuracy by 0.875 points versus global scaling. The discovery scaling gains did not replicate. This exploratory comparison on the same HCP split does not replace the original benchmark.
