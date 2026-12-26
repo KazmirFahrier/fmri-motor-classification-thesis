@@ -42,7 +42,17 @@ def run_scale(ids, fetch):
         for i, subject in enumerate(sorted(ids), 1):
             record = fetch(subject)
             if not isinstance(record, list) or len(record) != 2:
-                raise RuntimeError("HCP input gate failed at position " + str(i))
+                report = record if isinstance(record, dict) else {}
+                stage = report.get("status")
+                if stage not in {"attach_hcp_secrets", "checking_motor_objects", "unexpected_size",
+                                 "fetching", "integrity_error", "checking_geometry_and_design"}:
+                    stage = "invalid_response"
+                problem = report.get("problem", "")
+                if not problem.isalpha() or not problem.endswith("Error"):
+                    problem = "unspecified"
+                http = report.get("http")
+                code = http if isinstance(http, int) and 100 <= http <= 599 else 0
+                raise RuntimeError(f"HCP input gate failed at position {i}: {stage} {code} {problem}")
             for k in values:
                 values[k].append(np.stack([r[k] for r in record]))
             if not i % 5:

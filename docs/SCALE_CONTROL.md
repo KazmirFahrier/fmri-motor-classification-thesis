@@ -16,6 +16,10 @@ Global scaling added 40.32 percentage points (paired 95% interval 37.68 to 43.00
 
 [Aggregate results](../findings_2026-08-18_interpretation/experiments/scale_discovery.results.json) SHA256: `ab79b7a89f96c6688dab58c0c87f792df844ed50d72ff8079dab48309b9c6ad9`. Intervals condition on the fitted models. HCP scaling results are pending.
 
+## HCP status, 26 December 2026
+
+Version 8 stopped at the first input. Version 9 repeated the same analysis with a diagnostic and reported `attach_hcp_secrets` before any S3 request. Check the notebook secret attachments before retrying. Neither run produced scale_hcp.json. Version 7 outputs establish the centering contrast only, not the separate scaling effects. This is an input failure, not a negative replication.
+
 ## Reproduction
 
 HCP version 8 was submitted privately on 25 December 2026 using the builder from commit `8c787e6`. The ordered roster matched version 7, as did both analysis source hashes. The first two notebook cells were unchanged. The builder embeds the pinned sources instead of downloading them at runtime. Only aggregate results are intended for publication. A running status does not establish successful data access or reference reconstruction.
