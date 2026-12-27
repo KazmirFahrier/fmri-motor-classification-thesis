@@ -1,8 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
-[Class subspace analysis](CLASS_SUBSPACE.md): Kaggle confirmed discovery v1 and HCP v14 running. Results are pending. The analysis compares held out movement prediction and class contrast alignment across covariance ranks.
+[Class subspace analysis](CLASS_SUBSPACE.md): both Kaggle jobs completed. Scaling improved discovery accuracy by 11.38 points in the first 50 components and 2.12 beyond them. HCP showed no corresponding gain. Ranks above 50 alone retained substantial prediction in both cohorts. These are exploratory rank probes, not replacement benchmarks.
 
 [Feature geometry](FEATURE_GEOMETRY.md): both jobs completed. Centering with raw training scales retained 0.65% of standardized training energy in discovery versus 74.48% in HCP. Uniform scaling moved discovery through a steep accuracy transition but left HCP on a plateau. At matched energy, voxel weighting improved discovery across the grid but never improved HCP. These are exploratory comparisons of different pipelines, not evidence of a biological cause.
 
