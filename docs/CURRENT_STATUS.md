@@ -1,6 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28 UTC.
+
+[Movement pair analysis](MOVEMENT_PAIRS.md): private Kaggle version 1 running. Testing whether scaling improves direct forearm versus upper arm discrimination relative to left versus right leg. No results yet.
 
 [Class subspace analysis](CLASS_SUBSPACE.md): both Kaggle jobs completed. Scaling improved discovery accuracy by 11.38 points in the first 50 components and 2.12 beyond them. HCP showed no corresponding gain. Ranks above 50 alone retained substantial prediction in both cohorts. These are exploratory rank probes, not replacement benchmarks.
 
