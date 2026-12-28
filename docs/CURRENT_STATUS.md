@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-28 UTC.
 
-[Regional scaling analysis](REGION_SCALE.md): private Kaggle version 1 running. Testing motor, sensory, visual, outside brain and remaining features separately. No regional conclusions yet.
+[Regional scaling analysis](REGION_SCALE.md): version 1 stopped at atlas validation before fitting. Private Kaggle version 2 running with verified archived references. No regional conclusions yet.
 
 [Movement pair analysis](MOVEMENT_PAIRS.md): Kaggle version 1 completed. Scaling improved direct arm discrimination by 5.31 percentage points and leg discrimination by 5.51. The paired difference was inconclusive. All 90 reference scores reproduced.
 

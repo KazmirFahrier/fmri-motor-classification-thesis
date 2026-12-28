@@ -1,6 +1,8 @@
 # Where does voxel scaling help?
 
-28 December 2026 UTC. [Private Kaggle job](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-region-scaling) version 1 running. Results pending. Exploratory analysis of ds004044, not an external replication or a new benchmark.
+28 December 2026 UTC. [Private Kaggle job](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-region-scaling) version 2 running. Results pending. Exploratory analysis of ds004044, not an external replication or a new benchmark.
+
+Version 1 verified 12 corrected source scans but failed the atlas fetch and checksum assertion before fitting. The log contains no regional estimates. Version 2 packages both archived TemplateFlow references in the private staging script, verifies their original SHA256 digests before submission and again on Kaggle, and leaves the regional analysis unchanged.
 
 ## Question
 
@@ -26,4 +28,4 @@ These effects need not add up. Region sizes differ and changing the weights can 
 
 ## Replay
 
-Run `python3 scripts/stage_region_scale.py /private/new_folder` then `kaggle kernels push -p /private/new_folder` with authorized access. The [builder](../scripts/stage_region_scale.py) combines the prior scaling loader with the [regional experiment](../scripts/region_scale.py). Version 1 script SHA256: `2d8e3653a0f416c37377f3abb7eb8fa928a2ebe72591d84cf1777f1f305db72a`. Keep registration inputs and logs private. Verify 30 fits and reference scores before interpreting aggregate region_scale.json.
+Run `python3 scripts/stage_region_scale.py /private/new_folder /private/reference_folder` then `kaggle kernels push -p /private/new_folder` with authorized access. Supply the original MNI152NLin6Asym files named `res-02_atlas-HOCPA_desc-th25_dseg.nii.gz` and `res-02_desc-brain_T1w.nii.gz`. The [builder](../scripts/stage_region_scale.py) combines the prior scaling loader with the [regional experiment](../scripts/region_scale.py). Version 2 script SHA256: `05512125f95d5e9d69b2bfb915bf8537c4ed63c235390381802e3cf23b977e27`. Keep registration inputs and logs private. Verify 30 fits and reference scores before interpreting aggregate region_scale.json.

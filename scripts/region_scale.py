@@ -1,4 +1,5 @@
 """Kaggle body for matched regional changes in scaling."""
+import base64
 import gzip
 import hashlib
 import requests
@@ -13,8 +14,9 @@ session.mount("https://", HTTPAdapter(max_retries=4))
 
 def reference(temp, name, digest):
     path = Path(temp) / name
-    url = "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_" + name
-    assert fetch(url, path) and hashlib.sha256(path.read_bytes()).hexdigest() == digest
+    path.write_bytes(base64.b64decode(REFERENCES[digest], validate=True))
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+    print("Verified reference", name, flush=True)
     return nib.load(str(path))
 
 

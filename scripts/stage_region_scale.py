@@ -1,4 +1,6 @@
 """Assemble a private Kaggle script outside the repository."""
+import base64
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -24,6 +26,14 @@ target = dest / data["code_file"]
 code = target.read_text().split("def study():")[0]
 assert code.count("y.ravel(), t\n") == 1
 code = code.replace("y.ravel(), t\n", "y.ravel(), subjects\n")
-code += f"\nEXPECTED = {expected!r}\n" + (scripts / "region_scale.py").read_text()
+body = (scripts / "region_scale.py").read_text()
+references = {}
+for name in ("res-02_atlas-HOCPA_desc-th25_dseg.nii.gz", "res-02_desc-brain_T1w.nii.gz"):
+    content = (Path(sys.argv[2]) / name).read_bytes()
+    digest = hashlib.sha256(content).hexdigest()
+    if f'"{digest}"' not in body:
+        raise ValueError(f"Unexpected reference: {name}")
+    references[digest] = base64.b64encode(content).decode("ascii")
+code += f"\nEXPECTED = {expected!r}\nREFERENCES = {references!r}\n" + body
 compile(code, "region_scale", "exec")
 target.write_text(code)
