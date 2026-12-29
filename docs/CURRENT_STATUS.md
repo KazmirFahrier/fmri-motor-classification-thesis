@@ -1,8 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-28 UTC.
+Last updated: 2026-12-29 UTC.
 
-[Regional scaling analysis](REGION_SCALE.md): version 1 stopped at atlas validation before fitting. Private Kaggle version 2 running with verified archived references. No regional conclusions yet.
+[Regional scaling analysis](REGION_SCALE.md): version 2 completed. Excluding features outside the template mask reduced the arm scaling gain from 5.31 to 0.59 points. Four class accuracy inside was 81.55% fixed versus 81.26% rescaled. The result concerns voxel weighting after run centering, not the effect of centering itself. Background and boundary effects remain unresolved.
 
 [Movement pair analysis](MOVEMENT_PAIRS.md): Kaggle version 1 completed. Scaling improved direct arm discrimination by 5.31 percentage points and leg discrimination by 5.51. The paired difference was inconclusive. All 90 reference scores reproduced.
 

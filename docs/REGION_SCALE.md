@@ -1,6 +1,36 @@
 # Where does voxel scaling help?
 
-28 December 2026 UTC. [Private Kaggle job](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-region-scaling) version 2 running. Results pending. Exploratory analysis of ds004044, not an external replication or a new benchmark.
+29 December 2026 UTC. [Private Kaggle job](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-region-scaling) version 2 completed. Exploratory analysis of ds004044, not an external replication or a new benchmark.
+
+## Results
+
+The largest arm gain from changing one region came from outside the template mask, not the motor parcels. This is a sensitivity to feature weighting, not a localization of neural information. Both conditions already use run centering. Fixed retains raw training scales; voxel recomputes them after centering.
+
+| Task and features | Fixed % | Voxel % | Change in points (paired 95% interval) |
+| :--- | ---: | ---: | ---: |
+| Forearm versus upper arm, all | 73.83 | 79.14 | +5.31 (3.95 to 6.67) |
+| Arms, inside only | 77.49 | 78.08 | +0.59 (−0.34 to 1.56) |
+| Arms, outside only | 55.82 | 59.85 | +4.03 (2.07 to 5.95) |
+| Legs, all | 75.28 | 80.79 | +5.51 (4.13 to 6.91) |
+| Legs, inside only | 86.71 | 85.35 | −1.36 (−2.33 to −0.42) |
+| Legs, outside only | 57.15 | 61.13 | +3.98 (2.33 to 5.65) |
+| Four classes, all | 73.19 | 79.24 | +6.05 (4.99 to 7.12) |
+| Four classes, inside only | 81.55 | 81.26 | −0.28 (−0.95 to 0.39) |
+| Four classes, outside only | 36.53 | 41.00 | +4.47 (2.97 to 5.97) |
+
+Arm accuracy changes in points with all features retained. The first column changes only the named region from fixed to voxel. The second measures the loss when reverting only that region from voxel to fixed. Intervals use unrounded scores.
+
+| Region | Gain when changed alone | Loss when reverted alone |
+| :--- | ---: | ---: |
+| Motor | +0.15 (−0.23 to 0.48) | +0.08 (−0.26 to 0.40) |
+| Sensory | +0.47 (0.05 to 0.89) | +0.22 (−0.08 to 0.51) |
+| Visual | +0.67 (0.01 to 1.30) | +0.47 (−0.09 to 1.08) |
+| Outside | +2.80 (1.75 to 3.86) | +2.19 (1.29 to 3.08) |
+| Remaining | +2.10 (1.20 to 3.00) | +1.56 (0.82 to 2.27) |
+
+Outside features alone predicted arm labels at 59.85% (57.20 to 62.50%, nominal chance 50%). They cover about 9109 of 13824 positions on average, compared with 207 motor positions. These are not effects per voxel. Position specific masks applied after standardization do not undo earlier global normalization or interpolation. Neither motion nor visual cue dependence is established. Next separate the boundary from distant background using native masks before normalization, with a motion only control.
+
+Both reference files passed validation. Logs confirmed 62 grid checks and 30 fits. All 60 prior seed scores matched and all reported scaling contrasts were checked against their component scores. See [aggregate results](../findings_2026-08-18_interpretation/experiments/region_scale.results.json).
 
 Version 1 verified 12 corrected source scans but failed the atlas fetch and checksum assertion before fitting. The log contains no regional estimates. Version 2 packages both archived TemplateFlow references in the private staging script, verifies their original SHA256 digests before submission and again on Kaggle, and leaves the regional analysis unchanged.
 
