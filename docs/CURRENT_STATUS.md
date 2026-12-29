@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-29 UTC.
 
+[Background, boundary and motion controls](CLEAN_MOTOR.md): private Kaggle version 1 running. Testing spatial masking, separate boundary and background compartments, motion only decoding and reconstruction of the independent, balanced, D5 and specialist results. No new accuracy estimates yet.
+
 [Regional scaling analysis](REGION_SCALE.md): version 2 completed. Excluding features outside the template mask reduced the arm scaling gain from 5.31 to 0.59 points. Four class accuracy inside was 81.55% fixed versus 81.26% rescaled. The result concerns voxel weighting after run centering, not the effect of centering itself. Background and boundary effects remain unresolved.
 
 [Movement pair analysis](MOVEMENT_PAIRS.md): Kaggle version 1 completed. Scaling improved direct arm discrimination by 5.31 percentage points and leg discrimination by 5.51. The paired difference was inconclusive. All 90 reference scores reproduced.
