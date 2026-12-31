@@ -1,8 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-29 UTC.
+Last updated: 2026-12-31 UTC.
 
-[Background, boundary and motion controls](CLEAN_MOTOR.md): private Kaggle version 1 running. Testing spatial masking, separate boundary and background compartments, motion only decoding and reconstruction of the independent, balanced, D5 and specialist results. No new accuracy estimates yet.
+[Background, boundary and motion controls](CLEAN_MOTOR.md): version 1 completed. Masking changed overall accuracy by less than 0.3 points per model. Additional motion regression reduced scores by 6.10 to 8.59 points, leaving independent decoding at 81.34%, balanced assignment at 86.08%, D5 at 83.00% and the personalized specialist at 84.74%. Motion estimates alone reached 62.15%. These are sensitivity results, not a separation of neural and artifactual signals.
 
 [Regional scaling analysis](REGION_SCALE.md): version 2 completed. Excluding features outside the template mask reduced the arm scaling gain from 5.31 to 0.59 points. Four class accuracy inside was 81.55% fixed versus 81.26% rescaled. The result concerns voxel weighting after run centering, not the effect of centering itself. Background and boundary effects remain unresolved.
 

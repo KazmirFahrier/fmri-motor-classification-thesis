@@ -1,6 +1,43 @@
 # Background, boundaries and motion
 
-29 December 2026 UTC. [Private Kaggle version 1](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-clean-motor) started. Results pending. Exploratory sensitivity analysis prompted by the [outside mask result](REGION_SCALE.md), not a new model selection exercise.
+31 December 2026 UTC. [Private Kaggle version 1](https://www.kaggle.com/code/kazmirfahrierniloy/thesis-clean-motor) completed. Exploratory sensitivity analysis prompted by the [outside mask result](REGION_SCALE.md), not a new model selection exercise. [Aggregate results](../findings_2026-08-18_interpretation/experiments/clean_motor.results.json).
+
+## Findings
+
+All four models retained high accuracy after masking. None retained 90% after additional motion regression. Accuracy (%) on the corrected event pairing is shown below. Direct changes only resampling; masked adds spatial exclusion; adjusted also regresses motion. Intervals are paired participant bootstrap estimates or participant intervals for a single score.
+
+| Decoder | Reference | Direct | Masked | Adjusted (95% interval) |
+| :--- | ---: | ---: | ---: | ---: |
+| Independent | 88.69 | 88.70 | 88.62 | 81.34 (79.42 to 83.19) |
+| Balanced assignment | 92.05 | 92.13 | 92.18 | 86.08 (84.11 to 87.96) |
+| D5 | 91.30 | 91.24 | 91.22 | 83.00 (81.22 to 84.70) |
+| Specialist | 93.08 | 93.05 | 93.33 | 84.74 (82.85 to 86.57) |
+
+Changes in percentage points calculated before rounding:
+
+| Decoder | Masked minus direct | Adjusted minus masked | Adjusted minus reference |
+| :--- | ---: | ---: | ---: |
+| Independent | −0.07 (−1.09 to 0.96) | −7.28 (−9.43 to −5.12) | −7.35 (−9.52 to −5.18) |
+| Balanced assignment | +0.05 (−1.16 to 1.26) | −6.10 (−8.12 to −4.11) | −5.97 (−8.08 to −3.84) |
+| D5 | −0.02 (−0.91 to 0.89) | −8.23 (−10.03 to −6.47) | −8.31 (−10.11 to −6.50) |
+| Specialist | +0.28 (−0.67 to 1.27) | −8.59 (−10.50 to −6.73) | −8.34 (−10.26 to −6.45) |
+
+On arm events, four class accuracy fell from 83.98% masked to 75.05% adjusted for independent decoding and from 91.65% to 80.52% for the specialist. These are not binary arm scores. The specialist requires labeled calibration and a known schedule. Balanced assignment uses known class counts. Neither is a substitute for independent prediction.
+
+## Diagnostic controls
+
+| Input alone | Four class accuracy % (95% interval) |
+| :--- | ---: |
+| Interior beyond 6 mm | 87.89 (85.97 to 89.71) |
+| Boundary within 6 mm | 79.63 (77.64 to 81.57) |
+| Distant exterior beyond 6 mm | 49.13 (46.23 to 51.94) |
+| Estimated motion | 62.15 (59.11 to 65.09) |
+
+All exceeded nominal 25% chance. The interior probe did not receive additional motion regression. These separate probes measure predictive information, not the fraction of model decisions driven by each source. Exterior predictability may reflect approximate masks, interpolation or upstream processing. The motion estimates may capture task responses as well as head movement. The accuracy drop therefore cannot be assigned entirely to artifact removal. A useful next control is to compare true motion regression against temporally shifted nuisance regressors with matched rank.
+
+## Verification
+
+Checked 372 unique scan records, 62 checkpoints, all 30 folds in each of four branches, five seed means, class group consistency and every paired difference. The strict mask retained 29.17% to 37.28% of grid positions. Mean estimated frame displacement was 0.193 mm. Maximum absolute synthetic component errors were 0.137 mm and 0.00272 radians. Synthetic recovery does not validate all observed motion. Aggregate SHA256: `4d312c896eabbc5ed42a40660986a84014251cd7d5874f207e99e5743fd90e51`.
 
 ## Four experiments
 
