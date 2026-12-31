@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-31 UTC.
 
-[Motion sensitivity and accuracy recovery](MOTION_TESTS.md): both private Kaggle jobs running. Testing shifted regression, strict motor and sensory masks, matched arm events and training only motion projection. No recovery claim yet.
+[Motion sensitivity and accuracy recovery](MOTION_TESTS.md): both Kaggle jobs completed. Motion alone still distinguished 77.88% of matched arm events. The adjusted motor plus sensory probe reached 73.37% across four classes. Shifted regression also reduced accuracy, and projection did not recover it. These controls do not separate neural responses from motion artifacts.
 
 [Background, boundary and motion controls](CLEAN_MOTOR.md): version 1 completed. Masking changed overall accuracy by less than 0.3 points per model. Additional motion regression reduced scores by 6.10 to 8.59 points, leaving independent decoding at 81.34%, balanced assignment at 86.08%, D5 at 83.00% and the personalized specialist at 84.74%. Motion estimates alone reached 62.15%. These are sensitivity results, not a separation of neural and artifactual signals.
 

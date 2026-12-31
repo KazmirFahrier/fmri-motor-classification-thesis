@@ -1,6 +1,29 @@
 # Motion sensitivity and accuracy recovery
 
-31 December 2026 UTC. Two private Kaggle jobs submitted. Results pending. This is an exploratory follow up to the [masked benchmarks](CLEAN_MOTOR.md). The aim is to separate sensitivity to the timing of estimated motion from generic losses due to regression, and test less aggressive ways to reduce motion predictability. No single test identifies a neural source.
+31 December 2026 UTC. Both private Kaggle jobs completed. Exploratory follow up to the [masked benchmarks](CLEAN_MOTOR.md). [Timing and anatomy results](../findings_2026-08-18_interpretation/experiments/motion_timing.results.json) and [matching and projection results](../findings_2026-08-18_interpretation/experiments/motion_projection.results.json).
+
+## Results
+
+**No accuracy recovery.** Retain the original masked and adjusted sensitivity estimates separately. Do not promote the projected model. Four class accuracy (%) below. Shifted and real regression are alternative adjustments to the same masked input. The last column adds projection to real regression.
+
+| Decoder | Masked | Shifted | Real | Real plus projection |
+| :--- | ---: | ---: | ---: | ---: |
+| Independent | 88.62 | 83.76 | 81.34 | 73.47 |
+| Balanced assignment | 92.18 | 88.16 | 86.08 | 76.12 |
+| D5 | 91.22 | 86.29 | 83.00 | 76.27 |
+| Specialist | 93.33 | 88.06 | 84.74 | 77.84 |
+
+**Timing.** Even the shifted control reduced independent accuracy by 4.87 points (paired 95% interval 3.55 to 6.19). Real regression reduced it by an additional 2.42 points (0.44 to 4.44). For the specialist the respective losses were 5.28 (3.85 to 6.71) and 3.31 (1.45 to 5.22). The additional loss for balanced assignment was 2.08 (−0.05 to 4.32), and for D5 3.29 (1.51 to 5.13). Some loss is sensitive to timing, but aligned regressors can remove both task responses and artifacts. One shift per run cannot quantify the proportion due to either.
+
+**Anatomy.** Motor cortex alone scored 68.45% before and 63.15% (60.50 to 65.75) after regression. Adding postcentral cortex gave 77.33% before and 73.37% (71.01 to 75.65) after. These four class scores exceed nominal 25% chance. They show that regional images retain predictive information, not that its origin is exclusively neural.
+
+**Matching.** Across 372 pairs the mean standardized distance fell from 5.13 to 3.84, but the largest absolute standardized difference remained 0.75. Motion alone classified forearm versus upper arm at 79.77% on all arm events and 77.88% (74.06 to 81.61) on matched events. Binary imaging accuracy on the matched subset was 83.68% masked and 77.61% adjusted. These are separate classifiers, not a test of equivalence or of incremental image information. Matching did not remove the confound.
+
+**Projection.** Relative to real regression alone, projection reduced independent accuracy by 7.86 points (6.38 to 9.42) and specialist accuracy by 6.90 (5.31 to 8.57). The shuffled projection gave 81.18% and 84.61% respectively. Mean held out motion R squared was negative before and after projection (masked −0.008 to −0.064; adjusted −0.094 to −0.072). The ridge probe did not beat its mean reference on average, so it cannot demonstrate motion invariance. Predicting labels from motion is a different task.
+
+**Verification.** The timing log recorded 372 scans, 62 participant checks and 90 benchmark fits. The projection log recorded 180 benchmark fits. All five seed scores were checked against the previous masked and adjusted results across the four models and five reporting groups. The aggregate files exclude individual records.
+
+**Next test.** Compare motion alone against motion plus imaging using the same held out participants and training only fusion. Measure paired changes in log loss and accuracy. Incremental prediction would show information beyond the measured motion model, not establish causality.
 
 ## Timing and anatomy
 
