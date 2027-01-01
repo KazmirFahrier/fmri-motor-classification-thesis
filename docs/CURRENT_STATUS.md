@@ -2,6 +2,8 @@
 
 Last updated: 2027-01-01 UTC.
 
+[Protected imaging and temporal transfer](TEMPORAL_EVIDENCE.md): private Kaggle runs started for incremental prediction beyond preserved motion, incorrect timing controls, cross window decoding and HCP temporal transfer. HCP version 16 retried after version 15 stopped before reading data. No new results yet.
+
 [Incremental imaging and timing](INCREMENTAL_MOTION.md): all four tests completed. Imaging added predictive value beyond measured motion. Protecting task timing raised independent decoding from 81.34% to 87.44% and the personalized specialist from 84.74% to 91.90%. Delayed imaging was more predictive than early imaging even with ordinary regression. Protected motion traces alone scored 53.57% against 25% chance, so recovery without artifacts is not established.
 
 [Motion sensitivity and accuracy recovery](MOTION_TESTS.md): both Kaggle jobs completed. Motion alone still distinguished 77.88% of matched arm events. The adjusted motor plus sensory probe reached 73.37% across four classes. Shifted regression also reduced accuracy, and projection did not recover it. These controls do not separate neural responses from motion artifacts.
