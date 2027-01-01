@@ -1,6 +1,22 @@
 # Does imaging improve predictions beyond measured motion?
 
-31 December 2026 UTC. Both private Kaggle jobs started. No results yet. Exploratory follow up to [motion sensitivity](MOTION_TESTS.md) using corrected ds004044 event timing. All analyses keep 62 participants, 372 runs, 2976 events, five seeds and six outer subject folds. No held out label is used to construct timing regressors, fit fusion or select low motion cases. D5 and the specialist separately require the other five labeled runs of the test person for calibration.
+1 January 2027 UTC. Incremental and low motion tests completed. Timing job version 2 running. Exploratory follow up to [motion sensitivity](MOTION_TESTS.md) using corrected ds004044 event timing. All analyses keep 62 participants, 372 runs, 2976 events, five seeds and six outer subject folds. No held out label is used to construct timing regressors, fit fusion or select low motion cases. D5 and the specialist separately require the other five labeled runs of the test person for calibration.
+
+## Results
+
+Adding adjusted imaging to the motion classifiers reduced four class log loss from 0.8851 to 0.3389, a paired reduction of 0.5462 (95% participant bootstrap interval 0.4827 to 0.6126). Accuracy improved by 25.72 percentage points (23.23 to 28.25). Both gains were positive in all five repeats. Imaging adds predictive information beyond these motion predictors, but could still encode unmeasured artifacts.
+
+| Evaluation | Mean displacement (mm) | Motion % | Adjusted imaging % | Combined % | Gain over motion, points (95% interval) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| All 2976 events | 0.193 | 62.37 | 82.27 | 88.08 | 25.72 (23.23 to 28.25) |
+| Two quietest runs per person | 0.173 | 62.46 | 82.32 | 89.50 | 27.04 (23.37 to 30.63) |
+| Quietest 21 participants | 0.135 | 58.61 | 84.31 | 89.31 | 30.69 (27.20 to 34.40) |
+
+On arm events alone, four class accuracy rose from 73.43% using motion to 85.58% combined, a gain of 12.15 points (9.29 to 15.28). This does not measure binary discrimination between the two arm classes.
+
+The combined model explicitly uses motion. It gained 5.81 points (4.24 to 7.39) over adjusted imaging alone. Masked imaging without extra regression scored 87.72% alone and 89.68% with motion. These are calibrated fixed grid comparisons, not the archived independent SVM or personalized specialist. Neither low motion selection nor combined accuracy establishes recovery without motion artifacts.
+
+[Aggregate results](../findings_2026-08-18_interpretation/experiments/motion_incremental.results.json). Verified 30 fusion folds, 60 reference folds, original benchmark seed scores and paired contrasts. Protected version 1 failed before scoring because the 24 grid probe shared its sampling cache with a 32 grid request. Version 2 separates the caches without changing the design. A synthetic test reproduced the error and passed both grids after the fix. Version 2 script SHA256: `623b997b9f4239bdf07fffb9461ae5367858740f903ef80a98765d1e2775ecfd`.
 
 ## Incremental prediction and low motion
 

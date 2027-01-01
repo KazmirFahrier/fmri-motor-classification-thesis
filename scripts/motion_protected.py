@@ -34,11 +34,12 @@ def scan(sub,r,rows,temp):
         return signal[times]-design[times].astype("f")@coef
     real,protected=residual(z),residual(orth)
     a,b=np.zeros(mask.shape,"f"),np.zeros(mask.shape,"f")
-    cache,blocks={},defaultdict(list)
+    # The archived sampler keys by mask and sigma, not requested grid sizes.
+    probe_cache,cache,blocks={},{},defaultdict(list)
     for i,t in enumerate(times):
         a[mask],b[mask]=real[i],protected[i]
-        blocks["real"].append(sample(a,mask,1.4,[24],cache)[24])
-        blocks["masked"].append(sample(x[...,t],mask,1.4,[24],cache)[24])
+        blocks["real"].append(sample(a,mask,1.4,[24],probe_cache)[24])
+        blocks["masked"].append(sample(x[...,t],mask,1.4,[24],probe_cache)[24])
         for sigma,grids in [(1.1,[24]),(1.4,[24,32]),(1.8,[32])]:
             for g,v in sample(b,mask,sigma,grids,cache).items():
                 blocks[f"grid{g}_sigma{sigma}"].append(v)

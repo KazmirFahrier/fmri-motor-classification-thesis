@@ -1,8 +1,8 @@
 # Current Status
 
-Last updated: 2026-12-31 UTC.
+Last updated: 2027-01-01 UTC.
 
-[Incremental imaging and timing](INCREMENTAL_MOTION.md): both Kaggle jobs running. Testing whether imaging improves prediction beyond measured motion, performance on quieter scans, timing protected regression and early versus delayed decoding. Results pending.
+[Incremental imaging and timing](INCREMENTAL_MOTION.md): adding adjusted imaging to measured motion improved accuracy from 62.37% to 88.08% and reduced log loss by 0.546. The gain persisted on quieter scans. This is not artifact free recovery. Protected regression and temporal decoding are running in version 2 after a grid cache fix.
 
 [Motion sensitivity and accuracy recovery](MOTION_TESTS.md): both Kaggle jobs completed. Motion alone still distinguished 77.88% of matched arm events. The adjusted motor plus sensory probe reached 73.37% across four classes. Shifted regression also reduced accuracy, and projection did not recover it. These controls do not separate neural responses from motion artifacts.
 
