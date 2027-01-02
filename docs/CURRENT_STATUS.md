@@ -2,6 +2,8 @@
 
 Last updated: 2027-01-02 UTC.
 
+[Recovery tests](RECOVERY_TESTS.md): private Kaggle jobs launched for incremental recovery, motion matched arm events, regional specificity and motion overlap across cohorts. Results pending verification.
+
 [Protected imaging and temporal transfer](TEMPORAL_EVIDENCE.md): all four comparisons complete. Imaging improved prediction over both motion controls by 25.33 percentage points. The delayed imaging advantage replicated in HCP, but the benefit of protecting task timing did not. Motion also carried timing information, so recovery cannot be attributed solely to neural activity.
 
 [Incremental imaging and timing](INCREMENTAL_MOTION.md): all four tests completed. Imaging added predictive value beyond measured motion. Protecting task timing raised independent decoding from 81.34% to 87.44% and the personalized specialist from 84.74% to 91.90%. Delayed imaging was more predictive than early imaging even with ordinary regression. Protected motion traces alone scored 53.57% against 25% chance, so recovery without artifacts is not established.
