@@ -1,6 +1,17 @@
 # Does protected imaging add information beyond preserved motion?
 
-1 January 2027 UTC. Three private Kaggle jobs running. Results pending. These exploratory checks follow the [timing recovery analysis](INCREMENTAL_MOTION.md). The aim is to test predictive information, not to establish a purely neural origin. The original protected model and these tests use the same discovery cohort.
+2 January 2027 UTC. All three private Kaggle jobs completed. These exploratory checks follow the [timing recovery analysis](INCREMENTAL_MOTION.md). The original protected model and these tests use the same discovery cohort.
+
+## Results
+
+Imaging added predictive information beyond the measured motion models. The delayed imaging advantage replicated, but neither the entire accuracy recovery nor its neural origin was established. Intervals below are paired 95% participant bootstrap intervals conditional on the fitted predictions.
+
+1. **Incremental prediction.** Across 30 folds, original plus preserved motion scored 63.86%, protected imaging alone 87.12%, and their combination 89.19%. Adding imaging reduced log loss by 0.590 nats (0.521 to 0.666) and improved accuracy by 25.33 points (23.05 to 27.67). On arm events the gain was 11.87 points (9.35 to 14.56), from 73.35% to 85.22%. Conversely, adding motion to imaging gained 2.08 points (1.09 to 3.10). The combined score is not imaging alone. This comparison does not isolate the additional information in protected versus ordinary imaging.
+2. **Timing control.** All 372 scans passed reconstruction checks across 62 participants. With the separate fixed imaging classifier, ordinary adjustment scored 81.74%, correct protection 87.51%, and masking alone 88.47%. Early and late shifts gave 84.02% and 80.79%. Correct timing beat their average by 5.10 points (3.68 to 6.46). Motion traces also gained 7.76 points (6.23 to 9.36), with 53.57% correct timing versus 55.24% early and 36.38% late. The average hides this asymmetry. Timing sensitivity alone is not specific to brain activity.
+3. **Discovery timing.** Ordinary imaging rose from 40.25% early to 77.43% in the middle while motion went from 53.04% to 51.90%. The paired difference in changes was 38.33 points (34.74 to 41.98). Training in the middle and testing late scored 60.74%; the reverse scored 67.41%.
+4. **HCP S1200.** Version 16 verified 100 people including 40 held out. Ordinary imaging rose from 27.38% to 54.50%, motion from 16.00% to 17.75%. The contrast was 25.38 points (19.75 to 31.13), positive in both directions (31.00 LR to RL, 19.75 RL to LR). Middle to late and reverse transfer reached only 27.00% and 29.75% against 20% chance. In the middle, protection scored 49.38% versus ordinary adjustment at 54.50%, unlike discovery (85.54% versus 77.43%). These protection comparisons are descriptive, not paired significance tests.
+
+[Full aggregate tables](temporal_evidence.csv) include all ten matrices, repeat or direction means and intervals. Window numbers are start times in seconds. Accuracy and differences are fractions, loss is in nats. Interaction subtracts the original motion change. Timing change rows subtract correct timing from the named condition; true_minus_mean_control uses the opposite orientation. Logs, scans and individual outputs remain private.
 
 ## Four comparisons
 
