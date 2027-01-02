@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-02 UTC.
 
-[Recovery tests](RECOVERY_TESTS.md): private Kaggle jobs launched for incremental recovery, motion matched arm events, regional specificity and motion overlap across cohorts. Results pending verification.
+[Recovery tests](RECOVERY_TESTS.md): all four completed. Protected imaging added 3.68 accuracy points to conventional imaging plus motion (91.49% combined, not imaging alone). Regional gains were not specific to motor cortex. At 8 to 12 seconds protection helped discovery but hurt HCP. Task overlap did not establish why.
 
 [Protected imaging and temporal transfer](TEMPORAL_EVIDENCE.md): all four comparisons complete. Imaging improved prediction over both motion controls by 25.33 percentage points. The delayed imaging advantage replicated in HCP, but the benefit of protecting task timing did not. Motion also carried timing information, so recovery cannot be attributed solely to neural activity.
 
